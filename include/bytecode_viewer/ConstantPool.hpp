@@ -2,6 +2,7 @@
 
 #include "bytecode_viewer/Common.hpp"
 
+#include <cstdint>
 #include <string>
 #include <vector>
 
@@ -48,6 +49,14 @@ public:
     std::string className(u2 index) const;
     std::string nameAndType(u2 index) const;
     std::string toString(u2 index) const;
+
+    // Leitura numérica das entradas de 4 e 8 bytes. Os bits são montados em
+    // big-endian e reinterpretados com memcpy (nunca com cast de ponteiro).
+    // Lançam std::runtime_error se a entrada não tiver a tag esperada.
+    std::int32_t getInt(u2 index) const;    // CONSTANT_Integer (tag 3)
+    float getFloat(u2 index) const;         // CONSTANT_Float (tag 4)
+    std::int64_t getLong(u2 index) const;   // CONSTANT_Long (tag 5)
+    double getDouble(u2 index) const;       // CONSTANT_Double (tag 6)
 
 private:
     std::vector<CpInfo> entries_;

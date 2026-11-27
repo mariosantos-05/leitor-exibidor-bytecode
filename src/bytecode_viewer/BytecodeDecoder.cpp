@@ -2,6 +2,7 @@
 
 #include <iomanip>
 #include <sstream>
+#include <stdexcept>
 
 namespace {
 
@@ -112,7 +113,11 @@ struct OperandSizeInitializer {
 OperandSizeInitializer g_operand_size_initializer;
 
 // Lê um valor de `bytes` bytes em big-endian a partir do buffer de código.
+// Lança std::runtime_error se a leitura ultrapassar o fim do bytecode.
 unsigned int readOperandValue(const std::vector<u1> &code, std::size_t offset, int bytes) {
+    if (offset + static_cast<std::size_t>(bytes) > code.size()) {
+        throw std::runtime_error("truncated bytecode: operand out of range");
+    }
     unsigned int value = 0;
     for (int index = 0; index < bytes; ++index) {
         value = (value << 8) | code[offset + index];
@@ -123,13 +128,21 @@ unsigned int readOperandValue(const std::vector<u1> &code, std::size_t offset, i
 bool isConstantPoolReferenceOpcode(u1 opcode) {
     return opcode == 0x12 ||
            (opcode >= 0x13 && opcode <= 0x14) ||
-           (opcode >= 0xB2 && opcode <= 0xBA) ||
+           (opcode >= 0xB2 && opcode <= 0xB8) ||
            opcode == 0xBB || opcode == 0xBD ||
            opcode == 0xC0 || opcode == 0xC1;
 }
 
 bool isBranchOpcode(u1 opcode) {
-    return (opcode >= 0x99 && opcode <= 0xA8) || opcode == 0xC6 || opcode == 0xC7;
+    return (opcode >= 0x99 && opcode <= 0xA8) ||
+           opcode == 0xC6 || opcode == 0xC7 ||
+           opcode == 0xC8 || opcode == 0xC9; // goto_w e jsr_w
+}
+
+// Formata um destino de desvio como "pc_alvo (+offset)" ou "pc_alvo (-offset)".
+std::string formatBranchTarget(std::size_t pc, int offset) {
+    const std::string sign = offset >= 0 ? "+" : "";
+    return std::to_string(static_cast<int>(pc) + offset) + " (" + sign + std::to_string(offset) + ")";
 }
 
 std::string formatNewArrayDescriptor(unsigned int descriptor_code) {
@@ -174,16 +187,39 @@ std::vector<Instruction> BytecodeDecoder::decode(const std::vector<u1> &code) co
         if (operand_size > 0 && (program_counter + 1 + operand_size <= code.size())) {
             const unsigned int operand_value = readOperandValue(code, program_counter + 1, operand_size);
 
-            if (isConstantPoolReferenceOpcode(instruction.opcode)) {
+            if (instruction.opcode == 0x10) {
+                // bipush: operando de 1 byte com sinal.
+                const int value = static_cast<int>(static_cast<int8_t>(code[program_counter + 1]));
+                instruction.operand_text = std::to_string(value);
+            } else if (instruction.opcode == 0x11) {
+                // sipush: operando de 2 bytes com sinal.
+                const int value = static_cast<int>(static_cast<int16_t>(operand_value));
+                instruction.operand_text = std::to_string(value);
+            } else if (instruction.opcode == 0xB9) {
+                // invokeinterface: índice (2 bytes) + count (1 byte) + 0 (1 byte).
+                const unsigned int cp_index = readOperandValue(code, program_counter + 1, 2);
+                const unsigned int count = code[program_counter + 3];
+                instruction.operand_text = "#" + std::to_string(cp_index) + " count " + std::to_string(count);
+            } else if (instruction.opcode == 0xBA) {
+                // invokedynamic: índice (2 bytes) + dois bytes zero.
+                const unsigned int cp_index = readOperandValue(code, program_counter + 1, 2);
+                instruction.operand_text = "#" + std::to_string(cp_index);
+            } else if (instruction.opcode == 0xC5) {
+                // multianewarray: índice da classe (2 bytes) + dimensões (1 byte).
+                const unsigned int cp_index = readOperandValue(code, program_counter + 1, 2);
+                const unsigned int dimensions = code[program_counter + 3];
+                instruction.operand_text = "#" + std::to_string(cp_index) + " " + std::to_string(dimensions);
+            } else if (isConstantPoolReferenceOpcode(instruction.opcode)) {
                 instruction.operand_text = "#" + std::to_string(operand_value);
             } else if (isBranchOpcode(instruction.opcode)) {
-                const short branch_offset = static_cast<short>(operand_value);
-                const int target_pc = static_cast<int>(program_counter) + branch_offset;
-                const std::string sign = branch_offset >= 0 ? "+" : "";
-                instruction.operand_text = std::to_string(target_pc) + " (" + sign + std::to_string(branch_offset) + ")";
+                // Desvios de 2 bytes usam int16; goto_w/jsr_w usam int32.
+                const int branch_offset = operand_size == 4
+                    ? static_cast<int>(static_cast<int32_t>(operand_value))
+                    : static_cast<int>(static_cast<int16_t>(operand_value));
+                instruction.operand_text = formatBranchTarget(program_counter, branch_offset);
             } else if (instruction.opcode == 0x84) {
                 const unsigned int local_index = code[program_counter + 1];
-                const int increment = static_cast<int>(static_cast<signed char>(code[program_counter + 2]));
+                const int increment = static_cast<int>(static_cast<int8_t>(code[program_counter + 2]));
                 instruction.operand_text = std::to_string(local_index) + " by " + std::to_string(increment);
             } else if (instruction.opcode == 0xBC) {
                 const std::string array_type = formatNewArrayDescriptor(operand_value);
@@ -199,8 +235,9 @@ std::vector<Instruction> BytecodeDecoder::decode(const std::vector<u1> &code) co
                     const u1 wide_opcode = code[program_counter + 1];
                     if (wide_opcode == 0x84) {
                         const unsigned int local_index = readOperandValue(code, program_counter + 2, 2);
-                        const unsigned int increment = readOperandValue(code, program_counter + 4, 2);
-                        instruction.operand_text = std::to_string(local_index) + ", " + std::to_string(increment);
+                        // wide iinc: índice e incremento são ambos de 2 bytes, com sinal.
+                        const int increment = static_cast<int>(static_cast<int16_t>(readOperandValue(code, program_counter + 4, 2)));
+                        instruction.operand_text = std::to_string(local_index) + " by " + std::to_string(increment);
                         instruction.length = 6;
                     } else {
                         instruction.operand_text = std::to_string(readOperandValue(code, program_counter + 2, 2));
@@ -208,35 +245,66 @@ std::vector<Instruction> BytecodeDecoder::decode(const std::vector<u1> &code) co
                     }
                 }
             } else if (instruction.opcode == 0xAA) {
+                // tableswitch: padding até alinhamento de 4 bytes, depois
+                // default, low, high e (high - low + 1) desvios de 4 bytes.
                 std::size_t offset = program_counter + 1;
                 while (offset % 4 != 0) {
                     ++offset;
                 }
 
-                const unsigned int default_jump = readOperandValue(code, offset, 4);
+                const int default_offset = static_cast<int32_t>(readOperandValue(code, offset, 4));
                 offset += 4;
-                const int low = static_cast<int>(readOperandValue(code, offset, 4));
+                const int low = static_cast<int32_t>(readOperandValue(code, offset, 4));
                 offset += 4;
-                const int high = static_cast<int>(readOperandValue(code, offset, 4));
+                const int high = static_cast<int32_t>(readOperandValue(code, offset, 4));
                 offset += 4;
 
-                instruction.operand_text = "[low=" + std::to_string(low) + ", high=" + std::to_string(high)
-                    + ", default=" + std::to_string(program_counter + default_jump) + "]";
-                instruction.length = offset - program_counter + static_cast<std::size_t>(high - low + 1) * 4;
+                if (high < low) {
+                    throw std::runtime_error("invalid tableswitch: high < low");
+                }
+                const std::int64_t entry_count = static_cast<std::int64_t>(high) - low + 1;
+                if (static_cast<std::int64_t>((code.size() - offset) / 4) < entry_count) {
+                    throw std::runtime_error("truncated tableswitch jump table");
+                }
+
+                std::ostringstream text;
+                text << "low=" << low << ", high=" << high
+                     << ", default: " << formatBranchTarget(program_counter, default_offset);
+                for (std::int64_t value = low; value <= high; ++value) {
+                    const int jump = static_cast<int32_t>(readOperandValue(code, offset, 4));
+                    offset += 4;
+                    text << "\n" << value << ": " << formatBranchTarget(program_counter, jump);
+                }
+                instruction.operand_text = text.str();
+                instruction.length = offset - program_counter;
             } else if (instruction.opcode == 0xAB) {
+                // lookupswitch: padding, default, npairs e pares match/offset.
                 std::size_t offset = program_counter + 1;
                 while (offset % 4 != 0) {
                     ++offset;
                 }
 
-                const unsigned int default_jump = readOperandValue(code, offset, 4);
+                const int default_offset = static_cast<int32_t>(readOperandValue(code, offset, 4));
                 offset += 4;
-                const unsigned int pair_count = readOperandValue(code, offset, 4);
+                const std::int64_t pair_count = static_cast<int32_t>(readOperandValue(code, offset, 4));
                 offset += 4;
 
-                instruction.operand_text = "[npairs=" + std::to_string(pair_count)
-                    + ", default=" + std::to_string(program_counter + default_jump) + "]";
-                instruction.length = offset - program_counter + pair_count * 8;
+                if (pair_count < 0 || static_cast<std::int64_t>((code.size() - offset) / 8) < pair_count) {
+                    throw std::runtime_error("truncated lookupswitch pairs");
+                }
+
+                std::ostringstream text;
+                text << "npairs=" << pair_count
+                     << ", default: " << formatBranchTarget(program_counter, default_offset);
+                for (std::int64_t pair = 0; pair < pair_count; ++pair) {
+                    const int match = static_cast<int32_t>(readOperandValue(code, offset, 4));
+                    offset += 4;
+                    const int jump = static_cast<int32_t>(readOperandValue(code, offset, 4));
+                    offset += 4;
+                    text << "\n" << match << ": " << formatBranchTarget(program_counter, jump);
+                }
+                instruction.operand_text = text.str();
+                instruction.length = offset - program_counter;
             }
         } else {
             instruction.length = 1;

@@ -31,25 +31,51 @@ std::string describeJavaVersion(u2 major_version) {
     return "[" + std::to_string(major_version) + "]";
 }
 
+// Formata flags de acesso em hex seguido dos nomes decodificados.
+std::string describeFlagsWithMap(u2 flags, const std::pair<u2, const char *> *flag_map, std::size_t map_size) {
+    std::ostringstream output;
+    output << "0x" << std::hex << std::uppercase << std::setw(4) << std::setfill('0') << flags << std::dec << std::setfill(' ');
+    output << " [";
+    bool is_first = true;
+    for (std::size_t index = 0; index < map_size; ++index) {
+        if (flags & flag_map[index].first) {
+            if (!is_first) output << ", ";
+            output << flag_map[index].second;
+            is_first = false;
+        }
+    }
+    output << "]";
+    return output.str();
+}
+
 std::string describeAccessFlags(u2 flags) {
     static const std::pair<u2, const char *> kFlagMap[] = {
         {0x0001, "public"},     {0x0010, "final"},      {0x0020, "super"},
         {0x0200, "interface"},  {0x0400, "abstract"},   {0x1000, "synthetic"},
         {0x2000, "annotation"}, {0x4000, "enum"},
     };
-    std::ostringstream output;
-    output << "0x" << std::hex << std::uppercase << std::setw(4) << std::setfill('0') << flags << std::dec << std::setfill(' ');
-    output << " [";
-    bool is_first = true;
-    for (const auto &entry : kFlagMap) {
-        if (flags & entry.first) {
-            if (!is_first) output << ", ";
-            output << entry.second;
-            is_first = false;
-        }
-    }
-    output << "]";
-    return output.str();
+    return describeFlagsWithMap(flags, kFlagMap, sizeof(kFlagMap) / sizeof(kFlagMap[0]));
+}
+
+// Flags de acesso válidas para campos (JVMS 4.5).
+std::string describeFieldFlags(u2 flags) {
+    static const std::pair<u2, const char *> kFlagMap[] = {
+        {0x0001, "public"},     {0x0002, "private"},    {0x0004, "protected"},
+        {0x0008, "static"},     {0x0010, "final"},      {0x0040, "volatile"},
+        {0x0080, "transient"},  {0x1000, "synthetic"},  {0x4000, "enum"},
+    };
+    return describeFlagsWithMap(flags, kFlagMap, sizeof(kFlagMap) / sizeof(kFlagMap[0]));
+}
+
+// Flags de acesso válidas para métodos (JVMS 4.6).
+std::string describeMethodFlags(u2 flags) {
+    static const std::pair<u2, const char *> kFlagMap[] = {
+        {0x0001, "public"},        {0x0002, "private"},     {0x0004, "protected"},
+        {0x0008, "static"},         {0x0010, "final"},       {0x0020, "synchronized"},
+        {0x0040, "bridge"},        {0x0080, "varargs"},     {0x0100, "native"},
+        {0x0400, "abstract"},       {0x0800, "strict"},      {0x1000, "synthetic"},
+    };
+    return describeFlagsWithMap(flags, kFlagMap, sizeof(kFlagMap) / sizeof(kFlagMap[0]));
 }
 
 // Resolve operandos que apontam para a constant pool, como "#12",
@@ -125,6 +151,112 @@ void printClassFileOverview(const ClassFile &class_file) {
     std::cout << "  " << std::left << std::setw(kLabelWidth) << "Attributes count:" << class_file.attributes.size() << '\n';
 }
 
+// Localiza o atributo ConstantValue de um campo e devolve o índice da
+// constant pool que ele referencia, ou 0 se o campo não tiver o atributo.
+u2 findConstantValueIndex(const FieldInfo &field, const ConstantPool &constant_pool) {
+    for (const AttributeInfo &attribute : field.attributes) {
+        if (constant_pool.utf8(attribute.name_index) == "ConstantValue" &&
+            attribute.info.size() >= 2) {
+            return static_cast<u2>((attribute.info[0] << 8) | attribute.info[1]);
+        }
+    }
+    return 0;
+}
+
+void printFields(const ClassFile &class_file) {
+    std::cout << "\nFields:\n";
+    if (class_file.fields.empty()) {
+        std::cout << "  (none)\n";
+        return;
+    }
+
+    for (const FieldInfo &field : class_file.fields) {
+        std::cout << "  Field Name:    " << class_file.constant_pool.utf8(field.name_index) << '\n';
+        std::cout << "  Descriptor:    " << class_file.constant_pool.utf8(field.descriptor_index) << '\n';
+        std::cout << "  Access Flags:  " << describeFieldFlags(field.access_flags) << '\n';
+
+        const u2 constant_value_index = findConstantValueIndex(field, class_file.constant_pool);
+        if (constant_value_index != 0) {
+            std::cout << "  ConstantValue: #" << constant_value_index << " = "
+                      << class_file.constant_pool.toString(constant_value_index) << '\n';
+        }
+        std::cout << '\n';
+    }
+}
+
+// Imprime uma instrução; operandos multilinha (tabelas de switch) são
+// indentados para alinhar com a coluna de operandos.
+void printInstruction(const Instruction &instruction, const ConstantPool &constant_pool, std::size_t indent) {
+    std::cout << std::string(indent, ' ')
+              << std::right << std::setw(4) << instruction.pc << " "
+              << std::left << std::setw(15) << instruction.mnemonic;
+
+    std::string operand_text = instruction.operand_text;
+    if (!operand_text.empty() && operand_text[0] == '#') {
+        operand_text = resolveConstantOperandText(operand_text, constant_pool);
+    }
+
+    if (operand_text.empty()) {
+        std::cout << '\n';
+        return;
+    }
+
+    std::size_t position = 0;
+    while (true) {
+        const std::size_t newline = operand_text.find('\n', position);
+        if (position > 0) {
+            std::cout << std::string(indent + 20, ' ');
+        }
+        if (newline == std::string::npos) {
+            std::cout << operand_text.substr(position) << '\n';
+            break;
+        }
+        std::cout << operand_text.substr(position, newline - position) << '\n';
+        position = newline + 1;
+    }
+}
+
+void printMethods(const ClassFile &class_file) {
+    std::cout << "\nMethods:\n";
+    BytecodeDecoder decoder;
+    for (const MethodInfo &method : class_file.methods) {
+        std::cout << "  Method Name:   " << class_file.constant_pool.utf8(method.name_index) << '\n';
+        std::cout << "  Descriptor:    " << class_file.constant_pool.utf8(method.descriptor_index) << '\n';
+        std::cout << "  Access Flags:  " << describeMethodFlags(method.access_flags) << '\n';
+
+        if (!method.has_code) {
+            std::cout << "  (no Code attribute)\n\n";
+            continue;
+        }
+
+        std::cout << "  Code Attribute:\n";
+        std::cout << "    max_stack:   " << method.code.max_stack << '\n';
+        std::cout << "    max_locals:  " << method.code.max_locals << '\n';
+        std::cout << "    code_length: " << method.code.code.size() << '\n';
+
+        if (!method.code.exception_table.empty()) {
+            std::cout << "    Exception Table:\n";
+            for (const ExceptionTableEntry &entry : method.code.exception_table) {
+                std::cout << "      start_pc: " << entry.start_pc
+                          << " end_pc: " << entry.end_pc
+                          << " handler_pc: " << entry.handler_pc;
+                if (entry.catch_type != 0) {
+                    std::cout << " catch_type: #" << entry.catch_type << " <"
+                              << class_file.constant_pool.className(entry.catch_type) << ">";
+                } else {
+                    std::cout << " catch_type: any (finally)";
+                }
+                std::cout << '\n';
+            }
+        }
+
+        for (const Instruction &instruction : decoder.decode(method.code.code)) {
+            printInstruction(instruction, class_file.constant_pool, 4);
+        }
+        std::cout << '\n';
+    }
+}
+
 void printDetailedClassFile(const ClassFile &class_file) {
     printClassFileOverview(class_file);
 
@@ -133,29 +265,8 @@ void printDetailedClassFile(const ClassFile &class_file) {
         std::cout << "  #" << index << " = " << class_file.constant_pool.toString(index) << '\n';
     }
 
-    std::cout << "\nMethods:\n";
-    BytecodeDecoder decoder;
-    for (const MethodInfo &method : class_file.methods) {
-        std::cout << "  Method Name: " << class_file.constant_pool.utf8(method.name_index) << '\n';
-        std::cout << "  Descriptor:  " << class_file.constant_pool.utf8(method.descriptor_index) << '\n';
-        if (method.has_code) {
-            std::cout << "  Code Attribute:\n";
-            for (const Instruction &instruction : decoder.decode(method.code.code)) {
-                std::cout << std::right << std::setw(4) << instruction.pc << " "
-                          << std::left << std::setw(15) << instruction.mnemonic;
-                if (!instruction.operand_text.empty()) {
-                    std::string operand_text = instruction.operand_text;
-                    if (operand_text[0] == '#') {
-                        std::cout << resolveConstantOperandText(operand_text, class_file.constant_pool);
-                    } else {
-                        std::cout << " " << operand_text;
-                    }
-                }
-                std::cout << '\n';
-            }
-        }
-        std::cout << '\n';
-    }
+    printFields(class_file);
+    printMethods(class_file);
 }
 
 } // namespace

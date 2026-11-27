@@ -133,6 +133,128 @@ void testFileNameValidation() {
     std::cout << "[PASS] testFileNameValidation\n";
 }
 
+// Testa os casos corrigidos do decoder: sinais, switches, invokeinterface,
+// multianewarray, wide iinc e desvios de 32 bits (goto_w).
+void testDecoderSignedAndSpecialOpcodes() {
+    BytecodeDecoder decoder;
+    std::vector<u1> code;
+    std::vector<Instruction> instructions;
+
+    // bipush com byte negativo: 0xFE deve vira -2, nao 254.
+    instructions = decoder.decode({0x10, 0xFE});
+    assert(instructions.size() == 1);
+    assert(instructions[0].operand_text == "-2");
+
+    // sipush com short negativo: 0xFF9C deve virar -100, nao 65436.
+    instructions = decoder.decode({0x11, 0xFF, 0x9C});
+    assert(instructions.size() == 1);
+    assert(instructions[0].operand_text == "-100");
+
+    // goto_w: offset de 32 bits com sinal.
+    code = {0xC8, 0x00, 0x00, 0x00, 0x06, 0x00, 0xB1};
+    instructions = decoder.decode(code);
+    assert(instructions.size() == 3);
+    assert(instructions[0].mnemonic == "goto_w");
+    assert(instructions[0].operand_text == "6 (+6)");
+    assert(instructions[0].length == 5);
+
+    // invokeinterface: indice (2 bytes) + count + 0.
+    instructions = decoder.decode({0xB9, 0x00, 0x07, 0x03, 0x00});
+    assert(instructions.size() == 1);
+    assert(instructions[0].operand_text == "#7 count 3");
+    assert(instructions[0].length == 5);
+
+    // multianewarray: indice da classe + numero de dimensoes.
+    instructions = decoder.decode({0xC5, 0x00, 0x02, 0x03});
+    assert(instructions.size() == 1);
+    assert(instructions[0].operand_text == "#2 3");
+    assert(instructions[0].length == 4);
+
+    // wide iinc: incremento de 16 bits com sinal.
+    instructions = decoder.decode({0xC4, 0x84, 0x00, 0x05, 0xFF, 0xFC});
+    assert(instructions.size() == 1);
+    assert(instructions[0].operand_text == "5 by -4");
+    assert(instructions[0].length == 6);
+
+    // tableswitch: tabela com low=0, high=1, default e dois desvios.
+    code = {0xAA, 0x00, 0x00, 0x00,             // opcode + padding
+            0x00, 0x00, 0x00, 0x08,             // default: +8
+            0x00, 0x00, 0x00, 0x00,             // low = 0
+            0x00, 0x00, 0x00, 0x01,             // high = 1
+            0x00, 0x00, 0x00, 0x0A,             // caso 0: +10
+            0x00, 0x00, 0x00, 0x0C};            // caso 1: +12
+    instructions = decoder.decode(code);
+    assert(instructions.size() == 1);
+    assert(instructions[0].operand_text.find("low=0, high=1, default: 8 (+8)") == 0);
+    assert(instructions[0].operand_text.find("\n0: 10 (+10)") != std::string::npos);
+    assert(instructions[0].operand_text.find("\n1: 12 (+12)") != std::string::npos);
+    assert(instructions[0].length == 24);
+
+    // lookupswitch: par match/offset.
+    code = {0xAB, 0x00, 0x00, 0x00,             // opcode + padding
+            0x00, 0x00, 0x00, 0x08,             // default: +8
+            0x00, 0x00, 0x00, 0x01,             // npairs = 1
+            0x00, 0x00, 0x00, 0x64,             // match = 100
+            0x00, 0x00, 0x00, 0x14};            // offset = +20
+    instructions = decoder.decode(code);
+    assert(instructions.size() == 1);
+    assert(instructions[0].operand_text.find("npairs=1, default: 8 (+8)") == 0);
+    assert(instructions[0].operand_text.find("\n100: 20 (+20)") != std::string::npos);
+    assert(instructions[0].length == 20);
+
+    std::cout << "[PASS] testDecoderSignedAndSpecialOpcodes\n";
+}
+
+// Testa a exibicao e a leitura numerica da constant pool (Integer, Float,
+// Long, Double e o slot reservado que segue valores de 8 bytes).
+void testConstantPoolNumericEntries() {
+    CpInfo integer_entry;
+    integer_entry.tag = 3;
+    integer_entry.bytes = {0xFF, 0xFF, 0xFF, 0xFE}; // -2
+
+    CpInfo float_entry;
+    float_entry.tag = 4;
+    float_entry.bytes = {0x42, 0x48, 0x00, 0x00};   // 50.0f
+
+    CpInfo long_entry;
+    long_entry.tag = 5;
+    long_entry.bytes = {0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x64}; // 100
+
+    CpInfo double_entry;
+    double_entry.tag = 6;
+    double_entry.bytes = {0x40, 0x59, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00}; // 100.0
+
+    const std::vector<CpInfo> entries = {
+        CpInfo(),        // #0 (dummy)
+        integer_entry,   // #1
+        float_entry,     // #2
+        long_entry,      // #3
+        CpInfo(),        // #4 (slot reservado do Long)
+        double_entry,    // #5
+        CpInfo(),        // #6 (slot reservado do Double)
+    };
+    const ConstantPool pool(entries);
+
+    assert(pool.getInt(1) == -2);
+    assert(pool.getFloat(2) == 50.0f);
+    assert(pool.getLong(3) == 100);
+    assert(pool.getDouble(5) == 100.0);
+
+    const std::string integer_text = pool.toString(1);
+    assert(integer_text.find("0xFFFFFFFE") != std::string::npos);
+    assert(integer_text.find("-2") != std::string::npos);
+
+    assert(pool.toString(2).find("50.0") != std::string::npos);
+    assert(pool.toString(3).find("100") != std::string::npos);
+    assert(pool.toString(5).find("100.0") != std::string::npos);
+
+    // Slots reservados aparecem como "(large numeric continued)".
+    assert(pool.toString(4).find("(large numeric continued)") != std::string::npos);
+    assert(pool.toString(6).find("(large numeric continued)") != std::string::npos);
+
+    std::cout << "[PASS] testConstantPoolNumericEntries\n";
+}
+
 int main() {
     testSanity();
     testCodeAttributeParsed();
@@ -140,6 +262,8 @@ int main() {
     testExceptionTableParsed();
     testBytecodeDecoder();
     testFileNameValidation();
+    testDecoderSignedAndSpecialOpcodes();
+    testConstantPoolNumericEntries();
 
     std::cout << "\nTodos os testes passaram.\n";
     return 0;

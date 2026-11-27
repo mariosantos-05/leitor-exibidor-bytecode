@@ -82,7 +82,10 @@ O diretório é organizado da seguinte forma:
 
 ```
 .
-├── exemplos/                       # arquivos .class de teste
+├── examples/                       # arquivos .class de teste
+│   ├── cafebabe.class              # fixture: magic number inválido (erro esperado)
+│   ├── Name.class                  # fixture: nome do arquivo ≠ nome da classe (erro esperado)
+│   └── Excecoes.class              # fixture: exception table + goto_w (roda com `java`)
 ├── include/
 │   └── bytecode_viewer/
 │       ├── Common.hpp              # Definições de tipos (u1, u2, u4) 
@@ -93,7 +96,8 @@ O diretório é organizado da seguinte forma:
                                     binário
 │       └── BytecodeDecoder.hpp     # Mapeamento e decodificação dos mnemônicos
 ├── src/
-│   ├── main.cpp                    # Entrada do CLI, processa argv e chama a 
+│   ├── cli/
+│   │   └── main.cpp                # Entrada do CLI, processa argv e chama a 
                                     exibição
 │   └── bytecode_viewer/
 │       ├── ClassReader.cpp         # Implementação dos métodos de leitura de 
@@ -107,44 +111,92 @@ O diretório é organizado da seguinte forma:
 └── README.md                       # Instruções de compilação e uso do CLI
 ```
 
-O output da leitura de um arquivo `.class` é como na imagem abaixo: 
+## Validação do nome do arquivo
+
+Assim como o `javac`, o leitor verifica se o nome do arquivo corresponde ao
+nome da classe declarado em `this_class` (comparação sensível a
+maiúsculas/minúsculas). Um arquivo `Name.class` que contém a classe `Somar`
+gera erro:
+
+```
+Error: class file name 'Name.class' does not match class name 'Somar'
+```
+
+O output da leitura de um arquivo `.class` é como no exemplo abaixo
+(`examples/Somar.class`):
 
 ```
 General Information:
   Magic:                   0xCAFEBABE
   Minor version:           0
   Major version:           52 [8]
-  Constant pool count:     15
-  Access flags:            0x0021 [public, super]
-  This class:              cp_info #2 <Hello>
-  Super class:             cp_info #4 <java/lang/Object>
+  Constant pool count:     13
+  Access flags:            0x0600 [interface, abstract]
+  This class:              cp_info #1 <Somar>
+  Super class:             cp_info #2 <java/lang/Object>
   Interfaces count:        0
-  Fields count:            0
+  Fields count:            1
   Methods count:           1
   Attributes count:        1
 
 Constant Pool:
-  #1 = Utf8               "Hello"
-  #2 = Class              #1 // Hello
-  #3 = Utf8               "java/lang/Object"
-  #4 = Class              #3 // java/lang/Object
-  #5 = Utf8               "main"
-  #6 = Utf8               "([Ljava/lang/String;)V"
-  #7 = Utf8               "java/lang/System"
-  #8 = Class              #7 // java/lang/System
-  #9 = Utf8               "out"
-  #10 = Utf8              "Ljava/io/PrintStream;"
-  #11 = NameAndType       #9:#10 // out:Ljava/io/PrintStream;
-  #12 = Fieldref          #8.#11 // java/lang/System.out:Ljava/io/PrintStream;
+  #1 = Class              #12 // Somar
+  #2 = Class              #13 // java/lang/Object
+  #3 = Utf8               "pi"
+  #4 = Utf8               "D"
+  #5 = Utf8               "ConstantValue"
+  #6 = Double             high: 0x400921CA low: 0xC083126F // 3.1415
+  #7 = Double             (large numeric continued)
+  #8 = Utf8               "somar"
+  #9 = Utf8               "(II)I"
+  #10 = Utf8               "SourceFile"
+  #11 = Utf8               "somar.java"
+  #12 = Utf8               "Somar"
+  #13 = Utf8               "java/lang/Object"
+
+Fields:
+  Field Name:    pi
+  Descriptor:    D
+  Access Flags:  0x0019 [public, static, final]
+  ConstantValue: #6 = Double             high: 0x400921CA low: 0xC083126F // 3.1415
+
 
 Methods:
-  Method Name: main
-  Descriptor:  ([Ljava/lang/String;)V
+  Method Name:   somar
+  Descriptor:    (II)I
+  Access Flags:  0x0401 [public, abstract]
+  (no Code attribute)
+```
+
+Métodos com código exibem `max_stack`, `max_locals`, a tabela de exceções
+(quando houver) e as instruções com desvios resolvidos, por exemplo:
+
+```
+  Method Name:   dividir
+  Descriptor:    (II)I
+  Access Flags:  0x0009 [public, static]
   Code Attribute:
-    0: getstatic       #12 // Field java/lang/System.out:Ljava/io/PrintStream;
-    3: ldc             #13 // String "Hello, World!"
-    5: invokevirtual   #14 // Method java/io/PrintStream.println:(Ljava/lang/String;)V
-    8: return
+    max_stack:   2
+    max_locals:  2
+    code_length: 6
+    Exception Table:
+      start_pc: 0 end_pc: 3 handler_pc: 4 catch_type: #13 <java/lang/ArithmeticException>
+       0 iload_0        
+       1 iload_1        
+       2 idiv           
+       3 ireturn        
+       4 iconst_m1      
+       5 ireturn        
+```
+
+Instruções `tableswitch` e `lookupswitch` mostram a tabela de desvios
+completa, com cada caso e o destino (`pc (+offset)`):
+
+```
+       1 tableswitch    low=0, high=2, default: 34 (+33)
+                        0: 28 (+27)
+                        1: 30 (+29)
+                        2: 32 (+31)
 ```
 
 ## Testes
