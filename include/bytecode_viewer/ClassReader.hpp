@@ -46,8 +46,13 @@ public:
     // Lê um arquivo .class a partir de um fluxo binário.
     ClassFile read(std::istream &input) const;
 
-    // Abre um caminho em disco e faz a leitura do arquivo.
+    // Abre um caminho em disco e faz a leitura do arquivo. Também verifica
+    // se o nome do arquivo corresponde à classe declarada em this_class.
     ClassFile readFile(const std::string &path) const;
+
+    // Lança std::runtime_error se o nome base do caminho (sem a extensão
+    // ".class") diferir do nome simples da classe declarada em this_class.
+    static void validateFileName(const std::string &path, const ClassFile &cf);
 
 private:
     // Helpers internos usados para extrair atributos aninhados e Code.

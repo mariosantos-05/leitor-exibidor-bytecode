@@ -2,7 +2,10 @@
 #include "bytecode_viewer/BytecodeDecoder.hpp"
 
 #include <cassert>
+#include <cstdio>
+#include <fstream>
 #include <iostream>
+#include <stdexcept>
 #include <vector>
 
 // Verifica que o atributo Code foi corretamente lido para um método com bytecode.
@@ -100,12 +103,43 @@ void testBytecodeDecoder() {
     std::cout << "[PASS] testBytecodeDecoder\n";
 }
 
+// Verifica que o nome do arquivo deve corresponder ao nome da classe interna.
+void testFileNameValidation() {
+    ClassReader reader;
+
+    // Arquivo com nome correto: não deve lançar exceção
+    ClassFile class_file = reader.readFile("../examples/Somar.class");
+    assert(class_file.thisClassName() == "Somar");
+
+    // Copia Somar.class para um arquivo com outro nome
+    const char *wrong_path = "NomeErrado.class";
+    {
+        std::ifstream src("../examples/Somar.class", std::ios::binary);
+        std::ofstream dst(wrong_path, std::ios::binary);
+        dst << src.rdbuf();
+    }
+
+    bool threw = false;
+    try {
+        reader.readFile(wrong_path);
+    } catch (const std::runtime_error &) {
+        threw = true;
+    }
+    std::remove(wrong_path);
+    assert(threw && "nome de arquivo diferente da classe deve lançar exceção");
+
+    // Validação direta: aceita caminhos com separador do Windows
+    ClassReader::validateFileName("C:\\dir\\Somar.class", class_file);
+    std::cout << "[PASS] testFileNameValidation\n";
+}
+
 int main() {
     testSanity();
     testCodeAttributeParsed();
     testMultipleMethodsWithCode();
     testExceptionTableParsed();
     testBytecodeDecoder();
+    testFileNameValidation();
 
     std::cout << "\nTodos os testes passaram.\n";
     return 0;
