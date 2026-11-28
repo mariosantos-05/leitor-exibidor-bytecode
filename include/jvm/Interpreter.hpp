@@ -233,7 +233,18 @@ private:
      * @param[in] target   Descritor do alvo (ex. "[Ljava/lang/String;").
      * @return     true se o tipo dos elementos é compatível.
      */
-    static bool arrayMatches(const Array &a, const std::string &target);
+    bool arrayMatches(const Array &a, const std::string &target);
+
+    /**
+     * @brief  Confere covariância entre descritores de array.
+     * @details "[Ljava/lang/String;" casa com "[Ljava/lang/Object;"
+     *          (elemento é subclasse) e "[[I" com "[[I"; primitivos só
+     *          casam com o mesmo primitivo.
+     * @param[in] desc    Descritor do array real.
+     * @param[in] target  Descritor do alvo.
+     * @return     true se desc é subtipo de target.
+     */
+    bool arrayDescMatches(const std::string &desc, const std::string &target);
 
     /**
      * @brief  Constrói recursivamente as dimensões de um multianewarray.

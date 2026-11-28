@@ -590,15 +590,45 @@ bool Interpreter::isInstance(Ref r, const std::string &targetName) {
  * @return     true se o tipo dos elementos é compatível.
  */
 bool Interpreter::arrayMatches(const Array &a, const std::string &target) {
-    if (target.size() < 2 || target[0] != '[') {
+    std::string desc;
+    if (a.elemType == 'L') {
+        desc = "[L" + a.elemClass + ";";
+    } else if (a.elemType == '[') {
+        desc = "[" + a.elemClass;
+    } else {
+        desc = "[" + std::string(1, a.elemType);
+    }
+    return arrayDescMatches(desc, target);
+}
+
+/**
+ * @brief  Confere covariância entre descritores de array.
+ * @details Algoritmo recursivo: descritores idênticos casam; para
+ *          elementos de classe, a classe real precisa ser subclasse do
+ *          alvo (String[] instanceof Object[]); subarrays comparam
+ *          recursivamente; primitivos só casam com o mesmo primitivo.
+ * @param[in] desc    Descritor do array real.
+ * @param[in] target  Descritor do alvo.
+ * @return     true se desc é subtipo de target.
+ */
+bool Interpreter::arrayDescMatches(const std::string &desc, const std::string &target) {
+    if (desc == target) {
+        return true;
+    }
+    if (desc.size() < 2 || target.size() < 2 || desc[0] != '[' || target[0] != '[') {
         return false;
     }
-    const std::string elem = target.substr(1);
-    if (elem[0] == 'L') {
-        return a.elemType == 'L' && a.elemClass == elem.substr(1, elem.size() - 2);
+    const std::string de = desc.substr(1);
+    const std::string te = target.substr(1);
+    if (te[0] == 'L') {
+        if (de[0] != 'L') {
+            return false; // primitivo/subarray não é subtipo de classe
+        }
+        ClassRuntime *elemClass = area_.load(de.substr(1, de.size() - 2));
+        return area_.isSubclassOf(elemClass, te.substr(1, te.size() - 2));
     }
-    if (elem[0] == '[') {
-        return a.elemType == '[' && a.elemClass == elem;
+    if (te[0] == '[') {
+        return de[0] == '[' && arrayDescMatches(de, te);
     }
-    return a.elemType == elem[0];
+    return de[0] == te[0]; // primitivos: só o mesmo tipo
 }

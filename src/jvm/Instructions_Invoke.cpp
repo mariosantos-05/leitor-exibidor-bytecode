@@ -33,6 +33,12 @@ void Interpreter::dispatchInvoke(Frame &f, ClassRuntime *resolveClass,
     MethodRef r = area_.resolveMethod(resolveClass, name, desc);
     if (r.owner == nullptr) {
         std::cout.flush();
+        if (resolveClass->synthetic) {
+            // Método de classe java/lang não simulado: nativa não suportada.
+            std::fprintf(stderr, "Erro: metodo nativo nao suportado: %s.%s%s\n",
+                         dottedName(resolveClass->name).c_str(), name.c_str(), desc.c_str());
+            std::exit(3);
+        }
         std::fprintf(stderr, "Erro: metodo nao encontrado: %s.%s%s\n",
                      dottedName(resolveClass->name).c_str(), name.c_str(), desc.c_str());
         std::exit(4);

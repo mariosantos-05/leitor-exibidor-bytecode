@@ -3,6 +3,7 @@ var classInterpreter =
     [ "Handler", "classInterpreter.html#a5eb825fe19764392a62ef36440f162e9", null ],
     [ "Interpreter", "classInterpreter.html#a7b6499b23063acd5ee73126637be895c", null ],
     [ "area", "classInterpreter.html#a8f02fda50ad454f99226f0d6e140b3e3", null ],
+    [ "arrayDescMatches", "classInterpreter.html#ae4cd311fa1cd9d4b06c4abd29d79f58e", null ],
     [ "arrayMatches", "classInterpreter.html#a6a1acd45047827f270272135d4243239", null ],
     [ "buildMultiArray", "classInterpreter.html#ad873492d9470866abfbaed052853bac1", null ],
     [ "callerFrame", "classInterpreter.html#a945f08620d12f423d4e00bd385e7bdff", null ],

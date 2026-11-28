@@ -39,12 +39,13 @@ jobs:
         run: cmake --build build -j
 
       - name: Rodar CTest
-        run: ctest --test-dir build --output-on-failure
+        working-directory: build
+        run: ctest --output-on-failure
 
       - name: Rodar testes Java (se javac existir)
         continue-on-error: true
         run: |
-          if ! where javac >/dev/null 2>&1; then
+          if ! command -v javac >/dev/null 2>&1; then
             echo "javac nao encontrado; pulando testes Java."
             exit 0
           fi
