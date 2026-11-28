@@ -25,11 +25,14 @@ namespace Natives {
 
 /**
  * @brief  Cria e registra todas as classes sintéticas na área de métodos.
- * @details Cria java/lang/Object, String, StringBuilder, System (com os
- *          campos static out/err apontando para PrintStreams sintéticos),
- *          java/io/PrintStream, Math, Integer e a hierarquia de
- *          exceções (Throwable, Exception, RuntimeException, Error e as
- *          filhas), cada uma com seus métodos nativos.
+ * @details Cria java/lang/Object, Class, String, StringBuilder,
+ *          StringBuffer, System (com os campos static out/err apontando
+ *          para PrintStreams sintéticos), java/io/PrintStream, Math,
+ *          Enum (superclasse dos enums do usuário), os wrappers Integer,
+ *          Character e Boolean (com TRUE/FALSE), java/util/Objects e a
+ *          hierarquia de exceções (Throwable, Exception,
+ *          RuntimeException, Error e as filhas), cada uma com seus
+ *          métodos nativos.
  * @param[in] area  Área de métodos que receberá as classes.
  */
 void registerAll(MethodArea &area);
