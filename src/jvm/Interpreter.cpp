@@ -35,7 +35,8 @@ Interpreter::Interpreter(MethodArea &area)
 /**
  * @brief  Preenche a tabela estática de handlers (uma vez).
  * @details Zera tudo para op_unimplemented e registra cada opcode
- *          implementado. invokedynamic (0xBA) e os opcodes reservados
+ *          implementado: 201 dos 202 opcodes válidos (0x00–0xC9).
+ *          invokedynamic (0xBA) e os opcodes reservados (0xCA–0xFF)
  *          permanecem sem handler.
  */
 void Interpreter::initTable() {

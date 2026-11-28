@@ -60,6 +60,12 @@ Códigos de saída do `jvm`: `0` ok; `1` exceção Java não tratada; `2`
 bytecode não implementado; `3` nativo não suportado; `4` erro de
 leitura/arquivo.
 
+Status do interpretador: **201 das 202 instruções válidas** (opcodes
+0x00–0xC9) possuem handler — apenas `invokedynamic` (0xBA) não é
+implementado. As demais entradas listadas por `--unimplemented`
+(0xCA–0xFF) são opcodes reservados ou indefinidos pela especificação,
+fora da faixa válida.
+
 ### Testes
 
 ```bash

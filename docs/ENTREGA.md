@@ -120,11 +120,15 @@ Saída de `./build/src/jvm --unimplemented`:
 0xFF op_0xFF
 ```
 
-Comentário: além de `invokedynamic` (0xBA, não implementado), a saída lista os
-opcodes reservados/não definidos pela especificação (0xCA `breakpoint` e
-0xCB–0xFE) e `impdep2` (0xFF). Esses opcodes não têm uso em bytecode gerado
-pelo javac para os programas suportados; os que importam para o trabalho são
-apenas o `invokedynamic` e os reservados acima.
+Comentário: a especificação define **202 instruções válidas** (opcodes
+0x00–0xC9). Desses, **201 têm handler implementado** — todas menos
+`invokedynamic` (0xBA). A saída acima lista 55 entradas porque o comando
+percorre os 256 opcodes possíveis: além do `invokedynamic`, aparecem os
+54 opcodes reservados ou não definidos pela especificação (0xCA
+`breakpoint`, 0xCB–0xFE e 0xFF `impdep2`), que estão fora da faixa válida
+e não são exigidos. Esses opcodes não têm uso em bytecode gerado pelo
+javac para os programas suportados; o único válido sem implementação é o
+`invokedynamic`.
 
 ## Limitações conhecidas
 
