@@ -999,20 +999,13 @@ Esse é o diagrama das funções que utilizam essa função:</div>
   </dd>
 </dl>
 <dl class="section return"><dt>Retorna</dt><dd>true se desc é subtipo de target.</dd></dl>
-<p>Algoritmo recursivo: descritores idênticos casam; para elementos de classe, a classe real precisa ser subclasse do alvo (String[] instanceof <a class="el" href="structObject.html" title="Instância de classe Java com seus campos de instância.">Object</a>[]); subarrays comparam recursivamente; primitivos só casam com o mesmo primitivo. </p><dl class="params"><dt>Parâmetros</dt><dd>
-  <table class="params">
-    <tr><td class="paramdir">[in]</td><td class="paramname">desc</td><td>Descritor do array real. </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">target</td><td>Descritor do alvo. </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section return"><dt>Retorna</dt><dd>true se desc é subtipo de target. </dd></dl>
+<p>Algoritmo recursivo: descritores idênticos casam; para elementos de classe, a classe real precisa ser subclasse do alvo (String[] instanceof <a class="el" href="structObject.html" title="Instância de classe Java com seus campos de instância.">Object</a>[]); subarrays comparam recursivamente; primitivos só casam com o mesmo primitivo. </p><dl class="section return"><dt>Retorna</dt><dd>true se desc é subtipo de target. </dd></dl>
 
-<p class="definition">Definição na linha <a class="el" href="Interpreter_8cpp_source.html#l00614">614</a> do arquivo <a class="el" href="Interpreter_8cpp_source.html">Interpreter.cpp</a>.</p>
+<p class="definition">Definição na linha <a class="el" href="Interpreter_8cpp_source.html#l00612">612</a> do arquivo <a class="el" href="Interpreter_8cpp_source.html">Interpreter.cpp</a>.</p>
 
-<p class="reference">Referencias <a class="el" href="Interpreter_8hpp_source.html#l00258">area_</a>, <a class="el" href="Interpreter_8cpp_source.html#l00614">arrayDescMatches()</a>, <a class="el" href="MethodArea_8cpp_source.html#l00297">MethodArea::isSubclassOf()</a> e <a class="el" href="MethodArea_8cpp_source.html#l00052">MethodArea::load()</a>.</p>
+<p class="reference">Referencias <a class="el" href="Interpreter_8hpp_source.html#l00258">area_</a>, <a class="el" href="Interpreter_8cpp_source.html#l00612">arrayDescMatches()</a>, <a class="el" href="MethodArea_8cpp_source.html#l00297">MethodArea::isSubclassOf()</a> e <a class="el" href="MethodArea_8cpp_source.html#l00052">MethodArea::load()</a>.</p>
 
-<p class="reference">Referenciado(a) por <a class="el" href="Interpreter_8cpp_source.html#l00614">arrayDescMatches()</a> e <a class="el" href="Interpreter_8cpp_source.html#l00592">arrayMatches()</a>.</p>
+<p class="reference">Referenciado(a) por <a class="el" href="Interpreter_8cpp_source.html#l00612">arrayDescMatches()</a> e <a class="el" href="Interpreter_8cpp_source.html#l00592">arrayMatches()</a>.</p>
 <div class="dynheader">
 Este é o diagrama das funções utilizadas por essa função:</div>
 <div class="dyncontent">
@@ -1073,7 +1066,7 @@ Esse é o diagrama das funções que utilizam essa função:</div>
 
 <p class="definition">Definição na linha <a class="el" href="Interpreter_8cpp_source.html#l00592">592</a> do arquivo <a class="el" href="Interpreter_8cpp_source.html">Interpreter.cpp</a>.</p>
 
-<p class="reference">Referencias <a class="el" href="Interpreter_8cpp_source.html#l00614">arrayDescMatches()</a>, <a class="el" href="Runtime_8hpp_source.html#l00082">Array::elemClass</a> e <a class="el" href="Runtime_8hpp_source.html#l00081">Array::elemType</a>.</p>
+<p class="reference">Referencias <a class="el" href="Interpreter_8cpp_source.html#l00612">arrayDescMatches()</a>, <a class="el" href="Runtime_8hpp_source.html#l00082">Array::elemClass</a> e <a class="el" href="Runtime_8hpp_source.html#l00081">Array::elemType</a>.</p>
 
 <p class="reference">Referenciado(a) por <a class="el" href="Interpreter_8cpp_source.html#l00564">isInstance()</a>.</p>
 <div class="dynheader">
@@ -12486,7 +12479,7 @@ Esse é o diagrama das funções que utilizam essa função:</div>
 
 <p class="definition">Definição na linha <a class="el" href="Interpreter_8cpp_source.html#l00362">362</a> do arquivo <a class="el" href="Interpreter_8cpp_source.html">Interpreter.cpp</a>.</p>
 
-<p class="reference">Referencias <a class="el" href="Interpreter_8hpp_source.html#l00258">area_</a>, <a class="el" href="Runtime_8cpp_source.html#l00273">arraySetRef()</a>, <a class="el" href="Interpreter_8cpp_source.html#l00287">dottedName()</a>, <a class="el" href="MethodArea_8cpp_source.html#l00204">MethodArea::ensureInitialized()</a>, <a class="el" href="JavaException_8hpp_source.html#l00024">JavaException::ex</a>, <a class="el" href="Runtime_8cpp_source.html#l00032">internString()</a>, <a class="el" href="Interpreter_8cpp_source.html#l00402">invokeMethod()</a>, <a class="el" href="MethodArea_8cpp_source.html#l00052">MethodArea::load()</a>, <a class="el" href="jvm__main_8cpp_source.html#l00130">main()</a>, <a class="el" href="Interpreter_8cpp_source.html#l00505">printUncaught()</a>, <a class="el" href="MethodArea_8cpp_source.html#l00236">MethodArea::resolveMethod()</a> e <a class="el" href="Value_8cpp_source.html#l00090">toRef()</a>.</p>
+<p class="reference">Referencias <a class="el" href="Interpreter_8hpp_source.html#l00258">area_</a>, <a class="el" href="Runtime_8cpp_source.html#l00273">arraySetRef()</a>, <a class="el" href="Interpreter_8cpp_source.html#l00287">dottedName()</a>, <a class="el" href="MethodArea_8cpp_source.html#l00204">MethodArea::ensureInitialized()</a>, <a class="el" href="JavaException_8hpp_source.html#l00024">JavaException::ex</a>, <a class="el" href="Runtime_8cpp_source.html#l00032">internString()</a>, <a class="el" href="Interpreter_8cpp_source.html#l00402">invokeMethod()</a>, <a class="el" href="MethodArea_8cpp_source.html#l00052">MethodArea::load()</a>, <a class="el" href="jvm__main_8cpp_source.html#l00141">main()</a>, <a class="el" href="Interpreter_8cpp_source.html#l00505">printUncaught()</a>, <a class="el" href="MethodArea_8cpp_source.html#l00236">MethodArea::resolveMethod()</a> e <a class="el" href="Value_8cpp_source.html#l00090">toRef()</a>.</p>
 <div class="dynheader">
 Este é o diagrama das funções utilizadas por essa função:</div>
 <div class="dyncontent">
@@ -12574,7 +12567,7 @@ Esse é o diagrama das funções que utilizam essa função:</div>
 
 <p class="definition">Definição na linha <a class="el" href="Interpreter_8hpp_source.html#l00258">258</a> do arquivo <a class="el" href="Interpreter_8hpp_source.html">Interpreter.hpp</a>.</p>
 
-<p class="reference">Referenciado(a) por <a class="el" href="Interpreter_8hpp_source.html#l00084">area()</a>, <a class="el" href="Interpreter_8cpp_source.html#l00614">arrayDescMatches()</a>, <a class="el" href="Instructions__Invoke_8cpp_source.html#l00030">dispatchInvoke()</a>, <a class="el" href="Interpreter_8cpp_source.html#l00466">handleException()</a>, <a class="el" href="Interpreter_8cpp_source.html#l00564">isInstance()</a>, <a class="el" href="Instructions__Const_8cpp_source.html#l00168">loadConstant()</a>, <a class="el" href="Instructions__Object_8cpp_source.html#l00085">op_getstatic()</a>, <a class="el" href="Instructions__Invoke_8cpp_source.html#l00145">op_invokespecial()</a>, <a class="el" href="Instructions__Invoke_8cpp_source.html#l00162">op_invokestatic()</a>, <a class="el" href="Instructions__Object_8cpp_source.html#l00220">op_new()</a>, <a class="el" href="Instructions__Object_8cpp_source.html#l00110">op_putstatic()</a>, <a class="el" href="Interpreter_8cpp_source.html#l00505">printUncaught()</a>, <a class="el" href="Instructions__Object_8cpp_source.html#l00030">resolveField()</a>, <a class="el" href="Interpreter_8cpp_source.html#l00362">runMain()</a> e <a class="el" href="Interpreter_8cpp_source.html#l00544">throwJava()</a>.</p>
+<p class="reference">Referenciado(a) por <a class="el" href="Interpreter_8hpp_source.html#l00084">area()</a>, <a class="el" href="Interpreter_8cpp_source.html#l00612">arrayDescMatches()</a>, <a class="el" href="Instructions__Invoke_8cpp_source.html#l00030">dispatchInvoke()</a>, <a class="el" href="Interpreter_8cpp_source.html#l00466">handleException()</a>, <a class="el" href="Interpreter_8cpp_source.html#l00564">isInstance()</a>, <a class="el" href="Instructions__Const_8cpp_source.html#l00168">loadConstant()</a>, <a class="el" href="Instructions__Object_8cpp_source.html#l00085">op_getstatic()</a>, <a class="el" href="Instructions__Invoke_8cpp_source.html#l00145">op_invokespecial()</a>, <a class="el" href="Instructions__Invoke_8cpp_source.html#l00162">op_invokestatic()</a>, <a class="el" href="Instructions__Object_8cpp_source.html#l00220">op_new()</a>, <a class="el" href="Instructions__Object_8cpp_source.html#l00110">op_putstatic()</a>, <a class="el" href="Interpreter_8cpp_source.html#l00505">printUncaught()</a>, <a class="el" href="Instructions__Object_8cpp_source.html#l00030">resolveField()</a>, <a class="el" href="Interpreter_8cpp_source.html#l00362">runMain()</a> e <a class="el" href="Interpreter_8cpp_source.html#l00544">throwJava()</a>.</p>
 
 </div>
 </div>

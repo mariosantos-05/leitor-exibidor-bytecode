@@ -607,8 +607,6 @@ bool Interpreter::arrayMatches(const Array &a, const std::string &target) {
  *          elementos de classe, a classe real precisa ser subclasse do
  *          alvo (String[] instanceof Object[]); subarrays comparam
  *          recursivamente; primitivos só casam com o mesmo primitivo.
- * @param[in] desc    Descritor do array real.
- * @param[in] target  Descritor do alvo.
  * @return     true se desc é subtipo de target.
  */
 bool Interpreter::arrayDescMatches(const std::string &desc, const std::string &target) {

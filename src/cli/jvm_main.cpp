@@ -12,6 +12,7 @@
 
 #include <algorithm>
 #include <cstdio>
+#include <fstream>
 #include <iostream>
 #include <stdexcept>
 #include <string>
@@ -77,16 +78,26 @@ int runExhibit(const std::string &path) {
 /**
  * @brief  Executa o modo interpretador (jvm -i Classe -d dir [args...]).
  * @details Valida a versão do bytecode (major 45..52), o nome do arquivo
- *          x classe e repassa os argumentos ao main(String[]).
+ *          x classe e repassa os argumentos ao main(String[]). Se o
+ *          argumento é um CAMINHO cujo .class existe (ex. "examples/
+ *          fatorial" sem -d), deriva o diretório e o nome simples.
  * @param[in] classArg  Nome da classe principal (ou Classe.class/caminho).
  * @param[in] dir       Diretório do classpath.
  * @param[in] args      Argumentos do programa Java.
  * @return     Código de saída.
  */
-int runInterpret(const std::string &classArg, const std::string &dir,
+int runInterpret(const std::string &classArg, std::string dir,
                  const std::vector<std::string> &args) {
     try {
-        const std::string className = normalizeClassName(classArg);
+        std::string className = normalizeClassName(classArg);
+
+        // Caminho: "examples/fatorial" com dir padrão "." → dir examples.
+        const std::size_t slash = className.rfind('/');
+        if (slash != std::string::npos && dir == "." &&
+            std::ifstream(className + ".class").good()) {
+            dir = className.substr(0, slash);
+            className = className.substr(slash + 1);
+        }
 
         // Lê o .class para validar versão e nome do arquivo x classe.
         ClassReader reader;
@@ -105,7 +116,7 @@ int runInterpret(const std::string &classArg, const std::string &dir,
         return vm.runMain(className, args);
     } catch (const std::exception &error) {
         std::cout.flush();
-        std::cerr << "Error: " << error.what() << '\n';
+        std::cerr << error.what() << '\n';
         return 4;
     }
 }
