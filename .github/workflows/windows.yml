@@ -26,12 +26,12 @@ jobs:
           install: >-
             mingw-w64-i686-gcc
             mingw-w64-i686-cmake
-            make
+            mingw-w64-i686-ninja
 
-      - name: Configurar (CMake, MinGW Makefiles, -m32)
+      - name: Configurar (CMake, Ninja, -m32)
         run: >
           cmake -S . -B build
-          -G "MinGW Makefiles"
+          -G Ninja
           -DJVM_32BIT=ON
           -DBUILD_DOCS=OFF
 
