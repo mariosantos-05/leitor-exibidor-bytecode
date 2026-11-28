@@ -35,7 +35,7 @@ void printHelp(const char *prog) {
         "  " << prog << " -e <arquivo.class>                 Leitor-exibidor (mesma saida do bytecode_viewer_cli)\n"
         "  " << prog << " -i <ClassePrincipal> [-d <dir>] [args...]\n"
         "                                         Interpretador; procura <dir>/<ClassePrincipal>.class\n"
-        "                                         (aceita tambem \\\"Classe.class\\\" ou caminho; dir padrao = \".\\\")\n"
+        "                                         (aceita tambem \"Classe.class\" ou caminho; dir padrao = \".\")\n"
         "  " << prog << " --unimplemented                    Lista os bytecodes sem handler\n"
         "  " << prog << " -h | --help                        Ajuda\n"
         "\n"
