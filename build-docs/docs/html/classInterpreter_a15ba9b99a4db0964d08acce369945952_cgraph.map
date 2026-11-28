@@ -1,5 +1,0 @@
-<map id="Interpreter::op_iload_1" name="Interpreter::op_iload_1">
-<area shape="rect" id="Node000001" title="Executa iload_1: empilha locals[1]." alt="" coords="5,5,175,31"/>
-<area shape="rect" id="Node000002" href="$structFrame.html#ad28f45fa016c69c1522fae8b9fae772e" title=" " alt="" coords="223,5,325,31"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="175,15,209,15,209,21,175,21"/>
-</map>

@@ -1,5 +1,0 @@
-<map id="Natives::javaToString" name="Natives::javaToString">
-<area shape="rect" id="Node000001" title="Formata um double exatamente como Double.toString da JVM." alt="" coords="5,5,165,31"/>
-<area shape="rect" id="Node000002" href="$namespaceNatives.html#a4990e827fdbebb5d9920df5aec37943a" title="Formata um ponto flutuante com o algoritmo do Float/Double.toString." alt="" coords="213,5,412,31"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="166,15,200,15,200,21,166,21"/>
-</map>

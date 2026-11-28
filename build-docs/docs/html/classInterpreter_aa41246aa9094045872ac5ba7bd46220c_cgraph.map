@@ -1,5 +1,0 @@
-<map id="Interpreter::op_pop2" name="Interpreter::op_pop2">
-<area shape="rect" id="Node000001" title="Executa pop2: descarta os dois slots do topo (categoria 2)." alt="" coords="5,5,160,31"/>
-<area shape="rect" id="Node000002" href="$structFrame.html#ac7edd0a3466edafa702fc1f3f086a525" title=" " alt="" coords="208,5,303,31"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="160,15,194,15,194,21,160,21"/>
-</map>

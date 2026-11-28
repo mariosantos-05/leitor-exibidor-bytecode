@@ -1,5 +1,0 @@
-<map id="Interpreter::op_astore_0" name="Interpreter::op_astore_0">
-<area shape="rect" id="Node000001" title="Executa astore_0: guarda referência em locals[0]." alt="" coords="5,5,184,31"/>
-<area shape="rect" id="Node000002" href="$structFrame.html#ac7edd0a3466edafa702fc1f3f086a525" title=" " alt="" coords="232,5,327,31"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="184,15,219,15,219,21,184,21"/>
-</map>

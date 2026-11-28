@@ -1,5 +1,0 @@
-<map id="Interpreter::readU2" name="Interpreter::readU2">
-<area shape="rect" id="Node000001" title="Lê 2 bytes big&#45;endian sem sinal." alt="" coords="5,5,152,31"/>
-<area shape="rect" id="Node000002" href="$classInterpreter.html#af85adc01348ad8242b34d301ab4d0d87" title="Lê 1 byte sem sinal." alt="" coords="200,5,347,31"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="152,15,186,15,186,21,152,21"/>
-</map>

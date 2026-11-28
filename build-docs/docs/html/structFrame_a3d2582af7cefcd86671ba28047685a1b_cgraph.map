@@ -1,7 +1,0 @@
-<map id="Frame::popFloat" name="Frame::popFloat">
-<area shape="rect" id="Node000001" title=" " alt="" coords="5,31,133,56"/>
-<area shape="rect" id="Node000002" href="$structFrame.html#ac7edd0a3466edafa702fc1f3f086a525" title=" " alt="" coords="181,5,276,31"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="133,31,167,25,168,30,134,36"/>
-<area shape="rect" id="Node000003" href="$Value_8cpp.html#a7d36c536ac06534cd221ee984b6253ab" title="Converte os bits de um slot de volta para float." alt="" coords="182,55,275,80"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="134,50,169,56,168,61,133,56"/>
-</map>

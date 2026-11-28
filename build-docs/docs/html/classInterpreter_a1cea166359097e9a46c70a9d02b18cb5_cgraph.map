@@ -1,9 +1,0 @@
-<map id="Interpreter::op_dconst_0" name="Interpreter::op_dconst_0">
-<area shape="rect" id="Node000001" title="Executa dconst_0: empilha o double 0.0 (2 slots)." alt="" coords="5,31,185,56"/>
-<area shape="rect" id="Node000002" href="$structFrame.html#a4e9d433944d6b3fa6590ace264f424fe" title=" " alt="" coords="233,31,381,56"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="185,41,219,41,219,46,185,46"/>
-<area shape="rect" id="Node000003" href="$Value_8cpp.html#a0655728dab759d096a5455b3cf47561d" title="Divide um double em dois slots (hi e lo)." alt="" coords="429,5,541,31"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="381,30,415,25,416,30,382,35"/>
-<area shape="rect" id="Node000004" href="$structFrame.html#ad28f45fa016c69c1522fae8b9fae772e" title=" " alt="" coords="434,55,537,80"/>
-<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="382,51,421,56,420,61,381,56"/>
-</map>

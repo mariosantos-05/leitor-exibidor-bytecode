@@ -1,5 +1,0 @@
-<map id="Interpreter::op_dload_0" name="Interpreter::op_dload_0">
-<area shape="rect" id="Node000001" title="Executa dload_0: empilha double de locals[0..1]." alt="" coords="5,5,179,31"/>
-<area shape="rect" id="Node000002" href="$structFrame.html#ad28f45fa016c69c1522fae8b9fae772e" title=" " alt="" coords="227,5,329,31"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="179,15,213,15,213,21,179,21"/>
-</map>

@@ -1,7 +1,0 @@
-<map id="Frame::pushFloat" name="Frame::pushFloat">
-<area shape="rect" id="Node000001" title=" " alt="" coords="5,31,140,56"/>
-<area shape="rect" id="Node000002" href="$Value_8cpp.html#a0c40d54c25ed42182ec145fdb449071a" title="Converte um float nos bits do slot de 32 bits." alt="" coords="194,5,285,31"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="140,30,180,24,180,30,141,36"/>
-<area shape="rect" id="Node000003" href="$structFrame.html#ad28f45fa016c69c1522fae8b9fae772e" title=" " alt="" coords="188,55,291,80"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="141,50,175,55,174,61,140,56"/>
-</map>

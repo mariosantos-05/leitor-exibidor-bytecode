@@ -1,8 +1,0 @@
-<map id="Interpreter::buildMultiArray" name="Interpreter::buildMultiArray">
-<area shape="rect" id="Node000001" title="Constrói recursivamente as dimensões de um multianewarray." alt="" coords="5,31,204,56"/>
-<area shape="poly" id="edge2_Node000001_Node000001" title=" " alt="" coords="73,32,66,22,69,12,83,6,105,4,131,8,143,16,139,21,129,12,105,9,84,11,73,16,71,22,77,29"/>
-<area shape="rect" id="Node000002" href="$Runtime_8cpp.html#a31e4504888418dc0da8da1ad0772b9f5" title="Escreve referência (4 bytes)." alt="" coords="252,5,351,31"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="203,28,238,23,239,29,204,33"/>
-<area shape="rect" id="Node000003" href="$Value_8cpp.html#adaee66ef07c3bbc742ffc349f5140eea" title="Registra um objeto na tabela global e devolve a referência." alt="" coords="273,55,330,80"/>
-<area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="204,53,260,60,259,65,204,58"/>
-</map>

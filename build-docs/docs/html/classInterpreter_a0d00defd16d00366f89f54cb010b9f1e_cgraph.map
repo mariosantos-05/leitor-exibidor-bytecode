@@ -1,5 +1,0 @@
-<map id="Interpreter::op_ret" name="Interpreter::op_ret">
-<area shape="rect" id="Node000001" title="Executa ret: desvia para o endereço guardado na local." alt="" coords="5,5,145,31"/>
-<area shape="rect" id="Node000002" href="$classInterpreter.html#af85adc01348ad8242b34d301ab4d0d87" title="Lê 1 byte sem sinal." alt="" coords="193,5,340,31"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="146,15,179,15,179,21,146,21"/>
-</map>

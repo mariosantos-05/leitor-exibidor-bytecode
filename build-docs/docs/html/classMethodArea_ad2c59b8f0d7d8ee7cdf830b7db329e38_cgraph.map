@@ -1,7 +1,0 @@
-<map id="MethodArea::resolveMethod" name="MethodArea::resolveMethod">
-<area shape="rect" id="Node000001" title="Resolve um método por nome e descritor subindo a hierarquia." alt="" coords="5,5,212,31"/>
-<area shape="rect" id="Node000002" href="$classConstantPool.html#ab2ab1d99a43ba1bd5b71aa541e820821" title=" " alt="" coords="260,5,403,31"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="212,15,246,15,246,21,212,21"/>
-<area shape="rect" id="Node000003" href="$classConstantPool.html#a47eb57ea295dfad960e057e0766bdff6" title=" " alt="" coords="451,5,580,31"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="403,15,437,15,437,21,403,21"/>
-</map>

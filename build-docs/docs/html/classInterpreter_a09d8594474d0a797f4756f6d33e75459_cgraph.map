@@ -1,9 +1,0 @@
-<map id="Interpreter::op_lconst_1" name="Interpreter::op_lconst_1">
-<area shape="rect" id="Node000001" title="Executa lconst_1: empilha o long 1 (2 slots)." alt="" coords="5,31,181,56"/>
-<area shape="rect" id="Node000002" href="$structFrame.html#ad8d46d006e88803e2d2f2467ada74396" title=" " alt="" coords="229,31,363,56"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="182,41,215,41,215,46,182,46"/>
-<area shape="rect" id="Node000003" href="$Value_8cpp.html#a5eaeddedd33227afcd5536648e32431b" title="Divide um long em dois slots (hi e lo)." alt="" coords="414,5,510,31"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="362,31,400,25,401,30,363,36"/>
-<area shape="rect" id="Node000004" href="$structFrame.html#ad28f45fa016c69c1522fae8b9fae772e" title=" " alt="" coords="411,55,513,80"/>
-<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="363,50,397,55,397,61,362,56"/>
-</map>
