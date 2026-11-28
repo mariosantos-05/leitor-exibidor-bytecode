@@ -1,0 +1,29 @@
+literal: abcde
+concat tipos: x=1 2.5 c true null Coisa!
+length: 5
+charAt(0): a
+charAt(4): e
+literal a==b: true
+novo a==c: false
+novo a.equals(c): true
+substring(2): cde
+substring(2,5): cde
+indexOf('a'): 0
+indexOf('e'): 4
+indexOf('z'): -1
+isEmpty vazia: true
+isEmpty abc: false
+toUpperCase: ABCDE
+toLowerCase: hello
+compareTo apple/banana: -1
+compareTo abc/abc: 0
+compareTo banana/apple: 1
+hashCode abc: 96354
+concat: foobar
+StringBuilder: a12.5ctrue10
+StringBuilder length: 12
+reverse abcde: edcba
+StringBuffer: xy42
+StringBuffer reverse: 24yx
+new String(char[]): Ola
+nova.equals(Ola): true

@@ -6,6 +6,98 @@ As versões usadas do Java são 2, 6 e 8.
 
 Este projeto deve ser compilado com GCC usando `-std=c++11`.
 
+## Interpretador JVM (trabalho 2)
+
+Além do leitor-exibidor (trabalho 1, descrito nas seções seguintes), este
+repositório contém um **interpretador JVM** em C++11 que executa arquivos
+`.class` gerados por `javac` (Java 2/6/8). O código da JVM fica em
+`include/jvm/` e `src/jvm/`; o executável é o `jvm`, que também expõe o
+modo leitor-exibidor.
+
+### Como compilar
+
+**Linux:**
+
+```bash
+cmake -S . -B build -DBUILD_DOCS=OFF
+cmake --build build -j
+```
+
+**Windows / MinGW (32 bits):** use o ambiente MSYS2/MinGW-i686 e o gerador
+`MinGW Makefiles` com a opção `-DJVM_32BIT=ON` (compila e liga com `-m32`):
+
+```bash
+cmake -S . -B build -G "MinGW Makefiles" -DJVM_32BIT=ON -DBUILD_DOCS=OFF
+cmake --build build -j
+```
+
+### Uso do `jvm`
+
+```bash
+# Leitor-exibidor: mesma saída do bytecode_viewer_cli
+./build/src/jvm -e examples/fatorial.class
+
+# Interpretador: executa o main da classe principal
+#   -i <Classe>   nome interno da classe (aceita também Classe.class/caminho)
+#   -d <dir>      diretório do classpath (padrão: ".")
+./build/src/jvm -i fatorial -d examples
+
+# Repassa argumentos ao main(String[]) do programa Java
+./build/src/jvm -i fatorial -d examples 10
+
+# Lista os bytecodes que não possuem handler implementado
+./build/src/jvm --unimplemented
+
+# Ajuda
+./build/src/jvm --help
+```
+
+No Windows (MinGW), troque `./build/src/jvm` por `build\src\jvm.exe`.
+Os programas de exemplo estão em `examples/` (ex.: `fatorial.class`,
+`fibonacci.class`, `Excecoes.class`).
+
+Códigos de saída do `jvm`: `0` ok; `1` exceção Java não tratada; `2`
+bytecode não implementado; `3` nativo não suportado; `4` erro de
+leitura/arquivo.
+
+Status do interpretador: **201 das 202 instruções válidas** (opcodes
+0x00–0xC9) possuem handler — apenas `invokedynamic` (0xBA) não é
+implementado. As demais entradas listadas por `--unimplemented`
+(0xCA–0xFF) são opcodes reservados ou indefinidos pela especificação,
+fora da faixa válida.
+
+### Testes
+
+```bash
+# Testes registrados no CTest (a partir do diretório de build)
+cd build && ctest --output-on-failure
+```
+
+Também há um script de testes que compila e executa os programas Java de
+`examples/` (quando `javac`/`java` estão disponíveis):
+
+```bash
+./tests/run_java_tests.sh
+```
+
+### Documentação (Doxygen)
+
+Com `BUILD_DOCS=ON` (padrão), o alvo `docs` gera o site Doxygen a partir dos
+comentários e dos documentos em `docs/`:
+
+```bash
+cmake -S . -B build-docs -DBUILD_DOCS=ON
+cmake --build build-docs --target docs
+# Abra build-docs/docs/html/index.html
+```
+
+A documentação em Markdown complementa o site:
+
+- [Arquitetura da JVM](docs/ARQUITETURA.md) — fluxo de execução, exceções e
+  estruturas de dados.
+- [Decisões de projeto](docs/DECISOES.md) — escolhas de implementação.
+- [Entrega](docs/ENTREGA.md) — ambiente, builds e limitações conhecidas.
+
 ## Dependencias
 
 Este projeto usa CMake para o build. Dependências necessárias (resumido):

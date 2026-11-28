@@ -1,0 +1,36 @@
+VERMELHO 0 vermelho
+VERDE 1 verde
+AZUL 2 azul
+1
+-2
+0
+1
+true
+false
+VERMELHO
+VERDE
+cor: AZUL
+V
+G
+A
+6
+5
+42
+true
+false
+5
+-1
+1
+124
+5
+x
+x
+true
+false
+true
+false
+Q
+true
+true
+true
+false

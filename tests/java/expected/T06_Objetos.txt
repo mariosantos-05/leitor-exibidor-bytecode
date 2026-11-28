@@ -1,0 +1,24 @@
+p1.nome: Ana
+p1.id: 1
+p1.matricula: 123456789
+p1.saldo: 2500.75
+p1.ativo: true
+p1.idadeByte: 30
+p1.inicial: X
+p1.alturaCm: 175
+p1.peso: 70.5
+p1.endereco: Rua A, 10
+vazia.nome: SemNome
+vazia.id: 0
+vazia.ativo: true
+p1 apos setters: Ana Maria 987654321 3000.0
+p2.saldo antes: 1500.25
+p2.saldo depois: 1599.75
+identidade == p1: true
+copia == p1: false
+copia.nome: Ana Maria
+p3 == p1: true
+p2 == p1: false
+nula == null: true
+nula apos atribuir == null: false
+nula == p2: true

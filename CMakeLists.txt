@@ -8,6 +8,12 @@ set(CMAKE_POSITION_INDEPENDENT_CODE ON)
 
 option(BUILD_TESTING "Enable building tests" ON)
 option(BUILD_DOCS "Enable building docs (Doxygen)" ON)
+option(JVM_32BIT "Compilar em 32 bits (-m32)" OFF)
+
+if(JVM_32BIT)
+  add_compile_options(-m32)
+  add_link_options(-m32)
+endif()
 
 include(CTest)
 

@@ -1,0 +1,56 @@
+name: Windows (MinGW 32 bits)
+
+on:
+  push:
+    branches: [main, master, "feat/**"]
+  pull_request:
+    branches: [main, master]
+  workflow_dispatch:
+
+jobs:
+  build-windows-mingw32:
+    name: Build & Test (MinGW i686)
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: msys2 {0}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Configurar MSYS2 (MinGW 32 bits)
+        uses: msys2/setup-msys2@v2
+        with:
+          msystem: mingw32
+          update: false
+          install: >-
+            mingw-w64-i686-gcc
+            mingw-w64-i686-cmake
+            make
+
+      - name: Configurar (CMake, MinGW Makefiles, -m32)
+        run: >
+          cmake -S . -B build
+          -G "MinGW Makefiles"
+          -DJVM_32BIT=ON
+          -DBUILD_DOCS=OFF
+
+      - name: Compilar
+        run: cmake --build build -j
+
+      - name: Rodar CTest
+        working-directory: build
+        run: ctest --output-on-failure
+
+      - name: Rodar testes Java (se javac existir)
+        continue-on-error: true
+        run: |
+          if ! command -v javac >/dev/null 2>&1; then
+            echo "javac nao encontrado; pulando testes Java."
+            exit 0
+          fi
+          if [ -f tests/run_java_tests.sh ]; then
+            bash tests/run_java_tests.sh
+          else
+            echo "tests/run_java_tests.sh nao encontrado; pulando."
+          fi

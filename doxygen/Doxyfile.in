@@ -1,0 +1,131 @@
+# Doxyfile.in - template processado por configure_file (@ONLY).
+# As variáveis @CMAKE_SOURCE_DIR@ e @CMAKE_BINARY_DIR@ são substituídas pelo
+# CMake em tempo de configuração. Este arquivo NÃO deve ser editado como
+# Doxyfile final; use o gerado em ${CMAKE_BINARY_DIR}/docs/Doxyfile.
+
+#---------------------------------------------------------------------------
+# Informações do projeto
+#---------------------------------------------------------------------------
+PROJECT_NAME           = "JVM - Software Básico UnB 2026/2"
+PROJECT_NUMBER         = 0.1.0
+PROJECT_BRIEF          = "Leitor-exibidor de bytecode e interpretador JVM (C++11)"
+OUTPUT_DIRECTORY       = @CMAKE_BINARY_DIR@/docs
+
+#---------------------------------------------------------------------------
+# Entrada e análise
+#---------------------------------------------------------------------------
+INPUT                  = @CMAKE_SOURCE_DIR@/include \
+                         @CMAKE_SOURCE_DIR@/src \
+                         @CMAKE_SOURCE_DIR@/README.md \
+                         @CMAKE_SOURCE_DIR@/docs
+RECURSIVE              = YES
+USE_MDFILE_AS_MAINPAGE = @CMAKE_SOURCE_DIR@/README.md
+
+# Extrai tudo, inclusive membros privados e funções static, pois o projeto
+# é didático e a documentação interna é útil para a avaliação.
+EXTRACT_ALL            = YES
+EXTRACT_PRIVATE        = YES
+EXTRACT_STATIC         = YES
+EXTRACT_LOCAL_CLASSES  = YES
+
+# Navegação de código-fonte (SOURCE_BROWSER) e relações cruzadas.
+SOURCE_BROWSER         = YES
+INLINE_SOURCES         = NO
+REFERENCED_BY_RELATION = YES
+REFERENCES_RELATION    = YES
+REFERENCES_LINK_SOURCE = YES
+SOURCE_TOOLTIPS        = YES
+
+#---------------------------------------------------------------------------
+# Grafos (graphviz / dot)
+#---------------------------------------------------------------------------
+HAVE_DOT               = YES
+DOT_IMAGE_FORMAT       = svg
+INTERACTIVE_SVG        = NO
+CALL_GRAPH             = YES
+CALLER_GRAPH           = YES
+CLASS_GRAPH            = YES
+COLLABORATION_GRAPH    = YES
+INCLUDE_GRAPH          = YES
+INCLUDED_BY_GRAPH      = YES
+DOT_MULTI_TARGETS      = NO
+# Limite alto o suficiente para o grafo da initTable (registra ~200 handlers).
+DOT_GRAPH_MAX_NODES    = 400
+MAX_DOT_GRAPH_DEPTH    = 0
+
+#---------------------------------------------------------------------------
+# Saída
+#---------------------------------------------------------------------------
+OUTPUT_LANGUAGE        = Brazilian
+GENERATE_HTML          = YES
+HTML_OUTPUT            = html
+HTML_COLORSTYLE        = AUTO_LIGHT
+GENERATE_LATEX         = NO
+GENERATE_TREEVIEW      = YES
+DISABLE_INDEX          = NO
+FULL_SIDEBAR           = NO
+SEARCHENGINE           = YES
+
+#---------------------------------------------------------------------------
+# Avisos / qualidade da documentação
+#---------------------------------------------------------------------------
+QUIET                  = YES
+WARNINGS               = YES
+WARN_IF_UNDOCUMENTED   = YES
+# WARN_IF_INCOMPLETE não existe no Doxygen 1.9.8 (a checagem equivalente é
+# feita por WARN_IF_DOC_ERROR + WARN_NO_PARAMDOC abaixo).
+WARN_IF_DOC_ERROR      = YES
+WARN_NO_PARAMDOC       = YES
+WARN_AS_ERROR          = NO
+WARN_LOGFILE           =
+
+#---------------------------------------------------------------------------
+# Comportamento de parsing
+#---------------------------------------------------------------------------
+TAB_SIZE               = 4
+MARKDOWN_SUPPORT       = YES
+AUTOLINK_SUPPORT       = YES
+BUILTIN_STL_SUPPORT    = YES
+CPP_CLI_SUPPORT        = NO
+SIP_SUPPORT            = NO
+IDL_PROPERTY_SUPPORT   = YES
+SUBGROUPING            = YES
+TYPEDEF_HIDES_STRUCT   = NO
+JAVADOC_AUTOBRIEF      = NO
+QT_AUTOBRIEF           = NO
+MULTILINE_CPP_IS_BRIEF = NO
+INHERIT_DOCS           = YES
+SEPARATE_MEMBER_PAGES  = NO
+ALPHABETICAL_INDEX     = YES
+IGNORE_PREFIX          =
+
+#---------------------------------------------------------------------------
+# Pré-processamento mínimo (C++11 puro, sem macros escondendo estruturas)
+#---------------------------------------------------------------------------
+ENABLE_PREPROCESSING   = YES
+MACRO_EXPANSION        = YES
+EXPAND_ONLY_PREDEF     = NO
+SEARCH_INCLUDES        = YES
+INCLUDE_PATH           = @CMAKE_SOURCE_DIR@/include
+INCLUDE_FILE_PATTERNS  =
+PREDEFINED             =
+EXPAND_AS_DEFINED      =
+SKIP_FUNCTION_MACROS   = YES
+
+#---------------------------------------------------------------------------
+# Referências externas (vazias - projeto autocontido)
+#---------------------------------------------------------------------------
+TAGFILES               =
+GENERATE_TAGFILE       =
+ALLEXTERNALS           = NO
+EXTERNAL_GROUPS        = YES
+EXTERNAL_PAGES         = YES
+
+#---------------------------------------------------------------------------
+# Ordenação
+#---------------------------------------------------------------------------
+SORT_MEMBER_DOCS       = YES
+SORT_BRIEF_DOCS        = NO
+SORT_MEMBERS_CTORS_1ST = YES
+SORT_GROUP_NAMES       = NO
+SORT_BY_SCOPE_NAME     = NO

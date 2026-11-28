@@ -1,0 +1,4 @@
+externa/5 de externa
+externa/7 de externa
+R4_ClasseInterna$Interna
+true

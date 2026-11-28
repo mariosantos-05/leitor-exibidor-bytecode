@@ -1,0 +1,33 @@
+ladd long: 7000000003
+lsub long: -3
+lmul long: -21000000000
+ldiv 7/-2: -3
+lrem 7%-2: 1
+Long.MAX_VALUE + 1: -9223372036854775808
+Long.MIN_VALUE - 1: 9223372036854775807
+Long.MIN_VALUE / -1: -9223372036854775808
+Long.MIN_VALUE % -1: 0
+1L << 65: 2
+-8L >> 67: -1
+-8L >>> 67: 2305843009213693951
+dadd 7.5+2.0: 9.5
+dsub 7.5-2.0: 5.5
+dmul 7.5*2.0: 15.0
+ddiv 7.5/2.0: 3.75
+drem 7.5%2.0: 1.5
+fadd 7.5+2.0: 9.5
+fsub 7.5-2.0: 5.5
+fmul 7.5*2.0: 15.0
+fdiv 7.5/2.0: 3.75
+frem 7.5%2.0: 1.5
+1.0/0.0: Infinity
+-1.0/0.0: -Infinity
+0.0/0.0: NaN
+fim fdiv: Infinity
+fim negativo: -Infinity
+fim nan: NaN
+negativo zero: -0.0
+NaN != NaN: true
+NaN == NaN: false
+fmod 5.5%2.0: 1.5
+Float.MAX_VALUE * 2: Infinity

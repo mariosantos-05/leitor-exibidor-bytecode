@@ -1,0 +1,21 @@
+cachorro.falar: Au au
+gato.falar: Miau
+cachorro.descricao: Cachorro: Rex com 4 patas
+gato.descricao: Gato: Mimi com 4 patas
+Animal.nome (mae): Rex
+Cachorro.nome (filha): Cao:Rex
+animal[0] falar/descricao: Au au / Cachorro: Rex com 4 patas
+animal[1] falar/descricao: Miau / Gato: Mimi com 4 patas
+animal[2] falar/descricao: Ola / Loro com 2 patas
+interface f1.voz: Curupaco
+interface f2.voz: Bip bip
+cachorro instanceof Animal: true
+animal(gato) instanceof Cachorro: false
+papagaio instanceof Falante: true
+gato instanceof Falante: false
+cast valido falar: Au au
+Cachorro[Cao:Rex]
+Gato[Mimi]
+concatenacao toString: Cachorro[Cao:Rex] e Gato[Mimi]
+classe cachorro: Cachorro
+classe gato: Gato

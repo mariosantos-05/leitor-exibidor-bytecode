@@ -1,0 +1,17 @@
+1
+99
+true
+true
+false
+[I
+true
+bia/carlos
+[Ljava.lang.String;
+true
+true
+[[I
+1
+15
+oi
+true
+true
