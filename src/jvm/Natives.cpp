@@ -194,6 +194,45 @@ void setInstanceField(Interpreter &vm, Ref ref, const std::string &name,
     }
 }
 
+/**
+ * @brief  Lê um campo de instância largo (long/double: 2 slots hi/lo).
+ * @details Para os wrappers Long e Double, cujo campo `value` ocupa dois
+ *          slots consecutivos (layout de categoria 2 da JVM).
+ */
+void getInstanceWide(Interpreter &vm, Ref ref, const std::string &name,
+                     const std::string &desc, Slot &hi, Slot &lo) {
+    hi = 0;
+    lo = 0;
+    Object *obj = static_cast<Object *>(fromRef(ref));
+    if (obj == nullptr) {
+        return;
+    }
+    ClassRuntime *owner = nullptr;
+    const FieldSlotInfo *fs = vm.area().findField(obj->cls, name, desc, &owner);
+    if (fs == nullptr || fs->slotIndex + 1 >= static_cast<int>(obj->fields.size())) {
+        return;
+    }
+    hi = obj->fields[static_cast<std::size_t>(fs->slotIndex)];
+    lo = obj->fields[static_cast<std::size_t>(fs->slotIndex) + 1];
+}
+
+/**
+ * @brief  Grava um campo de instância largo (long/double: 2 slots hi/lo).
+ */
+void setInstanceWide(Interpreter &vm, Ref ref, const std::string &name,
+                     const std::string &desc, Slot hi, Slot lo) {
+    Object *obj = static_cast<Object *>(fromRef(ref));
+    if (obj == nullptr) {
+        return;
+    }
+    ClassRuntime *owner = nullptr;
+    const FieldSlotInfo *fs = vm.area().findField(obj->cls, name, desc, &owner);
+    if (fs != nullptr && fs->slotIndex + 1 < static_cast<int>(obj->fields.size())) {
+        obj->fields[static_cast<std::size_t>(fs->slotIndex)] = hi;
+        obj->fields[static_cast<std::size_t>(fs->slotIndex) + 1] = lo;
+    }
+}
+
 // ---------------------------------------------------------------------
 // java/lang/Object
 // ---------------------------------------------------------------------
@@ -582,6 +621,21 @@ void str_valueOfChars(Interpreter &, Frame &f) {
 void str_valueOfObj(Interpreter &vm, Frame &f) {
     const Ref r = f.popRef();
     f.pushRef(newString(objectText(vm, r)));
+}
+
+/**
+ * @brief  Nativa de String.toCharArray(): um char por byte.
+ * @details Segue a decisão de projeto das Strings por bytes (ASCII nos
+ *          testes): cada byte da String vira um char do array.
+ */
+void str_toCharArray(Interpreter &, Frame &f) {
+    JString *s = static_cast<JString *>(fromRef(f.popRef()));
+    Array *a = new Array('C', "", static_cast<int32_t>(s->value.size()));
+    for (std::size_t i = 0; i < s->value.size(); ++i) {
+        arraySetC(*a, static_cast<int32_t>(i),
+                  static_cast<uint16_t>(static_cast<uint8_t>(s->value[i])));
+    }
+    f.pushRef(toRef(a));
 }
 
 // ---------------------------------------------------------------------
@@ -1415,6 +1469,248 @@ void boolean_toString(Interpreter &vm, Frame &f) {
 }
 
 // ---------------------------------------------------------------------
+// Wrappers Long, Double, Float, Short e Byte (autoboxing, como Integer)
+// ---------------------------------------------------------------------
+
+/**
+ * @brief  Nativa de Long.valueOf(J): cria o wrapper com o campo value (2 slots).
+ */
+void long_valueOf(Interpreter &vm, Frame &f) {
+    const int64_t v = f.popLong();
+    ClassRuntime *c = vm.area().load("java/lang/Long");
+    Object *o = new Object(c, c->instanceSlotCount);
+    Slot hi = 0, lo = 0;
+    longToSlots(v, hi, lo);
+    setInstanceWide(vm, toRef(o), "value", "J", hi, lo);
+    f.pushRef(toRef(o));
+}
+
+/**
+ * @brief  Nativa de Long.longValue()J.
+ */
+void long_longValue(Interpreter &vm, Frame &f) {
+    const Ref self = f.popRef();
+    Slot hi = 0, lo = 0;
+    getInstanceWide(vm, self, "value", "J", hi, lo);
+    f.pushLong(slotsToLong(hi, lo));
+}
+
+/**
+ * @brief  Nativa de Long.toString().
+ */
+void long_toString(Interpreter &vm, Frame &f) {
+    const Ref self = f.popRef();
+    Slot hi = 0, lo = 0;
+    getInstanceWide(vm, self, "value", "J", hi, lo);
+    f.pushRef(newString(std::to_string(slotsToLong(hi, lo))));
+}
+
+/**
+ * @brief  Nativa de Long.equals(Object): mesmo tipo e mesmo valor.
+ */
+void long_equals(Interpreter &vm, Frame &f) {
+    const Ref other = f.popRef();
+    const Ref self = f.popRef();
+    HeapObj *o = fromRef(other);
+    bool eq = false;
+    if (o != nullptr && o->kind == HK_OBJECT && o->cls != nullptr &&
+        vm.area().isSubclassOf(o->cls, "java/lang/Long")) {
+        Slot a1 = 0, a2 = 0, b1 = 0, b2 = 0;
+        getInstanceWide(vm, self, "value", "J", a1, a2);
+        getInstanceWide(vm, other, "value", "J", b1, b2);
+        eq = a1 == b1 && a2 == b2;
+    }
+    f.pushInt(eq ? 1 : 0);
+}
+
+/**
+ * @brief  Nativa de Double.valueOf(D): cria o wrapper com o campo value (2 slots).
+ */
+void double_valueOf(Interpreter &vm, Frame &f) {
+    const double v = f.popDouble();
+    ClassRuntime *c = vm.area().load("java/lang/Double");
+    Object *o = new Object(c, c->instanceSlotCount);
+    Slot hi = 0, lo = 0;
+    doubleToSlots(v, hi, lo);
+    setInstanceWide(vm, toRef(o), "value", "D", hi, lo);
+    f.pushRef(toRef(o));
+}
+
+/**
+ * @brief  Nativa de Double.doubleValue()D.
+ */
+void double_doubleValue(Interpreter &vm, Frame &f) {
+    const Ref self = f.popRef();
+    Slot hi = 0, lo = 0;
+    getInstanceWide(vm, self, "value", "D", hi, lo);
+    f.pushDouble(slotsToDouble(hi, lo));
+}
+
+/**
+ * @brief  Nativa de Double.toString(): formato do Double.toString da JVM.
+ */
+void double_toString(Interpreter &vm, Frame &f) {
+    const Ref self = f.popRef();
+    Slot hi = 0, lo = 0;
+    getInstanceWide(vm, self, "value", "D", hi, lo);
+    f.pushRef(newString(Natives::javaToString(slotsToDouble(hi, lo))));
+}
+
+/**
+ * @brief  Nativa de Double.equals(Object): compara os BITS, como a JVM
+ *         (NaN.equals(NaN) é true; 0.0 não equals -0.0).
+ */
+void double_equals(Interpreter &vm, Frame &f) {
+    const Ref other = f.popRef();
+    const Ref self = f.popRef();
+    HeapObj *o = fromRef(other);
+    bool eq = false;
+    if (o != nullptr && o->kind == HK_OBJECT && o->cls != nullptr &&
+        vm.area().isSubclassOf(o->cls, "java/lang/Double")) {
+        Slot a1 = 0, a2 = 0, b1 = 0, b2 = 0;
+        getInstanceWide(vm, self, "value", "D", a1, a2);
+        getInstanceWide(vm, other, "value", "D", b1, b2);
+        eq = a1 == b1 && a2 == b2;
+    }
+    f.pushInt(eq ? 1 : 0);
+}
+
+/**
+ * @brief  Nativa de Float.valueOf(F): cria o wrapper com o campo value.
+ */
+void float_valueOf(Interpreter &vm, Frame &f) {
+    const float v = f.popFloat();
+    ClassRuntime *c = vm.area().load("java/lang/Float");
+    Object *o = new Object(c, c->instanceSlotCount);
+    setInstanceField(vm, toRef(o), "value", "F", floatToSlot(v));
+    f.pushRef(toRef(o));
+}
+
+/**
+ * @brief  Nativa de Float.floatValue()F.
+ */
+void float_floatValue(Interpreter &vm, Frame &f) {
+    const Ref self = f.popRef();
+    f.pushFloat(slotToFloat(getInstanceField(vm, self, "value", "F")));
+}
+
+/**
+ * @brief  Nativa de Float.toString(): formato do Float.toString da JVM.
+ */
+void float_toString(Interpreter &vm, Frame &f) {
+    const Ref self = f.popRef();
+    f.pushRef(newString(
+        Natives::javaToString(slotToFloat(getInstanceField(vm, self, "value", "F")))));
+}
+
+/**
+ * @brief  Nativa de Float.equals(Object): compara os bits (floatToIntBits),
+ *         como a JVM real.
+ */
+void float_equals(Interpreter &vm, Frame &f) {
+    const Ref other = f.popRef();
+    const Ref self = f.popRef();
+    HeapObj *o = fromRef(other);
+    bool eq = false;
+    if (o != nullptr && o->kind == HK_OBJECT && o->cls != nullptr &&
+        vm.area().isSubclassOf(o->cls, "java/lang/Float")) {
+        eq = getInstanceField(vm, self, "value", "F") ==
+             getInstanceField(vm, other, "value", "F");
+    }
+    f.pushInt(eq ? 1 : 0);
+}
+
+/**
+ * @brief  Nativa de Short.valueOf(S): short empilhado como int.
+ */
+void short_valueOf(Interpreter &vm, Frame &f) {
+    const int32_t v = f.popInt();
+    ClassRuntime *c = vm.area().load("java/lang/Short");
+    Object *o = new Object(c, c->instanceSlotCount);
+    setInstanceField(vm, toRef(o), "value", "S",
+                     static_cast<Slot>(static_cast<uint32_t>(v)));
+    f.pushRef(toRef(o));
+}
+
+/**
+ * @brief  Nativa de Short.shortValue()S.
+ */
+void short_shortValue(Interpreter &vm, Frame &f) {
+    const Ref self = f.popRef();
+    f.pushInt(static_cast<int32_t>(getInstanceField(vm, self, "value", "S")));
+}
+
+/**
+ * @brief  Nativa de Short.toString().
+ */
+void short_toString(Interpreter &vm, Frame &f) {
+    const Ref self = f.popRef();
+    f.pushRef(newString(std::to_string(
+        static_cast<int32_t>(getInstanceField(vm, self, "value", "S")))));
+}
+
+/**
+ * @brief  Nativa de Short.equals(Object): mesmo tipo e mesmo valor.
+ */
+void short_equals(Interpreter &vm, Frame &f) {
+    const Ref other = f.popRef();
+    const Ref self = f.popRef();
+    HeapObj *o = fromRef(other);
+    bool eq = false;
+    if (o != nullptr && o->kind == HK_OBJECT && o->cls != nullptr &&
+        vm.area().isSubclassOf(o->cls, "java/lang/Short")) {
+        eq = static_cast<int32_t>(getInstanceField(vm, self, "value", "S")) ==
+             static_cast<int32_t>(getInstanceField(vm, other, "value", "S"));
+    }
+    f.pushInt(eq ? 1 : 0);
+}
+
+/**
+ * @brief  Nativa de Byte.valueOf(B): byte empilhado como int.
+ */
+void byte_valueOf(Interpreter &vm, Frame &f) {
+    const int32_t v = f.popInt();
+    ClassRuntime *c = vm.area().load("java/lang/Byte");
+    Object *o = new Object(c, c->instanceSlotCount);
+    setInstanceField(vm, toRef(o), "value", "B",
+                     static_cast<Slot>(static_cast<uint32_t>(v)));
+    f.pushRef(toRef(o));
+}
+
+/**
+ * @brief  Nativa de Byte.byteValue()B.
+ */
+void byte_byteValue(Interpreter &vm, Frame &f) {
+    const Ref self = f.popRef();
+    f.pushInt(static_cast<int32_t>(getInstanceField(vm, self, "value", "B")));
+}
+
+/**
+ * @brief  Nativa de Byte.toString().
+ */
+void byte_toString(Interpreter &vm, Frame &f) {
+    const Ref self = f.popRef();
+    f.pushRef(newString(std::to_string(
+        static_cast<int32_t>(getInstanceField(vm, self, "value", "B")))));
+}
+
+/**
+ * @brief  Nativa de Byte.equals(Object): mesmo tipo e mesmo valor.
+ */
+void byte_equals(Interpreter &vm, Frame &f) {
+    const Ref other = f.popRef();
+    const Ref self = f.popRef();
+    HeapObj *o = fromRef(other);
+    bool eq = false;
+    if (o != nullptr && o->kind == HK_OBJECT && o->cls != nullptr &&
+        vm.area().isSubclassOf(o->cls, "java/lang/Byte")) {
+        eq = static_cast<int32_t>(getInstanceField(vm, self, "value", "B")) ==
+             static_cast<int32_t>(getInstanceField(vm, other, "value", "B"));
+    }
+    f.pushInt(eq ? 1 : 0);
+}
+
+// ---------------------------------------------------------------------
 // java/util/Objects
 // ---------------------------------------------------------------------
 
@@ -1742,6 +2038,7 @@ void registerAll(MethodArea &area) {
     addMethod(str, "valueOf", "(Z)Ljava/lang/String;", &str_valueOfZ);
     addMethod(str, "valueOf", "([C)Ljava/lang/String;", &str_valueOfChars);
     addMethod(str, "valueOf", "(Ljava/lang/Object;)Ljava/lang/String;", &str_valueOfObj);
+    addMethod(str, "toCharArray", "()[C", &str_toCharArray);
 
     // ---- java/lang/StringBuilder ----
     ClassRuntime *sb = makeClass(area, "java/lang/StringBuilder", "java/lang/Object");
@@ -1858,6 +2155,42 @@ void registerAll(MethodArea &area) {
     addMethod(integer, "equals", "(Ljava/lang/Object;)Z", &integer_equals);
     addMethod(integer, "hashCode", "()I", &integer_hashCode);
     addMethod(integer, "compareTo", "(Ljava/lang/Integer;)I", &integer_compareTo);
+
+    // ---- java/lang/Long, Double, Float, Short e Byte (autoboxing) ----
+    ClassRuntime *longCls = makeClass(area, "java/lang/Long", "java/lang/Object");
+    addField(longCls, "value", "J", false);
+    addMethod(longCls, "valueOf", "(J)Ljava/lang/Long;", &long_valueOf);
+    addMethod(longCls, "longValue", "()J", &long_longValue);
+    addMethod(longCls, "toString", "()Ljava/lang/String;", &long_toString);
+    addMethod(longCls, "equals", "(Ljava/lang/Object;)Z", &long_equals);
+
+    ClassRuntime *doubleCls = makeClass(area, "java/lang/Double", "java/lang/Object");
+    addField(doubleCls, "value", "D", false);
+    addMethod(doubleCls, "valueOf", "(D)Ljava/lang/Double;", &double_valueOf);
+    addMethod(doubleCls, "doubleValue", "()D", &double_doubleValue);
+    addMethod(doubleCls, "toString", "()Ljava/lang/String;", &double_toString);
+    addMethod(doubleCls, "equals", "(Ljava/lang/Object;)Z", &double_equals);
+
+    ClassRuntime *floatCls = makeClass(area, "java/lang/Float", "java/lang/Object");
+    addField(floatCls, "value", "F", false);
+    addMethod(floatCls, "valueOf", "(F)Ljava/lang/Float;", &float_valueOf);
+    addMethod(floatCls, "floatValue", "()F", &float_floatValue);
+    addMethod(floatCls, "toString", "()Ljava/lang/String;", &float_toString);
+    addMethod(floatCls, "equals", "(Ljava/lang/Object;)Z", &float_equals);
+
+    ClassRuntime *shortCls = makeClass(area, "java/lang/Short", "java/lang/Object");
+    addField(shortCls, "value", "S", false);
+    addMethod(shortCls, "valueOf", "(S)Ljava/lang/Short;", &short_valueOf);
+    addMethod(shortCls, "shortValue", "()S", &short_shortValue);
+    addMethod(shortCls, "toString", "()Ljava/lang/String;", &short_toString);
+    addMethod(shortCls, "equals", "(Ljava/lang/Object;)Z", &short_equals);
+
+    ClassRuntime *byteCls = makeClass(area, "java/lang/Byte", "java/lang/Object");
+    addField(byteCls, "value", "B", false);
+    addMethod(byteCls, "valueOf", "(B)Ljava/lang/Byte;", &byte_valueOf);
+    addMethod(byteCls, "byteValue", "()B", &byte_byteValue);
+    addMethod(byteCls, "toString", "()Ljava/lang/String;", &byte_toString);
+    addMethod(byteCls, "equals", "(Ljava/lang/Object;)Z", &byte_equals);
 
     // ---- java/lang/Character ----
     ClassRuntime *character = makeClass(area, "java/lang/Character", "java/lang/Object");
