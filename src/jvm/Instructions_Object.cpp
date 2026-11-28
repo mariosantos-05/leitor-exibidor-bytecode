@@ -253,9 +253,22 @@ void Interpreter::op_checkcast(Frame &f) {
     }
     if (!isInstance(r, target)) {
         HeapObj *obj = fromRef(r);
-        std::string runtimeName = obj != nullptr && obj->cls != nullptr
-                                      ? dottedName(obj->cls->name)
-                                      : "?";
+        std::string runtimeName;
+        if (obj != nullptr && obj->kind == HK_ARRAY) {
+            // Mensagem da JVM real usa o descritor do array ("[I").
+            Array *a = static_cast<Array *>(obj);
+            if (a->elemType == 'L') {
+                runtimeName = "[L" + a->elemClass + ";";
+            } else if (a->elemType == '[') {
+                runtimeName = "[" + a->elemClass;
+            } else {
+                runtimeName = "[" + std::string(1, a->elemType);
+            }
+        } else if (obj != nullptr && obj->cls != nullptr) {
+            runtimeName = dottedName(obj->cls->name);
+        } else {
+            runtimeName = "?";
+        }
         const std::string targetText = target[0] == '[' ? target : dottedName(target);
         throwJava("java/lang/ClassCastException",
                   "class " + runtimeName + " cannot be cast to class " + targetText +

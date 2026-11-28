@@ -167,6 +167,33 @@ struct ClassObj : HeapObj {
 void runtimeSetStringClasses(ClassRuntime *stringClass, ClassRuntime *sbClass);
 
 /**
+ * @brief  Registra a ClassRuntime usada como classe dos arrays.
+ *
+ * @details Arrays são Objects na JVM: clone/getClass/hashCode/equals/
+ *          toString despacham pela classe java/lang/Object. O Array é
+ *          criado antes de a MethodArea existir em alguns caminhos, então
+ *          a classe é injetada por este setter na inicialização do
+ *          interpretador (depois de Natives::registerAll).
+ *
+ * @param[in] arrayClass  ClassRuntime de java/lang/Object.
+ */
+void runtimeSetArrayClass(ClassRuntime *arrayClass);
+
+/**
+ * @brief  Cria (ou recupera) o objeto-classe de um nome, internado.
+ *
+ * @details A JVM real devolve o MESMO objeto Class para o mesmo tipo em
+ *          getClass()/ldc de classe, de modo que `a.getClass() ==
+ *          b.getClass()` e `x.getClass() == Foo.class` funcionam. A
+ *          tabela de interning garante a mesma semântica.
+ *
+ * @param[in] classClass  ClassRuntime sintética de java/lang/Class.
+ * @param[in] name        Nome interno da classe ou descritor de array.
+ * @return     Ref do ClassObj internado.
+ */
+Ref classObject(ClassRuntime *classClass, const std::string &name);
+
+/**
  * @brief  Cria (ou recupera) a string internada correspondente ao literal.
  *
  * @details Literais iguais devolvem o mesmo Ref (tabela de interning),

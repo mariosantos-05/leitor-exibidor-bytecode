@@ -29,6 +29,9 @@ Interpreter::Interpreter(MethodArea &area)
     Natives::registerAll(area);
     runtimeSetStringClasses(area.findLoaded("java/lang/String"),
                              area.findLoaded("java/lang/StringBuilder"));
+    // Arrays são Objects: clone/getClass/hashCode/equals/toString despacham
+    // pela classe Object dos receptores array.
+    runtimeSetArrayClass(area.findLoaded("java/lang/Object"));
     initTable();
 }
 

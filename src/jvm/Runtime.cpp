@@ -9,7 +9,9 @@
 namespace {
 ClassRuntime *g_stringClass = nullptr;      ///< ClassRuntime de java/lang/String.
 ClassRuntime *g_sbClass = nullptr;          ///< ClassRuntime de java/lang/StringBuilder.
+ClassRuntime *g_arrayClass = nullptr;       ///< ClassRuntime de java/lang/Object (classe dos arrays).
 std::map<std::string, Ref> g_interned;      ///< Tabela de interning de literais.
+std::map<std::string, Ref> g_classObjs;     ///< Objetos-classe internados (ldc/getClass).
 } // namespace
 
 /**
@@ -20,6 +22,16 @@ std::map<std::string, Ref> g_interned;      ///< Tabela de interning de literais
 void runtimeSetStringClasses(ClassRuntime *stringClass, ClassRuntime *sbClass) {
     g_stringClass = stringClass;
     g_sbClass = sbClass;
+}
+
+/**
+ * @brief  Registra a classe dos arrays (java/lang/Object).
+ * @details Chamada na inicialização do interpretador; o construtor de
+ *          Array usa este ponteiro para que invokevirtual/invokeinterface
+ *          despachem os métodos de Object em receptores array.
+ */
+void runtimeSetArrayClass(ClassRuntime *arrayClass) {
+    g_arrayClass = arrayClass;
 }
 
 /**
@@ -58,18 +70,31 @@ Ref newStringBuilder(ClassRuntime *cls, const std::string &value) {
 }
 
 /**
+ * @brief  Cria (ou recupera) o objeto-classe internado do nome dado.
+ * @details Mesma semântica da JVM real: getClass() e ldc de classe
+ *          devolvem o MESMO objeto para o mesmo tipo.
+ */
+Ref classObject(ClassRuntime *classClass, const std::string &name) {
+    std::map<std::string, Ref>::const_iterator it = g_classObjs.find(name);
+    if (it != g_classObjs.end()) {
+        return it->second;
+    }
+    const Ref r = toRef(new ClassObj(classClass, name));
+    g_classObjs[name] = r;
+    return r;
+}
+
+/**
  * @brief  Constrói o array com `data` zerado no tamanho adequado.
  * @details O vetor data é criado com length * arrayElemSize(elemType)
  *          bytes já zerados (std::vector<uint8_t> inicializa com 0).
+ *          A classe do array é java/lang/Object (injetada pelo setter):
+ *          checkcast/instanceof tratam arrays pelo elemType ANTES da
+ *          classe, então o cls só afeta o despacho dos métodos de Object.
  */
 Array::Array(char et, const std::string &ec, int32_t len)
-    : HeapObj(HK_ARRAY, nullptr), elemType(et), elemClass(ec), length(len),
+    : HeapObj(HK_ARRAY, g_arrayClass), elemType(et), elemClass(ec), length(len),
       data(static_cast<std::size_t>(len > 0 ? len : 0) * arrayElemSize(et), 0) {
-    // Arrays são Objects: cls aponta para java/lang/Object quando disponível.
-    if (cls == nullptr) {
-        // Preenchido depois pelo handler via runtimeSetArrayClass se preciso;
-        // checkcast/instanceof tratam arrays pelo elemType antes da classe.
-    }
 }
 
 /**

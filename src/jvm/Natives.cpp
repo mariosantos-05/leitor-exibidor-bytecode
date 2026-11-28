@@ -181,9 +181,43 @@ void obj_equals(Interpreter &, Frame &f) {
 }
 
 /**
+ * @brief  Nativa de Object.clone: cópia rasa de arrays e objetos.
+ * @details Arrays: novo Array com o mesmo tipo/length e CÓPIA dos bytes
+ *          (elementos de referência apontam para os mesmos objetos —
+ *          semântica de cópia rasa da JVM). Objetos: novo Object da
+ *          mesma classe com cópia dos campos (super.clone()). As demais
+ *          estruturas (String etc.) não são clonáveis: a JVM real lança
+ *          CloneNotSupportedException.
+ */
+void obj_clone(Interpreter &vm, Frame &f) {
+    const Ref self = f.popRef();
+    HeapObj *o = fromRef(self);
+    if (o == nullptr) {
+        f.pushRef(0);
+        return;
+    }
+    if (o->kind == HK_ARRAY) {
+        Array *a = static_cast<Array *>(o);
+        Array *c = new Array(a->elemType, a->elemClass, a->length);
+        c->data = a->data;
+        f.pushRef(toRef(c));
+        return;
+    }
+    if (o->kind == HK_OBJECT) {
+        Object *obj = static_cast<Object *>(o);
+        Object *c = new Object(obj->cls, static_cast<int>(obj->fields.size()));
+        c->fields = obj->fields;
+        f.pushRef(toRef(c));
+        return;
+    }
+    vm.throwJava("java/lang/CloneNotSupportedException", "");
+}
+
+/**
  * @brief  Nativa de Object.getClass: objeto-classe sintético do receptor.
  * @details Arrays devolvem o descritor como nome ("[I"); objetos, o nome
- *          interno da classe real (despacho dinâmico correto).
+ *          interno da classe real (despacho dinâmico correto). O objeto
+ *          é INTERNADO: o mesmo tipo devolve sempre o mesmo Class.
  */
 void obj_getClass(Interpreter &vm, Frame &f) {
     const Ref self = f.popRef();
@@ -204,11 +238,14 @@ void obj_getClass(Interpreter &vm, Frame &f) {
         }
     }
     ClassRuntime *classClass = vm.area().load("java/lang/Class");
-    f.pushRef(toRef(new ClassObj(classClass, name)));
+    f.pushRef(classObject(classClass, name));
 }
 
 /**
  * @brief  Nativa de Class.getName: nome dotted (ou descritor de array).
+ * @details Descritores de array mantêm a forma "[I"/"[[I", mas o nome de
+ *          classe dentro de "[L...;" é pontuado, como na JVM real:
+ *          String[].getClass().getName() → "[Ljava.lang.String;".
  */
 void class_getName(Interpreter &, Frame &f) {
     const Ref self = f.popRef();
@@ -217,7 +254,15 @@ void class_getName(Interpreter &, Frame &f) {
     if (o != nullptr && o->kind == HK_CLASS) {
         name = static_cast<ClassObj *>(o)->name;
     }
-    if (!name.empty() && name[0] != '[') {
+    if (!name.empty() && name[0] == '[') {
+        const std::size_t lpos = name.find('L');
+        if (lpos != std::string::npos && name.size() > lpos + 2 &&
+            name[name.size() - 1] == ';') {
+            name = name.substr(0, lpos + 1) +
+                   Interpreter::dottedName(name.substr(lpos + 1, name.size() - lpos - 2)) +
+                   ";";
+        }
+    } else if (!name.empty()) {
         name = Interpreter::dottedName(name);
     }
     f.pushRef(newString(name));
@@ -1185,6 +1230,7 @@ void registerAll(MethodArea &area) {
     addMethod(object, "hashCode", "()I", &obj_hashCode);
     addMethod(object, "equals", "(Ljava/lang/Object;)Z", &obj_equals);
     addMethod(object, "getClass", "()Ljava/lang/Class;", &obj_getClass);
+    addMethod(object, "clone", "()Ljava/lang/Object;", &obj_clone);
 
     // ---- java/lang/Class ----
     ClassRuntime *classClass = makeClass(area, "java/lang/Class", "java/lang/Object");

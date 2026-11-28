@@ -177,9 +177,9 @@ void Interpreter::loadConstant(Frame &f, u2 index) {
         case 8: // CONSTANT_String (internada)
             f.pushRef(internString(f.cp->utf8(entry.index1)));
             return;
-        case 7: { // CONSTANT_Class (objeto sintético)
+        case 7: { // CONSTANT_Class (objeto sintético internado)
             ClassRuntime *classClass = area_.load("java/lang/Class");
-            f.pushRef(toRef(new ClassObj(classClass, f.cp->className(index))));
+            f.pushRef(classObject(classClass, f.cp->className(index)));
             return;
         }
         default:
