@@ -2,6 +2,7 @@ add_library(bytecode_viewer STATIC
   bytecode_viewer/ConstantPool.cpp
   bytecode_viewer/BytecodeDecoder.cpp
   bytecode_viewer/ClassReader.cpp
+  bytecode_viewer/Printer.cpp
 )
 
 target_include_directories(bytecode_viewer PUBLIC
@@ -14,7 +15,35 @@ add_executable(bytecode_viewer_cli
 )
 target_link_libraries(bytecode_viewer_cli PRIVATE bytecode_viewer)
 
+add_library(jvm_core STATIC
+  jvm/Value.cpp
+  jvm/Runtime.cpp
+  jvm/MethodArea.cpp
+  jvm/Frame.cpp
+  jvm/Interpreter.cpp
+  jvm/Instructions_Const.cpp
+  jvm/Instructions_LoadStore.cpp
+  jvm/Instructions_Stack.cpp
+  jvm/Instructions_Math.cpp
+  jvm/Instructions_Conv.cpp
+  jvm/Instructions_Compare.cpp
+  jvm/Instructions_Control.cpp
+  jvm/Instructions_Object.cpp
+  jvm/Instructions_Invoke.cpp
+  jvm/Instructions_Array.cpp
+  jvm/Natives.cpp
+)
+target_link_libraries(jvm_core PUBLIC bytecode_viewer)
+target_compile_options(jvm_core PRIVATE -Wall -Wextra)
+
+add_executable(jvm
+  cli/jvm_main.cpp
+)
+target_link_libraries(jvm PRIVATE jvm_core)
+target_compile_options(jvm PRIVATE -Wall -Wextra)
+
 install(TARGETS bytecode_viewer EXPORT bytecode_viewerTargets
   ARCHIVE DESTINATION lib
   LIBRARY DESTINATION lib)
 install(TARGETS bytecode_viewer_cli RUNTIME DESTINATION bin)
+install(TARGETS jvm RUNTIME DESTINATION bin)
