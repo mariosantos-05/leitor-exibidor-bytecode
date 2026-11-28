@@ -69,12 +69,25 @@ std::string objectText(Interpreter &vm, Ref objRef) {
         return Natives::defaultToString(objRef);
     }
     MethodRef r = vm.area().resolveMethod(o->cls, "toString", "()Ljava/lang/String;");
-    if (r.owner != nullptr && r.info != nullptr) {
-        // toString() reescrito pelo usuário: invoca o método Java.
-        std::vector<Slot> args(1);
-        args[0] = objRef;
-        vm.invokeMethod(r.owner, r.info, args);
-        const Ref res = vm.callerFrame().popRef();
+    if (r.owner != nullptr) {
+        Ref res = 0;
+        if (r.info != nullptr) {
+            // toString() reescrito pelo usuário: invoca o método Java.
+            std::vector<Slot> args(1);
+            args[0] = objRef;
+            vm.invokeMethod(r.owner, r.info, args);
+            res = vm.callerFrame().popRef();
+        } else if (r.native != nullptr) {
+            // toString() nativo (wrappers, Enum): chama a nativa com um
+            // frame temporário que carrega só o `this`.
+            Frame tf;
+            tf.cls = r.owner;
+            tf.pushRef(objRef);
+            r.native(vm, tf);
+            if (!tf.stack.empty()) {
+                res = tf.popRef();
+            }
+        }
         if (res != 0) {
             HeapObj *rh = fromRef(res);
             if (rh != nullptr && rh->kind == HK_STRING) {
@@ -143,6 +156,42 @@ int addField(ClassRuntime *c, const std::string &name, const std::string &descri
  */
 void addMethod(ClassRuntime *c, const std::string &name, const std::string &desc, NativeFn fn) {
     c->nativeMethods[name + ":" + desc] = fn;
+}
+
+/**
+ * @brief  Lê um campo de instância (slot único) de um objeto.
+ * @details Sobe a hierarquia via findField (campos herdados, como os
+ *          name/ordinal de java/lang/Enum nos enums do usuário).
+ * @return     Valor do slot, ou 0 se o campo não existir.
+ */
+Slot getInstanceField(Interpreter &vm, Ref ref, const std::string &name,
+                      const std::string &desc) {
+    Object *obj = static_cast<Object *>(fromRef(ref));
+    if (obj == nullptr) {
+        return 0;
+    }
+    ClassRuntime *owner = nullptr;
+    const FieldSlotInfo *fs = vm.area().findField(obj->cls, name, desc, &owner);
+    if (fs == nullptr || fs->slotIndex >= static_cast<int>(obj->fields.size())) {
+        return 0;
+    }
+    return obj->fields[static_cast<std::size_t>(fs->slotIndex)];
+}
+
+/**
+ * @brief  Grava um campo de instância (slot único) de um objeto.
+ */
+void setInstanceField(Interpreter &vm, Ref ref, const std::string &name,
+                     const std::string &desc, Slot v) {
+    Object *obj = static_cast<Object *>(fromRef(ref));
+    if (obj == nullptr) {
+        return;
+    }
+    ClassRuntime *owner = nullptr;
+    const FieldSlotInfo *fs = vm.area().findField(obj->cls, name, desc, &owner);
+    if (fs != nullptr && fs->slotIndex < static_cast<int>(obj->fields.size())) {
+        obj->fields[static_cast<std::size_t>(fs->slotIndex)] = v;
+    }
 }
 
 // ---------------------------------------------------------------------
@@ -1085,6 +1134,287 @@ void integer_parseInt(Interpreter &vm, Frame &f) {
 }
 
 // ---------------------------------------------------------------------
+// java/lang/Enum (superclasse sintética dos enums do usuário)
+// ---------------------------------------------------------------------
+
+/**
+ * @brief  Nativa de Enum.`<init>`(String, int): guarda name e ordinal.
+ * @details O `<init>` do enum do usuário repassa (name, ordinal) ao
+ *          super via invokespecial; os campos ficam nos slots herdados.
+ */
+void enum_init(Interpreter &vm, Frame &f) {
+    const int32_t ordinal = f.popInt();
+    const Ref nameRef = f.popRef();
+    const Ref self = f.popRef();
+    setInstanceField(vm, self, "name", "Ljava/lang/String;", nameRef);
+    setInstanceField(vm, self, "ordinal", "I",
+                     static_cast<Slot>(static_cast<uint32_t>(ordinal)));
+}
+
+/**
+ * @brief  Nativa de Enum.ordinal().
+ */
+void enum_ordinal(Interpreter &vm, Frame &f) {
+    const Ref self = f.popRef();
+    f.pushInt(static_cast<int32_t>(getInstanceField(vm, self, "ordinal", "I")));
+}
+
+/**
+ * @brief  Nativa de Enum.name().
+ */
+void enum_name(Interpreter &vm, Frame &f) {
+    const Ref self = f.popRef();
+    f.pushRef(getInstanceField(vm, self, "name", "Ljava/lang/String;"));
+}
+
+/**
+ * @brief  Nativa de Enum.toString(): devolve o próprio campo name.
+ */
+void enum_toString(Interpreter &vm, Frame &f) {
+    const Ref self = f.popRef();
+    f.pushRef(getInstanceField(vm, self, "name", "Ljava/lang/String;"));
+}
+
+/**
+ * @brief  Nativa de Enum.equals(Object): identidade (constante é singleton).
+ */
+void enum_equals(Interpreter &, Frame &f) {
+    const Ref other = f.popRef();
+    const Ref self = f.popRef();
+    f.pushInt(self == other ? 1 : 0);
+}
+
+/**
+ * @brief  Nativa de Enum.hashCode(): identidade (ref).
+ */
+void enum_hashCode(Interpreter &, Frame &f) {
+    const Ref self = f.popRef();
+    f.pushInt(static_cast<int32_t>(self));
+}
+
+/**
+ * @brief  Nativa de Enum.compareTo(Enum): ordinal próprio menos o do outro.
+ */
+void enum_compareTo(Interpreter &vm, Frame &f) {
+    const Ref other = f.popRef();
+    const Ref self = f.popRef();
+    const int32_t a = static_cast<int32_t>(getInstanceField(vm, self, "ordinal", "I"));
+    const int32_t b = static_cast<int32_t>(getInstanceField(vm, other, "ordinal", "I"));
+    f.pushInt(a - b);
+}
+
+/**
+ * @brief  Nativa de Enum.valueOf(Class, String): constante pelo nome.
+ * @details Lê o campo static do nome dado na classe do enum (descritor
+ *          "L<Classe>;"); o `values()`/`valueOf(String)` gerados pelo
+ *          javac repassam para cá. O <clinit> da classe já garantiu as
+ *          constantes (valueOf só roda depois da inicialização).
+ * @throws IllegalArgumentException se não existir a constante.
+ */
+void enum_valueOf(Interpreter &vm, Frame &f) {
+    const Ref nameRef = f.popRef();
+    const Ref classRef = f.popRef();
+    HeapObj *co = fromRef(classRef);
+    std::string clsName;
+    if (co != nullptr && co->kind == HK_CLASS) {
+        clsName = static_cast<ClassObj *>(co)->name;
+    }
+    std::string constName;
+    if (nameRef != 0) {
+        constName = static_cast<JString *>(fromRef(nameRef))->value;
+    }
+    ClassRuntime *ec = vm.area().load(clsName);
+    vm.area().ensureInitialized(ec, vm);
+    ClassRuntime *owner = nullptr;
+    const FieldSlotInfo *fs = vm.area().findField(ec, constName, "L" + clsName + ";", &owner);
+    if (fs == nullptr) {
+        vm.throwJava("java/lang/IllegalArgumentException",
+                     "No enum constant " + Interpreter::dottedName(clsName) + "." + constName);
+        return;
+    }
+    f.pushRef(owner->statics[static_cast<std::size_t>(fs->slotIndex)]);
+}
+
+// ---------------------------------------------------------------------
+// java/lang/Integer (wrapper p/ autoboxing)
+// ---------------------------------------------------------------------
+
+/**
+ * @brief  Nativa de Integer.valueOf(I): cria o wrapper com o campo value.
+ */
+void integer_valueOf(Interpreter &vm, Frame &f) {
+    const int32_t v = f.popInt();
+    ClassRuntime *c = vm.area().load("java/lang/Integer");
+    Object *o = new Object(c, c->instanceSlotCount);
+    setInstanceField(vm, toRef(o), "value", "I",
+                     static_cast<Slot>(static_cast<uint32_t>(v)));
+    f.pushRef(toRef(o));
+}
+
+/**
+ * @brief  Nativa de Integer.intValue().
+ */
+void integer_intValue(Interpreter &vm, Frame &f) {
+    const Ref self = f.popRef();
+    f.pushInt(static_cast<int32_t>(getInstanceField(vm, self, "value", "I")));
+}
+
+/**
+ * @brief  Nativa de Integer.toString().
+ */
+void integer_toString(Interpreter &vm, Frame &f) {
+    const Ref self = f.popRef();
+    f.pushRef(newString(std::to_string(
+        static_cast<int32_t>(getInstanceField(vm, self, "value", "I")))));
+}
+
+/**
+ * @brief  Nativa de Integer.toString(I) static.
+ */
+void integer_toStringStatic(Interpreter &, Frame &f) {
+    f.pushRef(newString(std::to_string(f.popInt())));
+}
+
+/**
+ * @brief  Nativa de Integer.equals(Object): compara valores.
+ */
+void integer_equals(Interpreter &vm, Frame &f) {
+    const Ref other = f.popRef();
+    const Ref self = f.popRef();
+    HeapObj *o = fromRef(other);
+    bool eq = false;
+    if (o != nullptr && o->kind == HK_OBJECT && o->cls != nullptr &&
+        vm.area().isSubclassOf(o->cls, "java/lang/Integer")) {
+        eq = static_cast<int32_t>(getInstanceField(vm, self, "value", "I")) ==
+             static_cast<int32_t>(getInstanceField(vm, other, "value", "I"));
+    }
+    f.pushInt(eq ? 1 : 0);
+}
+
+/**
+ * @brief  Nativa de Integer.hashCode(): o próprio valor.
+ */
+void integer_hashCode(Interpreter &vm, Frame &f) {
+    const Ref self = f.popRef();
+    f.pushInt(static_cast<int32_t>(getInstanceField(vm, self, "value", "I")));
+}
+
+/**
+ * @brief  Nativa de Integer.compareTo(Integer): Integer.compare (sem overflow).
+ */
+void integer_compareTo(Interpreter &vm, Frame &f) {
+    const Ref other = f.popRef();
+    const Ref self = f.popRef();
+    const int32_t a = static_cast<int32_t>(getInstanceField(vm, self, "value", "I"));
+    const int32_t b = static_cast<int32_t>(getInstanceField(vm, other, "value", "I"));
+    f.pushInt(a < b ? -1 : (a == b ? 0 : 1));
+}
+
+// ---------------------------------------------------------------------
+// java/lang/Character e java/lang/Boolean (wrappers mínimos)
+// ---------------------------------------------------------------------
+
+/**
+ * @brief  Nativa de Character.valueOf(C).
+ */
+void character_valueOf(Interpreter &vm, Frame &f) {
+    const int32_t v = f.popInt(); // char empilhado como int
+    ClassRuntime *c = vm.area().load("java/lang/Character");
+    Object *o = new Object(c, c->instanceSlotCount);
+    setInstanceField(vm, toRef(o), "value", "C",
+                     static_cast<Slot>(static_cast<uint32_t>(v)));
+    f.pushRef(toRef(o));
+}
+
+/**
+ * @brief  Nativa de Character.charValue().
+ */
+void character_charValue(Interpreter &vm, Frame &f) {
+    const Ref self = f.popRef();
+    f.pushInt(static_cast<int32_t>(getInstanceField(vm, self, "value", "C")));
+}
+
+/**
+ * @brief  Nativa de Character.isDigit(C) (ASCII).
+ */
+void character_isDigit(Interpreter &, Frame &f) {
+    const int32_t c = f.popInt();
+    f.pushInt(c >= '0' && c <= '9' ? 1 : 0);
+}
+
+/**
+ * @brief  Nativa de Character.isLetter(C) (ASCII).
+ */
+void character_isLetter(Interpreter &, Frame &f) {
+    const int32_t c = f.popInt();
+    f.pushInt((c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') ? 1 : 0);
+}
+
+/**
+ * @brief  Nativa de Character.toUpperCase(C) (ASCII).
+ */
+void character_toUpperCase(Interpreter &, Frame &f) {
+    const int32_t c = f.popInt();
+    f.pushInt(c >= 'a' && c <= 'z' ? c - 'a' + 'A' : c);
+}
+
+/**
+ * @brief  Nativa de Character.toString(): o caractere como String.
+ */
+void character_toString(Interpreter &vm, Frame &f) {
+    const Ref self = f.popRef();
+    std::string s;
+    Natives::appendUtf8(s, static_cast<uint32_t>(
+                               static_cast<int32_t>(getInstanceField(vm, self, "value", "C"))));
+    f.pushRef(newString(s));
+}
+
+/**
+ * @brief  Nativa de Boolean.valueOf(Z).
+ */
+void boolean_valueOf(Interpreter &vm, Frame &f) {
+    const int32_t v = f.popInt();
+    ClassRuntime *c = vm.area().load("java/lang/Boolean");
+    Object *o = new Object(c, c->instanceSlotCount);
+    setInstanceField(vm, toRef(o), "value", "Z",
+                     static_cast<Slot>(static_cast<uint32_t>(v)));
+    f.pushRef(toRef(o));
+}
+
+/**
+ * @brief  Nativa de Boolean.booleanValue().
+ */
+void boolean_booleanValue(Interpreter &vm, Frame &f) {
+    const Ref self = f.popRef();
+    f.pushInt(static_cast<int32_t>(getInstanceField(vm, self, "value", "Z")));
+}
+
+/**
+ * @brief  Nativa de Boolean.equals(Object): compara valores.
+ */
+void boolean_equals(Interpreter &vm, Frame &f) {
+    const Ref other = f.popRef();
+    const Ref self = f.popRef();
+    HeapObj *o = fromRef(other);
+    bool eq = false;
+    if (o != nullptr && o->kind == HK_OBJECT && o->cls != nullptr &&
+        vm.area().isSubclassOf(o->cls, "java/lang/Boolean")) {
+        eq = static_cast<int32_t>(getInstanceField(vm, self, "value", "Z")) ==
+             static_cast<int32_t>(getInstanceField(vm, other, "value", "Z"));
+    }
+    f.pushInt(eq ? 1 : 0);
+}
+
+/**
+ * @brief  Nativa de Boolean.toString(): "true"/"false".
+ */
+void boolean_toString(Interpreter &vm, Frame &f) {
+    const Ref self = f.popRef();
+    const bool v = getInstanceField(vm, self, "value", "Z") != 0;
+    f.pushRef(newString(v ? "true" : "false"));
+}
+
+// ---------------------------------------------------------------------
 // java/util/Objects
 // ---------------------------------------------------------------------
 
@@ -1500,9 +1830,60 @@ void registerAll(MethodArea &area) {
     addMethod(math, "round", "(D)J", &math_roundD);
     addMethod(math, "round", "(F)I", &math_roundF);
 
-    // ---- java/lang/Integer ----
+    // ---- java/lang/Enum (superclasse dos enums do usuário) ----
+    // O javac gera <init>(String,I) que repassa ao super; values() usa
+    // clone de array (já suportado) e valueOf(String) repassa ao
+    // Enum.valueOf(Class,String) estático.
+    ClassRuntime *enumCls = makeClass(area, "java/lang/Enum", "java/lang/Object");
+    addField(enumCls, "name", "Ljava/lang/String;", false);
+    addField(enumCls, "ordinal", "I", false);
+    addMethod(enumCls, "<init>", "(Ljava/lang/String;I)V", &enum_init);
+    addMethod(enumCls, "ordinal", "()I", &enum_ordinal);
+    addMethod(enumCls, "name", "()Ljava/lang/String;", &enum_name);
+    addMethod(enumCls, "toString", "()Ljava/lang/String;", &enum_toString);
+    addMethod(enumCls, "equals", "(Ljava/lang/Object;)Z", &enum_equals);
+    addMethod(enumCls, "hashCode", "()I", &enum_hashCode);
+    addMethod(enumCls, "compareTo", "(Ljava/lang/Enum;)I", &enum_compareTo);
+    addMethod(enumCls, "valueOf", "(Ljava/lang/Class;Ljava/lang/String;)Ljava/lang/Enum;",
+              &enum_valueOf);
+
+    // ---- java/lang/Integer (autoboxing) ----
     ClassRuntime *integer = makeClass(area, "java/lang/Integer", "java/lang/Object");
+    addField(integer, "value", "I", false);
     addMethod(integer, "parseInt", "(Ljava/lang/String;)I", &integer_parseInt);
+    addMethod(integer, "valueOf", "(I)Ljava/lang/Integer;", &integer_valueOf);
+    addMethod(integer, "intValue", "()I", &integer_intValue);
+    addMethod(integer, "toString", "()Ljava/lang/String;", &integer_toString);
+    addMethod(integer, "toString", "(I)Ljava/lang/String;", &integer_toStringStatic);
+    addMethod(integer, "equals", "(Ljava/lang/Object;)Z", &integer_equals);
+    addMethod(integer, "hashCode", "()I", &integer_hashCode);
+    addMethod(integer, "compareTo", "(Ljava/lang/Integer;)I", &integer_compareTo);
+
+    // ---- java/lang/Character ----
+    ClassRuntime *character = makeClass(area, "java/lang/Character", "java/lang/Object");
+    addField(character, "value", "C", false);
+    addMethod(character, "valueOf", "(C)Ljava/lang/Character;", &character_valueOf);
+    addMethod(character, "charValue", "()C", &character_charValue);
+    addMethod(character, "isDigit", "(C)Z", &character_isDigit);
+    addMethod(character, "isLetter", "(C)Z", &character_isLetter);
+    addMethod(character, "toUpperCase", "(C)C", &character_toUpperCase);
+    addMethod(character, "toString", "()Ljava/lang/String;", &character_toString);
+
+    // ---- java/lang/Boolean (com as constantes TRUE/FALSE) ----
+    ClassRuntime *booleanCls = makeClass(area, "java/lang/Boolean", "java/lang/Object");
+    const int boolValueSlot = addField(booleanCls, "value", "Z", false);
+    addMethod(booleanCls, "valueOf", "(Z)Ljava/lang/Boolean;", &boolean_valueOf);
+    addMethod(booleanCls, "booleanValue", "()Z", &boolean_booleanValue);
+    addMethod(booleanCls, "equals", "(Ljava/lang/Object;)Z", &boolean_equals);
+    addMethod(booleanCls, "toString", "()Ljava/lang/String;", &boolean_toString);
+    const int trueSlot = addField(booleanCls, "TRUE", "Ljava/lang/Boolean;", true);
+    const int falseSlot = addField(booleanCls, "FALSE", "Ljava/lang/Boolean;", true);
+    Object *trueObj = new Object(booleanCls, booleanCls->instanceSlotCount);
+    trueObj->fields[static_cast<std::size_t>(boolValueSlot)] = 1;
+    Object *falseObj = new Object(booleanCls, booleanCls->instanceSlotCount);
+    falseObj->fields[static_cast<std::size_t>(boolValueSlot)] = 0;
+    booleanCls->statics[static_cast<std::size_t>(trueSlot)] = toRef(trueObj);
+    booleanCls->statics[static_cast<std::size_t>(falseSlot)] = toRef(falseObj);
 
     // ---- java/util/Objects (null-check do javac p/ classe interna) ----
     ClassRuntime *objects = makeClass(area, "java/util/Objects", "java/lang/Object");
