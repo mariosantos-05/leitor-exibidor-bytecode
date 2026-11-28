@@ -222,6 +222,61 @@ void MethodArea::ensureInitialized(ClassRuntime *c, Interpreter &vm) {
     }
 }
 
+namespace {
+/**
+ * @brief  Busca nome:desc numa interface e nas superinterfaces dela.
+ * @details Métodos default (Java 8) têm Code no ClassFile da interface;
+ *          interfaces sintéticas podem ter nativas. A busca é em
+ *          profundidade: a própria interface antes das superinterfaces
+ *          (o default mais específico sombreia o herdado). O vetor
+ *          `visited` evita revisitar interfaces em grafos com losango.
+ * @return     Resolução; owner == nullptr se não achou.
+ */
+MethodRef findInterfaceMethod(MethodArea *area, ClassRuntime *iface,
+                              const std::string &name, const std::string &desc,
+                              std::vector<std::string> &visited) {
+    MethodRef result;
+    if (iface == nullptr) {
+        return result;
+    }
+    for (std::size_t i = 0; i < visited.size(); ++i) {
+        if (visited[i] == iface->name) {
+            return result;
+        }
+    }
+    visited.push_back(iface->name);
+    if (iface->cf != nullptr) {
+        const ClassFile &cf = *iface->cf;
+        for (std::size_t i = 0; i < cf.methods.size(); ++i) {
+            const MethodInfo &m = cf.methods[i];
+            if (cf.constant_pool.utf8(m.name_index) == name &&
+                cf.constant_pool.utf8(m.descriptor_index) == desc) {
+                result.info = &m;
+                result.owner = iface;
+                result.native = nullptr;
+                return result;
+            }
+        }
+    }
+    std::map<std::string, NativeFn>::const_iterator it =
+        iface->nativeMethods.find(name + ":" + desc);
+    if (it != iface->nativeMethods.end()) {
+        result.info = nullptr;
+        result.owner = iface;
+        result.native = it->second;
+        return result;
+    }
+    for (std::size_t i = 0; i < iface->interfaceNames.size(); ++i) {
+        result = findInterfaceMethod(area, area->load(iface->interfaceNames[i]),
+                                     name, desc, visited);
+        if (result.owner != nullptr) {
+            return result;
+        }
+    }
+    return result;
+}
+} // namespace
+
 /**
  * @brief  Resolve um método por nome e descritor subindo a hierarquia.
  *
@@ -229,7 +284,13 @@ void MethodArea::ensureInitialized(ClassRuntime *c, Interpreter &vm) {
  *          os métodos do ClassFile comparando nome e descritor; se não
  *          achar, consulta o mapa de nativas da classe. Devolve a primeira
  *          ocorrência encontrada (o método da subclasse sombreia o da
- *          superclasse — base do polimorfismo).
+ *          superclasse — base do polimorfismo). Se a cadeia inteira não
+ *          achou, procura nos métodos DEFAULT das superinterfaces de cada
+ *          classe da cadeia, recursivamente (Java 8): métodos de classe
+ *          sombreiam defaults, e defaults mais específicos sombreiam os
+ *          herdados. Métodos STATIC de interface são achados na fase da
+ *          cadeia (a interface é uma classe como qualquer outra para o
+ *          invokestatic).
  *
  * @return     Resolução; owner == nullptr significa não encontrado.
  */
@@ -257,6 +318,17 @@ MethodRef MethodArea::resolveMethod(ClassRuntime *c, const std::string &name,
             result.owner = k;
             result.native = it->second;
             return result;
+        }
+    }
+    // Java 8: métodos default das superinterfaces (a classe sombreia o default).
+    std::vector<std::string> visited;
+    for (ClassRuntime *k = c; k != nullptr; k = k->super) {
+        for (std::size_t i = 0; i < k->interfaceNames.size(); ++i) {
+            result = findInterfaceMethod(this, load(k->interfaceNames[i]),
+                                         name, desc, visited);
+            if (result.owner != nullptr) {
+                return result;
+            }
         }
     }
     return result;

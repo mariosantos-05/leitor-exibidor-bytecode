@@ -1,0 +1,9 @@
+area 4.0
+4.0
+forma
+area 1.0
+true
+volume 8.0 e area 24.0
+forma
+area 1.0
+volume 1.0 e area 6.0
