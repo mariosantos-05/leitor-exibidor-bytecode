@@ -1,6 +1,7 @@
 #include "jvm/Natives.hpp"
 
 #include <cmath>
+#include <cstdint>
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
@@ -466,6 +467,74 @@ void str_toString(Interpreter &, Frame &f) {
     f.pushRef(self);
 }
 
+/**
+ * @brief  Nativa de String.valueOf(I).
+ */
+void str_valueOfI(Interpreter &, Frame &f) {
+    f.pushRef(newString(std::to_string(f.popInt())));
+}
+
+/**
+ * @brief  Nativa de String.valueOf(J).
+ */
+void str_valueOfJ(Interpreter &, Frame &f) {
+    f.pushRef(newString(std::to_string(f.popLong())));
+}
+
+/**
+ * @brief  Nativa de String.valueOf(F): formato do Float.toString.
+ */
+void str_valueOfF(Interpreter &, Frame &f) {
+    f.pushRef(newString(Natives::javaToString(f.popFloat())));
+}
+
+/**
+ * @brief  Nativa de String.valueOf(D): formato do Double.toString.
+ */
+void str_valueOfD(Interpreter &, Frame &f) {
+    f.pushRef(newString(Natives::javaToString(f.popDouble())));
+}
+
+/**
+ * @brief  Nativa de String.valueOf(C): um caractere em UTF-8.
+ */
+void str_valueOfC(Interpreter &, Frame &f) {
+    std::string s;
+    Natives::appendUtf8(s, static_cast<uint32_t>(f.popInt()));
+    f.pushRef(newString(s));
+}
+
+/**
+ * @brief  Nativa de String.valueOf(Z): "true"/"false".
+ */
+void str_valueOfZ(Interpreter &, Frame &f) {
+    const bool v = f.popInt() != 0;
+    f.pushRef(newString(v ? "true" : "false"));
+}
+
+/**
+ * @brief  Nativa de String.valueOf([C): conteúdo do array de chars.
+ */
+void str_valueOfChars(Interpreter &, Frame &f) {
+    const Ref r = f.popRef();
+    std::string s;
+    if (r != 0) {
+        Array *a = static_cast<Array *>(fromRef(r));
+        for (int32_t i = 0; i < a->length; ++i) {
+            Natives::appendUtf8(s, arrayGetC(*a, i));
+        }
+    }
+    f.pushRef(newString(s));
+}
+
+/**
+ * @brief  Nativa de String.valueOf(Object): texto de impressão (null → "null").
+ */
+void str_valueOfObj(Interpreter &vm, Frame &f) {
+    const Ref r = f.popRef();
+    f.pushRef(newString(objectText(vm, r)));
+}
+
 // ---------------------------------------------------------------------
 // java/lang/StringBuilder
 // ---------------------------------------------------------------------
@@ -924,6 +993,50 @@ void math_pow(Interpreter &, Frame &f) {
     f.pushDouble(std::pow(x, y));
 }
 
+/**
+ * @brief  Nativa de Math.round(D)J: floor(x + 0.5) com saturação.
+ * @details Semântica do Java: round(-2.5) = -2 (floor soma ANTES de
+ *          truncar). NaN → 0; +inf ou valor ≥ Long.MAX (como double,
+ *          2^63) → Long.MAX_VALUE; -inf ou valor ≤ Long.MIN_VALUE →
+ *          Long.MIN_VALUE.
+ */
+void math_roundD(Interpreter &, Frame &f) {
+    const double v = f.popDouble();
+    int64_t r = 0;
+    if (std::isnan(v)) {
+        r = 0;
+    } else if (v >= 9223372036854775808.0) { // >= 2^63 (Long.MAX arredonda p/ cima)
+        r = INT64_MAX;
+    } else if (v < -9223372036854775808.0) {  // < -2^63
+        r = INT64_MIN;
+    } else {
+        r = static_cast<int64_t>(std::floor(v + 0.5));
+    }
+    f.pushLong(r);
+}
+
+/**
+ * @brief  Nativa de Math.round(F)I: floor(x + 0.5) com saturação.
+ * @details Mesma semântica do Java: round(-2.5f) = -2. NaN → 0;
+ *          +inf ou valor ≥ 2^31 (Integer.MAX como float) →
+ *          Integer.MAX_VALUE; -inf ou ≤ Integer.MIN_VALUE →
+ *          Integer.MIN_VALUE.
+ */
+void math_roundF(Interpreter &, Frame &f) {
+    const float v = f.popFloat();
+    int32_t r = 0;
+    if (std::isnan(v)) {
+        r = 0;
+    } else if (v >= 2147483648.0f) { // >= 2^31 (Integer.MAX como float)
+        r = INT32_MAX;
+    } else if (v < -2147483648.0f) { // < -2^31
+        r = INT32_MIN;
+    } else {
+        r = static_cast<int32_t>(std::floor(v + 0.5f));
+    }
+    f.pushInt(r);
+}
+
 // ---------------------------------------------------------------------
 // java/lang/Integer
 // ---------------------------------------------------------------------
@@ -1254,6 +1367,14 @@ void registerAll(MethodArea &area) {
     addMethod(str, "compareTo", "(Ljava/lang/String;)I", &str_compareTo);
     addMethod(str, "hashCode", "()I", &str_hashCode);
     addMethod(str, "toString", "()Ljava/lang/String;", &str_toString);
+    addMethod(str, "valueOf", "(I)Ljava/lang/String;", &str_valueOfI);
+    addMethod(str, "valueOf", "(J)Ljava/lang/String;", &str_valueOfJ);
+    addMethod(str, "valueOf", "(F)Ljava/lang/String;", &str_valueOfF);
+    addMethod(str, "valueOf", "(D)Ljava/lang/String;", &str_valueOfD);
+    addMethod(str, "valueOf", "(C)Ljava/lang/String;", &str_valueOfC);
+    addMethod(str, "valueOf", "(Z)Ljava/lang/String;", &str_valueOfZ);
+    addMethod(str, "valueOf", "([C)Ljava/lang/String;", &str_valueOfChars);
+    addMethod(str, "valueOf", "(Ljava/lang/Object;)Ljava/lang/String;", &str_valueOfObj);
 
     // ---- java/lang/StringBuilder ----
     ClassRuntime *sb = makeClass(area, "java/lang/StringBuilder", "java/lang/Object");
@@ -1339,6 +1460,8 @@ void registerAll(MethodArea &area) {
     addMethod(math, "min", "(DD)D", &math_minD);
     addMethod(math, "sqrt", "(D)D", &math_sqrt);
     addMethod(math, "pow", "(DD)D", &math_pow);
+    addMethod(math, "round", "(D)J", &math_roundD);
+    addMethod(math, "round", "(F)I", &math_roundF);
 
     // ---- java/lang/Integer ----
     ClassRuntime *integer = makeClass(area, "java/lang/Integer", "java/lang/Object");
