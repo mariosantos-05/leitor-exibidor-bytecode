@@ -1085,6 +1085,43 @@ void integer_parseInt(Interpreter &vm, Frame &f) {
 }
 
 // ---------------------------------------------------------------------
+// java/util/Objects
+// ---------------------------------------------------------------------
+
+/**
+ * @brief  Nativa de Objects.requireNonNull(Object).
+ * @details O javac novo usa este método como checagem de null ao montar
+ *          a classe interna não estática (this$0 = requireNonNull(outer)).
+ * @throws NullPointerException se o argumento for null.
+ */
+void objects_requireNonNull(Interpreter &vm, Frame &f) {
+    const Ref self = f.popRef();
+    if (self == 0) {
+        vm.throwJava("java/lang/NullPointerException", "");
+        return;
+    }
+    f.pushRef(self);
+}
+
+/**
+ * @brief  Nativa de Objects.requireNonNull(Object, String).
+ * @throws NullPointerException com a mensagem dada se o argumento for null.
+ */
+void objects_requireNonNullMsg(Interpreter &vm, Frame &f) {
+    const Ref msg = f.popRef();
+    const Ref self = f.popRef();
+    if (self == 0) {
+        std::string text;
+        if (msg != 0) {
+            text = static_cast<JString *>(fromRef(msg))->value;
+        }
+        vm.throwJava("java/lang/NullPointerException", text);
+        return;
+    }
+    f.pushRef(self);
+}
+
+// ---------------------------------------------------------------------
 // Exceções (Throwable e filhas sintéticas)
 // ---------------------------------------------------------------------
 
@@ -1466,6 +1503,13 @@ void registerAll(MethodArea &area) {
     // ---- java/lang/Integer ----
     ClassRuntime *integer = makeClass(area, "java/lang/Integer", "java/lang/Object");
     addMethod(integer, "parseInt", "(Ljava/lang/String;)I", &integer_parseInt);
+
+    // ---- java/util/Objects (null-check do javac p/ classe interna) ----
+    ClassRuntime *objects = makeClass(area, "java/util/Objects", "java/lang/Object");
+    addMethod(objects, "requireNonNull", "(Ljava/lang/Object;)Ljava/lang/Object;",
+              &objects_requireNonNull);
+    addMethod(objects, "requireNonNull", "(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;",
+              &objects_requireNonNullMsg);
 
     // ---- Exceções ----
     ClassRuntime *throwable = makeClass(area, "java/lang/Throwable", "java/lang/Object");
