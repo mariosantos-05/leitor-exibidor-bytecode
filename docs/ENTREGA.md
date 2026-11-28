@@ -6,7 +6,7 @@
 |---|---|---|
 | Ian Aldo Serwy Gonzales | | `<PREENCHER>` |
 | Mario Augusto Vieira dos Santos | | `<PREENCHER>` |
-| Raul Myron Silva Amorim | 200049712 | `<PREENCHER>` |
+| Raul Myron Silva Amorim | 200049712 | Coordenação e planejamento da arquitetura do interpretador (plano de execução por fases); correção da exibição do leitor conforme a planilha do professor (constantes numéricas, tabelas de switch, operandos com sinal, flags de acesso, campos e tabela de exceções); integração, revisão e validação dos testes (suíte Java T01–T12 e testes extras R1–R5). |
 | Susannah Gurgel Soares dos Santos | | `<PREENCHER>` |
 | Thiago Cardoso Pinheiro Dias | | `<PREENCHER>` |
 
