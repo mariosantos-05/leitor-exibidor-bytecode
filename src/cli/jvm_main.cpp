@@ -18,6 +18,11 @@
 #include <string>
 #include <vector>
 
+#ifdef _WIN32
+#include <fcntl.h>
+#include <io.h>
+#endif
+
 #include "jvm/Interpreter.hpp"
 #include "jvm/MethodArea.hpp"
 
@@ -139,6 +144,13 @@ int runUnimplemented() {
 } // namespace
 
 int main(int argc, char **argv) {
+#ifdef _WIN32
+    // No Windows, stdout/stderr em modo binário: a saída usa apenas \n,
+    // igual à JVM real (o MinGW traduziria \n para \r\n no modo texto).
+    _setmode(_fileno(stdout), _O_BINARY);
+    _setmode(_fileno(stderr), _O_BINARY);
+#endif
+
     if (argc < 2) {
         printHelp(argv[0]);
         return 4;

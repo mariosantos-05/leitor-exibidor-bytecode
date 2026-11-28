@@ -561,10 +561,9 @@ void sb_reverse(Interpreter &, Frame &f) {
 
 /**
  * @brief  Devolve o stream (stdout/stderr) do PrintStream `this`.
- * @param[in] f  Frame com `this` ainda na pilha (espiado, não removido).
+ * @param[in] self  Referência do PrintStream (desempilhada pela nativa).
  */
-std::ostream &streamOf(Frame &f) {
-    const Ref self = f.stack.back();
+std::ostream &streamOf(Ref self) {
     std::map<Ref, std::ostream *>::const_iterator it = g_streams.find(self);
     return it != g_streams.end() && it->second != nullptr ? *it->second : std::cout;
 }
@@ -573,80 +572,66 @@ std::ostream &streamOf(Frame &f) {
  * @brief  Nativa de PrintStream.println() (linha vazia).
  */
 void ps_println0(Interpreter &, Frame &f) {
-    std::ostream &os = streamOf(f);
-    f.popRef(); // this
-    os << "\n";
+    const Ref self = f.popRef();
+    streamOf(self) << "\n";
 }
 
 /**
  * @brief  Nativa de PrintStream.println(I).
  */
 void ps_printlnI(Interpreter &, Frame &f) {
-    std::ostream &os = streamOf(f);
     const int32_t v = f.popInt();
-    f.popRef();
-    os << v << "\n";
+    streamOf(f.popRef()) << v << "\n";
 }
 
 /**
  * @brief  Nativa de PrintStream.println(J).
  */
 void ps_printlnJ(Interpreter &, Frame &f) {
-    std::ostream &os = streamOf(f);
     const int64_t v = f.popLong();
-    f.popRef();
-    os << v << "\n";
+    streamOf(f.popRef()) << v << "\n";
 }
 
 /**
  * @brief  Nativa de PrintStream.println(F).
  */
 void ps_printlnF(Interpreter &, Frame &f) {
-    std::ostream &os = streamOf(f);
     const float v = f.popFloat();
-    f.popRef();
-    os << Natives::javaToString(v) << "\n";
+    streamOf(f.popRef()) << Natives::javaToString(v) << "\n";
 }
 
 /**
  * @brief  Nativa de PrintStream.println(D).
  */
 void ps_printlnD(Interpreter &, Frame &f) {
-    std::ostream &os = streamOf(f);
     const double v = f.popDouble();
-    f.popRef();
-    os << Natives::javaToString(v) << "\n";
+    streamOf(f.popRef()) << Natives::javaToString(v) << "\n";
 }
 
 /**
  * @brief  Nativa de PrintStream.println(C).
  */
 void ps_printlnC(Interpreter &, Frame &f) {
-    std::ostream &os = streamOf(f);
     const int32_t v = f.popInt();
-    f.popRef();
     std::string text;
     Natives::appendUtf8(text, static_cast<uint32_t>(static_cast<uint16_t>(v)));
-    os << text << "\n";
+    streamOf(f.popRef()) << text << "\n";
 }
 
 /**
  * @brief  Nativa de PrintStream.println(Z).
  */
 void ps_printlnZ(Interpreter &, Frame &f) {
-    std::ostream &os = streamOf(f);
     const int32_t v = f.popInt();
-    f.popRef();
-    os << (v != 0 ? "true" : "false") << "\n";
+    streamOf(f.popRef()) << (v != 0 ? "true" : "false") << "\n";
 }
 
 /**
  * @brief  Nativa de PrintStream.println(String).
  */
 void ps_printlnStr(Interpreter &, Frame &f) {
-    std::ostream &os = streamOf(f);
     const Ref r = f.popRef();
-    f.popRef();
+    std::ostream &os = streamOf(f.popRef());
     if (r == 0) {
         os << "null";
     } else {
@@ -659,19 +644,17 @@ void ps_printlnStr(Interpreter &, Frame &f) {
  * @brief  Nativa de PrintStream.println(Object): despacha toString.
  */
 void ps_printlnObj(Interpreter &vm, Frame &f) {
-    std::ostream &os = streamOf(f);
     const Ref r = f.popRef();
-    f.popRef();
-    os << objectText(vm, r) << "\n";
+    const Ref self = f.popRef();
+    streamOf(self) << objectText(vm, r) << "\n";
 }
 
 /**
  * @brief  Nativa de PrintStream.println(char[]).
  */
 void ps_printlnChars(Interpreter &, Frame &f) {
-    std::ostream &os = streamOf(f);
     const Ref r = f.popRef();
-    f.popRef();
+    std::ostream &os = streamOf(f.popRef());
     if (r == 0) {
         os << "null\n";
         return;
@@ -688,71 +671,58 @@ void ps_printlnChars(Interpreter &, Frame &f) {
  * @brief  Nativa de PrintStream.print(I).
  */
 void ps_printI(Interpreter &, Frame &f) {
-    std::ostream &os = streamOf(f);
     const int32_t v = f.popInt();
-    f.popRef();
-    os << v;
+    streamOf(f.popRef()) << v;
 }
 
 /**
  * @brief  Nativa de PrintStream.print(J).
  */
 void ps_printJ(Interpreter &, Frame &f) {
-    std::ostream &os = streamOf(f);
     const int64_t v = f.popLong();
-    f.popRef();
-    os << v;
+    streamOf(f.popRef()) << v;
 }
 
 /**
  * @brief  Nativa de PrintStream.print(F).
  */
 void ps_printF(Interpreter &, Frame &f) {
-    std::ostream &os = streamOf(f);
     const float v = f.popFloat();
-    f.popRef();
-    os << Natives::javaToString(v);
+    streamOf(f.popRef()) << Natives::javaToString(v);
 }
 
 /**
  * @brief  Nativa de PrintStream.print(D).
  */
 void ps_printD(Interpreter &, Frame &f) {
-    std::ostream &os = streamOf(f);
     const double v = f.popDouble();
-    f.popRef();
-    os << Natives::javaToString(v);
+    streamOf(f.popRef()) << Natives::javaToString(v);
 }
 
 /**
  * @brief  Nativa de PrintStream.print(C).
  */
 void ps_printC(Interpreter &, Frame &f) {
-    std::ostream &os = streamOf(f);
     const int32_t v = f.popInt();
-    f.popRef();
     std::string text;
     Natives::appendUtf8(text, static_cast<uint32_t>(static_cast<uint16_t>(v)));
-    os << text;
+    streamOf(f.popRef()) << text;
 }
 
 /**
  * @brief  Nativa de PrintStream.print(Z).
  */
 void ps_printZ(Interpreter &, Frame &f) {
-    std::ostream &os = streamOf(f);
     const int32_t v = f.popInt();
-    f.popRef();
-    os << (v != 0 ? "true" : "false");
+    streamOf(f.popRef()) << (v != 0 ? "true" : "false");
 }
 
 /**
  * @brief  Nativa de PrintStream.print(String).
  */
 void ps_printStr(Interpreter &, Frame &f) {
-    std::ostream &os = streamOf(f);
     const Ref r = f.popRef();
-    f.popRef();
+    std::ostream &os = streamOf(f.popRef());
     if (r == 0) {
         os << "null";
     } else {
@@ -764,19 +734,17 @@ void ps_printStr(Interpreter &, Frame &f) {
  * @brief  Nativa de PrintStream.print(Object): despacha toString.
  */
 void ps_printObj(Interpreter &vm, Frame &f) {
-    std::ostream &os = streamOf(f);
     const Ref r = f.popRef();
-    f.popRef();
-    os << objectText(vm, r);
+    const Ref self = f.popRef();
+    streamOf(self) << objectText(vm, r);
 }
 
 /**
  * @brief  Nativa de PrintStream.print(char[]).
  */
 void ps_printChars(Interpreter &, Frame &f) {
-    std::ostream &os = streamOf(f);
     const Ref r = f.popRef();
-    f.popRef();
+    std::ostream &os = streamOf(f.popRef());
     if (r == 0) {
         os << "null";
         return;

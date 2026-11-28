@@ -12,7 +12,7 @@
 
 ## Ambiente
 
-- GCC: `g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0` / `<MinGW no Windows: preencher após testar>`
+- GCC: `g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0` / MinGW: `i686-w64-mingw32-g++ (GCC) 13-win32` (validado por cross-compile + execução sob Wine; o executável liga o runtime estaticamente — não precisa de DLLs)
 - Flags: -std=c++11 -Wall -Wextra [-m32 opcional]
 
 ## Como compilar e executar

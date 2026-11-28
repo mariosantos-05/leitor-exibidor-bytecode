@@ -42,6 +42,13 @@ add_executable(jvm
 target_link_libraries(jvm PRIVATE jvm_core)
 target_compile_options(jvm PRIVATE -Wall -Wextra)
 
+# No Windows/MinGW, liga o runtime C++ estaticamente: o .exe roda sem
+# depender de libstdc++-6.dll/libgcc_s_dw2-1.dll no PATH da máquina.
+if(WIN32 AND NOT MSVC)
+  target_link_options(jvm PRIVATE -static -static-libgcc -static-libstdc++)
+  target_link_options(bytecode_viewer_cli PRIVATE -static -static-libgcc -static-libstdc++)
+endif()
+
 install(TARGETS bytecode_viewer EXPORT bytecode_viewerTargets
   ARCHIVE DESTINATION lib
   LIBRARY DESTINATION lib)
