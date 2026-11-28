@@ -1,0 +1,15 @@
+bloco static executou
+contador inicial (apos clinit): 100
+mistura: abc|42|10000000000|2.5
+fatorial(0): 1
+fatorial(5): 120
+fatorial(10): 3628800
+fibonacci(0): 0
+fibonacci(10): 55
+fibonacci(15): 610
+hanoi(1): 1
+hanoi(3): 7
+hanoi(4): 15
+BASE + 23: 123
+contador apos +5: 105
+contador apos +95: 200

@@ -17,7 +17,6 @@
 
 /**
  * @brief  Valida ref de array não nula (lança NullPointerException).
- * @param[in] r  Referência desempilhada.
  * @return     Ponteiro do Array (nunca null ao retornar).
  */
 Array *Interpreter::checkArray(Ref r) {
@@ -31,8 +30,6 @@ Array *Interpreter::checkArray(Ref r) {
 /**
  * @brief  Valida índice dentro do array (lança ArrayIndexOutOfBounds).
  * @details A mensagem é o índice inválido em decimal, como no Java 8.
- * @param[in] a  Array acessado.
- * @param[in] i  Índice desempilhado.
  */
 void Interpreter::checkArrayIndex(const Array *a, int32_t i) {
     if (i < 0 || i >= a->length) {
@@ -48,7 +45,6 @@ void Interpreter::checkArrayIndex(const Array *a, int32_t i) {
  *          o Array com o tamanho de elemento adequado, zerado.
  *
  * @param[in,out] f  Frame corrente.
- * @return     Nada (referência empilhada).
  */
 void Interpreter::op_newarray(Frame &f) {
     const u1 atype = readU1(f);
@@ -84,7 +80,6 @@ void Interpreter::op_newarray(Frame &f) {
  *          aloca o array de Refs zerado.
  *
  * @param[in,out] f  Frame corrente.
- * @return     Nada (referência empilhada).
  */
 void Interpreter::op_anewarray(Frame &f) {
     const u2 index = readU2(f);
@@ -107,9 +102,6 @@ void Interpreter::op_anewarray(Frame &f) {
  *          dimensões não informadas ficam null naturalmente (o vetor
  *          data nasce zerado).
  *
- * @param[in] desc    Descritor completo do array (ex. "[[I").
- * @param[in] dims    Número de dimensões informadas.
- * @param[in] counts  Contagens, da externa para a interna.
  * @return     Ref do array externo criado.
  */
 Ref Interpreter::buildMultiArray(const std::string &desc, int dims,
@@ -144,7 +136,6 @@ Ref Interpreter::buildMultiArray(const std::string &desc, int dims,
  *          recursivamente.
  *
  * @param[in,out] f  Frame corrente.
- * @return     Nada (referência empilhada).
  * @see Interpreter::buildMultiArray
  */
 void Interpreter::op_multianewarray(Frame &f) {
@@ -168,7 +159,6 @@ void Interpreter::op_multianewarray(Frame &f) {
  * @brief  Executa arraylength: empilha o comprimento do array.
  * @details Array nulo → NullPointerException.
  * @param[in,out] f  Frame corrente.
- * @return     Nada (comprimento empilhado).
  */
 void Interpreter::op_arraylength(Frame &f) {
     const Ref r = f.popRef();
@@ -180,7 +170,6 @@ void Interpreter::op_arraylength(Frame &f) {
  * @brief  Executa iaload: carrega int do array.
  * @details Desempilha índice e arrayref (NPE/bounds), lê 4 bytes.
  * @param[in,out] f  Frame corrente.
- * @return     Nada (valor empilhado).
  */
 void Interpreter::op_iaload(Frame &f) {
     const int32_t i = f.popInt();
@@ -192,7 +181,6 @@ void Interpreter::op_iaload(Frame &f) {
 /**
  * @brief  Executa laload: carrega long do array (categoria 2).
  * @param[in,out] f  Frame corrente.
- * @return     Nada (valor empilhado em 2 slots).
  */
 void Interpreter::op_laload(Frame &f) {
     const int32_t i = f.popInt();
@@ -204,7 +192,6 @@ void Interpreter::op_laload(Frame &f) {
 /**
  * @brief  Executa faload: carrega float do array.
  * @param[in,out] f  Frame corrente.
- * @return     Nada (valor empilhado).
  */
 void Interpreter::op_faload(Frame &f) {
     const int32_t i = f.popInt();
@@ -216,7 +203,6 @@ void Interpreter::op_faload(Frame &f) {
 /**
  * @brief  Executa daload: carrega double do array (categoria 2).
  * @param[in,out] f  Frame corrente.
- * @return     Nada (valor empilhado em 2 slots).
  */
 void Interpreter::op_daload(Frame &f) {
     const int32_t i = f.popInt();
@@ -228,7 +214,6 @@ void Interpreter::op_daload(Frame &f) {
 /**
  * @brief  Executa aaload: carrega referência do array de objetos.
  * @param[in,out] f  Frame corrente.
- * @return     Nada (referência empilhada).
  */
 void Interpreter::op_aaload(Frame &f) {
     const int32_t i = f.popInt();
@@ -240,7 +225,6 @@ void Interpreter::op_aaload(Frame &f) {
 /**
  * @brief  Executa baload: carrega byte/boolean com extensão de sinal.
  * @param[in,out] f  Frame corrente.
- * @return     Nada (valor empilhado como int).
  */
 void Interpreter::op_baload(Frame &f) {
     const int32_t i = f.popInt();
@@ -252,7 +236,6 @@ void Interpreter::op_baload(Frame &f) {
 /**
  * @brief  Executa caload: carrega char com extensão zero.
  * @param[in,out] f  Frame corrente.
- * @return     Nada (valor empilhado como int).
  */
 void Interpreter::op_caload(Frame &f) {
     const int32_t i = f.popInt();
@@ -264,7 +247,6 @@ void Interpreter::op_caload(Frame &f) {
 /**
  * @brief  Executa saload: carrega short com extensão de sinal.
  * @param[in,out] f  Frame corrente.
- * @return     Nada (valor empilhado como int).
  */
 void Interpreter::op_saload(Frame &f) {
     const int32_t i = f.popInt();
@@ -277,7 +259,6 @@ void Interpreter::op_saload(Frame &f) {
  * @brief  Executa iastore: grava int no array.
  * @details Desempilha valor, índice e arrayref (NPE/bounds), nesta ordem.
  * @param[in,out] f  Frame corrente.
- * @return     Nada.
  */
 void Interpreter::op_iastore(Frame &f) {
     const int32_t v = f.popInt();
@@ -290,7 +271,6 @@ void Interpreter::op_iastore(Frame &f) {
 /**
  * @brief  Executa lastore: grava long no array.
  * @param[in,out] f  Frame corrente.
- * @return     Nada.
  */
 void Interpreter::op_lastore(Frame &f) {
     const int64_t v = f.popLong();
@@ -303,7 +283,6 @@ void Interpreter::op_lastore(Frame &f) {
 /**
  * @brief  Executa fastore: grava float no array.
  * @param[in,out] f  Frame corrente.
- * @return     Nada.
  */
 void Interpreter::op_fastore(Frame &f) {
     const float v = f.popFloat();
@@ -316,7 +295,6 @@ void Interpreter::op_fastore(Frame &f) {
 /**
  * @brief  Executa dastore: grava double no array.
  * @param[in,out] f  Frame corrente.
- * @return     Nada.
  */
 void Interpreter::op_dastore(Frame &f) {
     const double v = f.popDouble();
@@ -329,7 +307,6 @@ void Interpreter::op_dastore(Frame &f) {
 /**
  * @brief  Executa aastore: grava referência no array de objetos.
  * @param[in,out] f  Frame corrente.
- * @return     Nada.
  */
 void Interpreter::op_aastore(Frame &f) {
     const Ref v = f.popRef();
@@ -342,7 +319,6 @@ void Interpreter::op_aastore(Frame &f) {
 /**
  * @brief  Executa bastore: grava byte/boolean (trunca para 8 bits).
  * @param[in,out] f  Frame corrente.
- * @return     Nada.
  */
 void Interpreter::op_bastore(Frame &f) {
     const int32_t v = f.popInt();
@@ -355,7 +331,6 @@ void Interpreter::op_bastore(Frame &f) {
 /**
  * @brief  Executa castore: grava char (trunca para 16 bits).
  * @param[in,out] f  Frame corrente.
- * @return     Nada.
  */
 void Interpreter::op_castore(Frame &f) {
     const int32_t v = f.popInt();
@@ -368,7 +343,6 @@ void Interpreter::op_castore(Frame &f) {
 /**
  * @brief  Executa sastore: grava short (trunca para 16 bits).
  * @param[in,out] f  Frame corrente.
- * @return     Nada.
  */
 void Interpreter::op_sastore(Frame &f) {
     const int32_t v = f.popInt();

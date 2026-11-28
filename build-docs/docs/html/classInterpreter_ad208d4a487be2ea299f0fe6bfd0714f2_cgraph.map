@@ -1,0 +1,11 @@
+<map id="Interpreter::op_i2b" name="Interpreter::op_i2b">
+<area shape="rect" id="Node000001" title="Executa i2b: trunca int para byte com extensão de sinal." alt="" coords="5,31,148,56"/>
+<area shape="rect" id="Node000002" href="$structFrame.html#a28254a984aca17b364838f3ff43e879b" title=" " alt="" coords="199,5,311,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="148,31,185,25,186,31,148,36"/>
+<area shape="rect" id="Node000004" href="$structFrame.html#ab5a07d3ae27c716bd30f55034ca67d2f" title=" " alt="" coords="196,55,315,80"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="148,50,182,55,182,60,148,56"/>
+<area shape="rect" id="Node000003" href="$structFrame.html#ac7edd0a3466edafa702fc1f3f086a525" title=" " alt="" coords="367,5,461,31"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="312,15,353,15,353,21,312,21"/>
+<area shape="rect" id="Node000005" href="$structFrame.html#ad28f45fa016c69c1522fae8b9fae772e" title=" " alt="" coords="363,55,465,80"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="315,65,349,65,349,70,315,70"/>
+</map>

@@ -1,0 +1,47 @@
+<map id="Frame::pushDouble" name="Frame::pushDouble">
+<area shape="rect" id="Node000001" title=" " alt="" coords="681,301,829,327"/>
+<area shape="rect" id="Node000002" href="$classInterpreter.html#a2d4f5003be8ce354d769ce1571def4e5" title="Executa dadd: soma dois doubles." alt="" coords="466,5,621,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="747,288,736,236,714,170,680,102,658,71,632,44,614,33,617,28,635,40,662,68,685,99,719,168,741,235,753,287"/>
+<area shape="rect" id="Node000006" href="$classInterpreter.html#a3500d4e7dc609c9a748557f2d05045eb" title="Executa daload: carrega double do array (categoria 2)." alt="" coords="460,55,627,80"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="745,289,730,246,707,193,675,139,655,115,632,93,613,82,616,78,635,89,658,111,679,136,712,190,735,244,750,287"/>
+<area shape="rect" id="Node000007" href="$classInterpreter.html#a1cea166359097e9a46c70a9d02b18cb5" title="Executa dconst_0: empilha o double 0.0 (2 slots)." alt="" coords="453,104,633,129"/>
+<area shape="poly" id="edge7_Node000001_Node000007" title=" " alt="" coords="741,290,724,256,700,217,669,177,632,143,611,132,613,127,635,138,673,173,705,213,729,254,746,288"/>
+<area shape="rect" id="Node000008" href="$classInterpreter.html#abe673ae048da463f479f74293bdc991c" title="Executa dconst_1: empilha o double 1.0 (2 slots)." alt="" coords="453,153,633,179"/>
+<area shape="poly" id="edge9_Node000001_Node000008" title=" " alt="" coords="735,292,692,241,664,215,632,192,607,181,609,176,635,188,667,211,696,238,739,289"/>
+<area shape="rect" id="Node000009" href="$classInterpreter.html#a4835a8b08f65affecb5df46b48554dc2" title="Executa ddiv: divisão de doubles (Inf/NaN, sem exceção)." alt="" coords="468,203,619,228"/>
+<area shape="poly" id="edge11_Node000001_Node000009" title=" " alt="" coords="724,295,682,268,632,242,600,231,602,226,634,237,685,263,727,291"/>
+<area shape="rect" id="Node000010" href="$classInterpreter.html#ad0fdf9c023b4e630418196270afe9da5" title="Executa dmul: multiplica dois doubles." alt="" coords="466,252,621,277"/>
+<area shape="poly" id="edge13_Node000001_Node000010" title=" " alt="" coords="686,301,598,280,599,275,688,296"/>
+<area shape="rect" id="Node000011" href="$classInterpreter.html#a06644aa0b74e7a6ebcc07130822c50a9" title="Executa dneg: nega o double do topo." alt="" coords="466,301,621,327"/>
+<area shape="poly" id="edge15_Node000001_Node000011" title=" " alt="" coords="667,317,621,317,621,311,667,311"/>
+<area shape="rect" id="Node000012" href="$classInterpreter.html#aacd7d5e6564742b7dcac0602931f7e70" title="Executa drem: resto de doubles (std::fmod)." alt="" coords="465,351,621,376"/>
+<area shape="poly" id="edge17_Node000001_Node000012" title=" " alt="" coords="688,332,599,353,598,348,686,327"/>
+<area shape="rect" id="Node000013" href="$classInterpreter.html#a16f12684eaa15afdbe0fcb33de898e79" title="Executa dsub: subtrai doubles." alt="" coords="467,400,620,425"/>
+<area shape="poly" id="edge19_Node000001_Node000013" title=" " alt="" coords="727,337,684,364,634,390,599,402,597,397,632,385,681,359,724,332"/>
+<area shape="rect" id="Node000014" href="$classInterpreter.html#aa8e38341edcad7e4d038eed1faa53538" title="Executa f2d: converte float em double." alt="" coords="472,449,615,475"/>
+<area shape="poly" id="edge21_Node000001_Node000014" title=" " alt="" coords="739,340,695,390,666,416,635,439,606,452,604,447,632,434,663,412,691,386,735,336"/>
+<area shape="rect" id="Node000015" href="$classInterpreter.html#aeda70365172e68e636fc81e00f2d5c72" title="Executa i2d: converte int em double." alt="" coords="472,499,615,524"/>
+<area shape="poly" id="edge23_Node000001_Node000015" title=" " alt="" coords="745,341,728,374,704,414,673,454,635,488,610,501,608,496,632,484,669,450,700,411,724,371,741,338"/>
+<area shape="rect" id="Node000016" href="$classInterpreter.html#a4d2c5458e194837fcafc25e34798d924" title="Executa l2d: converte long em double." alt="" coords="472,548,615,573"/>
+<area shape="poly" id="edge25_Node000001_Node000016" title=" " alt="" coords="750,341,735,384,712,437,679,491,658,516,635,537,613,550,610,546,632,533,654,512,674,488,707,434,730,382,745,339"/>
+<area shape="rect" id="Node000017" href="$classInterpreter.html#a4db7181548bb96d88dec47836ad2c1cf" title="Executa ldc2_w: carrega long/double (categoria 2)." alt="" coords="460,597,627,623"/>
+<area shape="poly" id="edge27_Node000001_Node000017" title=" " alt="" coords="752,341,741,393,719,459,685,528,662,559,635,587,615,599,612,595,632,583,658,556,680,525,714,457,736,391,747,340"/>
+<area shape="rect" id="Node000003" href="$classInterpreter.html#afe7a28a4b895c2b7cbc78ec82f162665" title="Preenche a tabela estática de handlers (uma vez)." alt="" coords="251,301,405,327"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="461,40,455,44,426,74,402,108,382,145,366,183,344,253,334,301,329,300,339,251,361,181,377,143,397,105,422,70,452,40,457,35"/>
+<area shape="rect" id="Node000004" href="$classInterpreter.html#a7b6499b23063acd5ee73126637be895c" title="Cria o interpretador ligado a uma área de métodos." alt="" coords="20,276,188,301"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="237,306,188,301,188,295,237,301"/>
+<area shape="rect" id="Node000005" href="$classInterpreter.html#afa86fddae79bf6d74ab96a8eb63ec635" title="Informa se um opcode possui handler implementado." alt="" coords="5,325,203,351"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="237,326,203,330,202,325,237,321"/>
+<area shape="poly" id="edge6_Node000006_Node000003" title=" " alt="" coords="462,89,455,93,429,117,407,145,372,205,348,261,335,302,330,300,343,259,367,202,403,141,426,113,452,89,459,84"/>
+<area shape="poly" id="edge8_Node000007_Node000003" title=" " alt="" coords="464,137,455,143,412,181,378,227,353,270,337,302,332,300,348,267,374,224,409,178,452,139,461,133"/>
+<area shape="poly" id="edge10_Node000008_Node000003" title=" " alt="" coords="467,186,455,192,418,218,385,249,340,303,336,300,382,246,415,214,452,188,465,181"/>
+<area shape="poly" id="edge12_Node000009_Node000003" title=" " alt="" coords="474,235,454,242,395,273,348,303,346,299,392,268,452,237,472,230"/>
+<area shape="poly" id="edge14_Node000010_Node000003" title=" " alt="" coords="475,283,385,304,384,299,474,278"/>
+<area shape="poly" id="edge16_Node000011_Node000003" title=" " alt="" coords="452,317,405,317,405,311,452,311"/>
+<area shape="poly" id="edge18_Node000012_Node000003" title=" " alt="" coords="474,350,384,329,385,324,475,345"/>
+<area shape="poly" id="edge20_Node000013_Node000003" title=" " alt="" coords="475,398,452,390,393,359,346,329,349,324,396,354,454,385,477,393"/>
+<area shape="poly" id="edge22_Node000014_Node000003" title=" " alt="" coords="468,447,452,439,415,413,382,382,337,329,341,325,386,378,418,408,455,434,470,442"/>
+<area shape="poly" id="edge24_Node000015_Node000003" title=" " alt="" coords="464,495,452,488,409,449,374,404,349,361,333,328,337,326,353,358,379,401,413,446,455,484,467,491"/>
+<area shape="poly" id="edge26_Node000016_Node000003" title=" " alt="" coords="462,544,452,537,426,513,403,485,367,425,343,368,330,328,335,326,348,366,372,422,407,482,430,510,455,533,465,540"/>
+<area shape="poly" id="edge28_Node000017_Node000003" title=" " alt="" coords="460,593,452,587,422,556,398,521,377,484,361,446,339,376,329,328,334,326,344,375,366,444,382,482,402,519,426,553,455,583,463,589"/>
+</map>

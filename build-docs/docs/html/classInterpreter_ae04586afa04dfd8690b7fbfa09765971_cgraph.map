@@ -1,0 +1,13 @@
+<map id="Interpreter::op_ifnonnull" name="Interpreter::op_ifnonnull">
+<area shape="rect" id="Node000001" title="Executa ifnonnull: desvia se a referência não é null." alt="" coords="5,31,184,56"/>
+<area shape="rect" id="Node000002" href="$structFrame.html#aaac9b6cfc285367d775a1877ef4d736f" title=" " alt="" coords="245,5,363,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="184,30,231,24,232,29,185,35"/>
+<area shape="rect" id="Node000004" href="$classInterpreter.html#ae3013bcbc2280ca8e5691ff2d3e43ba4" title="Lê 2 bytes big&#45;endian com sinal." alt="" coords="232,55,376,80"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="185,51,218,55,218,60,184,56"/>
+<area shape="rect" id="Node000003" href="$structFrame.html#ac7edd0a3466edafa702fc1f3f086a525" title=" " alt="" coords="450,5,545,31"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="363,15,437,15,437,21,363,21"/>
+<area shape="rect" id="Node000005" href="$classInterpreter.html#a300c63c3e7e61becf65f956417e7c49a" title="Lê 2 bytes big&#45;endian sem sinal." alt="" coords="424,55,571,80"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="376,65,410,65,410,70,376,70"/>
+<area shape="rect" id="Node000006" href="$classInterpreter.html#af85adc01348ad8242b34d301ab4d0d87" title="Lê 1 byte sem sinal." alt="" coords="619,55,765,80"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="571,65,605,65,605,70,571,70"/>
+</map>

@@ -1,0 +1,13 @@
+<map id="Interpreter::op_unimplemented" name="Interpreter::op_unimplemented">
+<area shape="rect" id="Node000001" title="Handler para opcodes sem implementação: erro e código 2." alt="" coords="655,23,880,48"/>
+<area shape="rect" id="Node000002" href="$classInterpreter.html#afe7a28a4b895c2b7cbc78ec82f162665" title="Preenche a tabela estática de handlers (uma vez)." alt="" coords="251,23,405,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="688,23,606,13,530,8,454,13,380,25,379,20,453,7,530,3,607,7,688,18"/>
+<area shape="rect" id="Node000004" href="$classInterpreter.html#afa86fddae79bf6d74ab96a8eb63ec635" title="Informa se um opcode possui handler implementado." alt="" coords="5,72,203,97"/>
+<area shape="poly" id="edge4_Node000001_Node000004" title=" " alt="" coords="679,53,607,62,391,78,203,85,203,80,390,73,606,57,678,48"/>
+<area shape="rect" id="Node000005" href="$classInterpreter.html#a12179ed755c5cceb2236124a8c296b2d" title="Executa wide: modifica a instrução seguinte com índice de 16 bits." alt="" coords="453,23,607,48"/>
+<area shape="poly" id="edge5_Node000001_Node000005" title=" " alt="" coords="641,38,607,38,607,33,641,33"/>
+<area shape="rect" id="Node000003" href="$classInterpreter.html#a7b6499b23063acd5ee73126637be895c" title="Cria o interpretador ligado a uma área de métodos." alt="" coords="20,23,188,48"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="237,38,188,38,188,33,237,33"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="257,54,163,75,162,69,256,48"/>
+<area shape="poly" id="edge6_Node000005_Node000002" title=" " alt="" coords="440,38,405,38,405,33,440,33"/>
+</map>

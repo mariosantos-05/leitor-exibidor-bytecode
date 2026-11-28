@@ -1,0 +1,7 @@
+<map id="Interpreter::op_iconst_4" name="Interpreter::op_iconst_4">
+<area shape="rect" id="Node000001" title="Executa iconst_4: empilha o int 4." alt="" coords="5,5,181,31"/>
+<area shape="rect" id="Node000002" href="$structFrame.html#ab5a07d3ae27c716bd30f55034ca67d2f" title=" " alt="" coords="229,5,348,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="181,15,216,15,216,21,181,21"/>
+<area shape="rect" id="Node000003" href="$structFrame.html#ad28f45fa016c69c1522fae8b9fae772e" title=" " alt="" coords="396,5,499,31"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="348,15,382,15,382,21,348,21"/>
+</map>

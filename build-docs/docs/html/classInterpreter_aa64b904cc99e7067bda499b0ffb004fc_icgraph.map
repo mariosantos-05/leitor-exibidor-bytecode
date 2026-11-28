@@ -1,0 +1,5 @@
+<map id="Interpreter::printUncaught" name="Interpreter::printUncaught">
+<area shape="rect" id="Node000001" title="Imprime &quot;Exception in thread main ...&quot; e termina com código 1." alt="" coords="205,5,396,31"/>
+<area shape="rect" id="Node000002" href="$classInterpreter.html#a0462f80b3f6e5c61b5d579643f862f0a" title="Executa o main(String[]) de uma classe e devolve o código de saída." alt="" coords="5,5,157,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="192,21,158,21,158,15,192,15"/>
+</map>

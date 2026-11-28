@@ -1,0 +1,14 @@
+<map id="Interpreter::isInstance" name="Interpreter::isInstance">
+<area shape="rect" id="Node000001" title="Verifica se uma referência é instância do tipo alvo." alt="" coords="692,31,857,56"/>
+<area shape="rect" id="Node000002" href="$classInterpreter.html#a2f1319939c1a0393476f87df09c567ca" title="Executa checkcast: confere o tipo sem desempilhar." alt="" coords="455,5,642,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="678,35,642,31,642,26,678,30"/>
+<area shape="rect" id="Node000006" href="$classInterpreter.html#a8c66594bf3a1329fbfd418f75df9d963" title="Executa instanceof: empilha 1/0 conforme o tipo." alt="" coords="453,55,644,80"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="678,56,645,60,644,55,678,51"/>
+<area shape="rect" id="Node000003" href="$classInterpreter.html#afe7a28a4b895c2b7cbc78ec82f162665" title="Preenche a tabela estática de handlers (uma vez)." alt="" coords="251,31,405,56"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="442,33,406,37,405,32,441,28"/>
+<area shape="rect" id="Node000004" href="$classInterpreter.html#a7b6499b23063acd5ee73126637be895c" title="Cria o interpretador ligado a uma área de métodos." alt="" coords="20,5,188,31"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="237,36,188,30,188,25,237,30"/>
+<area shape="rect" id="Node000005" href="$classInterpreter.html#afa86fddae79bf6d74ab96a8eb63ec635" title="Informa se um opcode possui handler implementado." alt="" coords="5,55,203,80"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="237,56,203,59,202,54,237,50"/>
+<area shape="poly" id="edge6_Node000006_Node000003" title=" " alt="" coords="439,58,405,54,406,49,440,53"/>
+</map>

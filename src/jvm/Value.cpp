@@ -8,7 +8,6 @@
  * @brief  Converte um float nos bits do slot de 32 bits.
  * @details Usa memcpy para reinterpretar os bits sem violar o strict
  *          aliasing do C++.
- * @param[in] f  Valor float a ser empilhado.
  * @return     Os 32 bits do float reinterpretados como Slot.
  */
 Slot floatToSlot(float f) {
@@ -31,9 +30,6 @@ float slotToFloat(Slot s) {
 /**
  * @brief  Divide um long em dois slots (hi e lo).
  * @details hi recebe os bits 63..32 e lo os bits 31..0.
- * @param[in]  v   Valor long de 64 bits.
- * @param[out] hi  Recebe os 32 bits altos.
- * @param[out] lo  Recebe os 32 bits baixos.
  */
 void longToSlots(int64_t v, Slot &hi, Slot &lo) {
     const uint64_t bits = static_cast<uint64_t>(v);
@@ -55,9 +51,6 @@ int64_t slotsToLong(Slot hi, Slot lo) {
 /**
  * @brief  Divide um double em dois slots (hi e lo).
  * @details Os bits IEEE 754 do double são divididos como os de um long.
- * @param[in]  d   Valor double a ser empilhado.
- * @param[out] hi  Recebe os 32 bits altos.
- * @param[out] lo  Recebe os 32 bits baixos.
  */
 void doubleToSlots(double d, Slot &hi, Slot &lo) {
     uint64_t bits = 0;
@@ -92,7 +85,6 @@ bool g_initialized = false;            ///< Inicialização preguiçosa do slot 
  * @details Se o ponteiro já foi registrado, devolve o índice existente.
  *          Ponteiro nulo devolve 0 (null). A tabela nunca libera objetos,
  *          conforme a diretriz de simplificação do professor.
- * @param[in] p  Objeto alocado (HeapObj*).
  * @return     Ref (índice na tabela) que cabe em um slot de 32 bits.
  */
 Ref toRef(HeapObj *p) {
@@ -115,7 +107,6 @@ Ref toRef(HeapObj *p) {
 
 /**
  * @brief  Recupera o objeto apontado por uma referência.
- * @param[in] r  Referência Java (0 == null).
  * @return     O ponteiro registrado, ou nullptr para r == 0 ou índice inválido.
  */
 HeapObj *fromRef(Ref r) {
@@ -129,7 +120,6 @@ HeapObj *fromRef(Ref r) {
  * @brief  Conta quantos slots um descritor de método usa para argumentos.
  * @details Percorre os tipos entre parênteses: J e D valem 2 slots; tipos
  *          de referência (L...; e [...) valem 1; primitivos de 32 bits valem 1.
- * @param[in] desc  Descritor no formato JVM, ex. "(IJLjava/lang/String;)V".
  * @return     Número de slots ocupados pelos argumentos (sem contar `this`).
  */
 int argSlots(const std::string &desc) {
@@ -190,7 +180,6 @@ int returnSlots(const std::string &desc) {
  * @brief  Extrai o caractere de tipo do retorno de um descritor.
  * @details O retorno começa logo após o ')' do descritor; para arrays
  *          devolve '[' e para classes devolve 'L'.
- * @param[in] desc  Descritor no formato JVM.
  * @return     'V', 'I', 'J', 'F', 'D', 'L' ou '['.
  */
 char returnTypeChar(const std::string &desc) {

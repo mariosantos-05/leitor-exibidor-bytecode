@@ -1,0 +1,175 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pt-BR">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>JVM - Software Básico UnB 2026/2: Código-Fonte de /root/unb/leitor-exibidor-bytecode/include/jvm/Value.hpp</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="resize.js"></script>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">JVM - Software Básico UnB 2026/2<span id="projectnumber">&#160;0.1.0</span>
+   </div>
+   <div id="projectbrief">Leitor-exibidor de bytecode e interpretador JVM (C++11)</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Gerado por Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function() {
+  initMenu('',true,false,'search.php','Busca');
+  $(document).ready(function() { init_search(); });
+});
+/* @license-end */
+</script>
+<div id="main-nav"></div>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(document).ready(function() { init_codefold(0); });
+/* @license-end */
+</script>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(document).ready(function(){initNavTree('Value_8hpp_source.html',''); initResizable(); });
+/* @license-end */
+</script>
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Carregando...</div>
+<div class="SRStatus" id="Searching">Procurando...</div>
+<div class="SRStatus" id="NoMatches">Nenhuma entrada encontrado</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Value.hpp</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="Value_8hpp.html">Ir para a documentação desse arquivo.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="preprocessor">#pragma once</span></div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span> </div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="preprocessor">#include &quot;<a class="code" href="Common_8hpp.html">bytecode_viewer/Common.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span> </div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="preprocessor">#include &lt;cstdint&gt;</span></div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="preprocessor">#include &lt;string&gt;</span></div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span> </div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="comment">/*</span></div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="comment"> * Value.hpp</span></div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="comment"> * Slots de 32 bits, referências Java e conversões de bits.</span></div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="comment"> *</span></div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="comment"> * A JVM do projeto usa slots de 32 bits (uint32_t) tanto para as variáveis</span></div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="comment"> * locais quanto para a pilha de operandos. Valores de categoria 2 (long e</span></div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="comment"> * double) ocupam dois slots; a convenção adotada é que o slot de índice</span></div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span><span class="comment"> * menor guarda a parte ALTA (hi) e o seguinte a parte BAIXA (lo).</span></div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span><span class="comment"> *</span></div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span><span class="comment"> * Referências Java são índices (Ref) numa tabela global de objetos; o índice</span></div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span><span class="comment"> * 0 é reservado para null. Isso mantém a referência em um único slot de 32</span></div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span><span class="comment"> * bits independentemente da arquitetura (32 ou 64 bits).</span></div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span><span class="comment"> */</span></div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span> </div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno"><a class="line" href="Value_8hpp.html#a86d327ec8a0687565c3bfae1d0407b97">   23</a></span><span class="keyword">typedef</span> <a class="code hl_typedef" href="Common_8hpp.html#a833a4cbac5a1dc57bb21af7ad806da26">u4</a> <a class="code hl_typedef" href="Value_8hpp.html#a86d327ec8a0687565c3bfae1d0407b97">Slot</a>;</div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span> </div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno"><a class="line" href="Value_8hpp.html#a41178db4fa93796e4ce5ca7e7e0016d1">   26</a></span><span class="keyword">typedef</span> <a class="code hl_typedef" href="Common_8hpp.html#a833a4cbac5a1dc57bb21af7ad806da26">u4</a> <a class="code hl_typedef" href="Value_8hpp.html#a41178db4fa93796e4ce5ca7e7e0016d1">Ref</a>;</div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span> </div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span><span class="keyword">struct </span><a class="code hl_struct" href="structHeapObj.html">HeapObj</a>;</div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span> </div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span><a class="code hl_typedef" href="Value_8hpp.html#a86d327ec8a0687565c3bfae1d0407b97">Slot</a> <a class="code hl_function" href="Value_8hpp.html#a0c40d54c25ed42182ec145fdb449071a">floatToSlot</a>(<span class="keywordtype">float</span> f);</div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span> </div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span><span class="keywordtype">float</span> <a class="code hl_function" href="Value_8hpp.html#a7d36c536ac06534cd221ee984b6253ab">slotToFloat</a>(<a class="code hl_typedef" href="Value_8hpp.html#a86d327ec8a0687565c3bfae1d0407b97">Slot</a> s);</div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span> </div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span><span class="keywordtype">void</span> <a class="code hl_function" href="Value_8hpp.html#a5eaeddedd33227afcd5536648e32431b">longToSlots</a>(int64_t v, <a class="code hl_typedef" href="Value_8hpp.html#a86d327ec8a0687565c3bfae1d0407b97">Slot</a> &amp;hi, <a class="code hl_typedef" href="Value_8hpp.html#a86d327ec8a0687565c3bfae1d0407b97">Slot</a> &amp;lo);</div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span> </div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>int64_t <a class="code hl_function" href="Value_8hpp.html#a4002d5291c611fbc07a518af9dab673b">slotsToLong</a>(<a class="code hl_typedef" href="Value_8hpp.html#a86d327ec8a0687565c3bfae1d0407b97">Slot</a> hi, <a class="code hl_typedef" href="Value_8hpp.html#a86d327ec8a0687565c3bfae1d0407b97">Slot</a> lo);</div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span> </div>
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span><span class="keywordtype">void</span> <a class="code hl_function" href="Value_8hpp.html#a0655728dab759d096a5455b3cf47561d">doubleToSlots</a>(<span class="keywordtype">double</span> d, <a class="code hl_typedef" href="Value_8hpp.html#a86d327ec8a0687565c3bfae1d0407b97">Slot</a> &amp;hi, <a class="code hl_typedef" href="Value_8hpp.html#a86d327ec8a0687565c3bfae1d0407b97">Slot</a> &amp;lo);</div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span> </div>
+<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span><span class="keywordtype">double</span> <a class="code hl_function" href="Value_8hpp.html#a07f0d61a29fc1974efd7e841d43cf7db">slotsToDouble</a>(<a class="code hl_typedef" href="Value_8hpp.html#a86d327ec8a0687565c3bfae1d0407b97">Slot</a> hi, <a class="code hl_typedef" href="Value_8hpp.html#a86d327ec8a0687565c3bfae1d0407b97">Slot</a> lo);</div>
+<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span> </div>
+<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span><a class="code hl_typedef" href="Value_8hpp.html#a41178db4fa93796e4ce5ca7e7e0016d1">Ref</a> <a class="code hl_function" href="Value_8hpp.html#adaee66ef07c3bbc742ffc349f5140eea">toRef</a>(<a class="code hl_struct" href="structHeapObj.html">HeapObj</a> *p);</div>
+<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span> </div>
+<div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span><a class="code hl_struct" href="structHeapObj.html">HeapObj</a> *<a class="code hl_function" href="Value_8hpp.html#adb0f5a4085494f3b3b1eed172b249b59">fromRef</a>(<a class="code hl_typedef" href="Value_8hpp.html#a41178db4fa93796e4ce5ca7e7e0016d1">Ref</a> r);</div>
+<div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span> </div>
+<div class="line"><a id="l00125" name="l00125"></a><span class="lineno">  125</span><span class="keywordtype">int</span> <a class="code hl_function" href="Value_8hpp.html#a2ac8313e2c9517441313800d9368a4ab">argSlots</a>(<span class="keyword">const</span> std::string &amp;desc);</div>
+<div class="line"><a id="l00126" name="l00126"></a><span class="lineno">  126</span> </div>
+<div class="line"><a id="l00133" name="l00133"></a><span class="lineno">  133</span><span class="keywordtype">int</span> <a class="code hl_function" href="Value_8hpp.html#aebd6171b043240d64d16415be1b23351">returnSlots</a>(<span class="keyword">const</span> std::string &amp;desc);</div>
+<div class="line"><a id="l00134" name="l00134"></a><span class="lineno">  134</span> </div>
+<div class="line"><a id="l00141" name="l00141"></a><span class="lineno">  141</span><span class="keywordtype">char</span> <a class="code hl_function" href="Value_8hpp.html#a6db54909eed596e8769bb42bb9a4b0bc">returnTypeChar</a>(<span class="keyword">const</span> std::string &amp;desc);</div>
+<div class="ttc" id="aCommon_8hpp_html"><div class="ttname"><a href="Common_8hpp.html">Common.hpp</a></div></div>
+<div class="ttc" id="aCommon_8hpp_html_a833a4cbac5a1dc57bb21af7ad806da26"><div class="ttname"><a href="Common_8hpp.html#a833a4cbac5a1dc57bb21af7ad806da26">u4</a></div><div class="ttdeci">std::uint32_t u4</div><div class="ttdef"><b>Definição</b> <a href="Common_8hpp_source.html#l00026">Common.hpp:26</a></div></div>
+<div class="ttc" id="aValue_8hpp_html_a0655728dab759d096a5455b3cf47561d"><div class="ttname"><a href="Value_8hpp.html#a0655728dab759d096a5455b3cf47561d">doubleToSlots</a></div><div class="ttdeci">void doubleToSlots(double d, Slot &amp;hi, Slot &amp;lo)</div><div class="ttdoc">Divide um double em dois slots (hi e lo).</div><div class="ttdef"><b>Definição</b> <a href="Value_8cpp_source.html#l00055">Value.cpp:55</a></div></div>
+<div class="ttc" id="aValue_8hpp_html_a07f0d61a29fc1974efd7e841d43cf7db"><div class="ttname"><a href="Value_8hpp.html#a07f0d61a29fc1974efd7e841d43cf7db">slotsToDouble</a></div><div class="ttdeci">double slotsToDouble(Slot hi, Slot lo)</div><div class="ttdoc">Monta um double a partir de dois slots.</div><div class="ttdef"><b>Definição</b> <a href="Value_8cpp_source.html#l00068">Value.cpp:68</a></div></div>
+<div class="ttc" id="aValue_8hpp_html_a0c40d54c25ed42182ec145fdb449071a"><div class="ttname"><a href="Value_8hpp.html#a0c40d54c25ed42182ec145fdb449071a">floatToSlot</a></div><div class="ttdeci">Slot floatToSlot(float f)</div><div class="ttdoc">Converte um float nos bits do slot de 32 bits.</div><div class="ttdef"><b>Definição</b> <a href="Value_8cpp_source.html#l00013">Value.cpp:13</a></div></div>
+<div class="ttc" id="aValue_8hpp_html_a2ac8313e2c9517441313800d9368a4ab"><div class="ttname"><a href="Value_8hpp.html#a2ac8313e2c9517441313800d9368a4ab">argSlots</a></div><div class="ttdeci">int argSlots(const std::string &amp;desc)</div><div class="ttdoc">Conta quantos slots um descritor de método usa para argumentos.</div><div class="ttdef"><b>Definição</b> <a href="Value_8cpp_source.html#l00125">Value.cpp:125</a></div></div>
+<div class="ttc" id="aValue_8hpp_html_a4002d5291c611fbc07a518af9dab673b"><div class="ttname"><a href="Value_8hpp.html#a4002d5291c611fbc07a518af9dab673b">slotsToLong</a></div><div class="ttdeci">int64_t slotsToLong(Slot hi, Slot lo)</div><div class="ttdoc">Monta um long a partir de dois slots.</div><div class="ttdef"><b>Definição</b> <a href="Value_8cpp_source.html#l00046">Value.cpp:46</a></div></div>
+<div class="ttc" id="aValue_8hpp_html_a41178db4fa93796e4ce5ca7e7e0016d1"><div class="ttname"><a href="Value_8hpp.html#a41178db4fa93796e4ce5ca7e7e0016d1">Ref</a></div><div class="ttdeci">u4 Ref</div><div class="ttdef"><b>Definição</b> <a href="Value_8hpp_source.html#l00026">Value.hpp:26</a></div></div>
+<div class="ttc" id="aValue_8hpp_html_a5eaeddedd33227afcd5536648e32431b"><div class="ttname"><a href="Value_8hpp.html#a5eaeddedd33227afcd5536648e32431b">longToSlots</a></div><div class="ttdeci">void longToSlots(int64_t v, Slot &amp;hi, Slot &amp;lo)</div><div class="ttdoc">Divide um long em dois slots (hi e lo).</div><div class="ttdef"><b>Definição</b> <a href="Value_8cpp_source.html#l00034">Value.cpp:34</a></div></div>
+<div class="ttc" id="aValue_8hpp_html_a6db54909eed596e8769bb42bb9a4b0bc"><div class="ttname"><a href="Value_8hpp.html#a6db54909eed596e8769bb42bb9a4b0bc">returnTypeChar</a></div><div class="ttdeci">char returnTypeChar(const std::string &amp;desc)</div><div class="ttdoc">Extrai o caractere de tipo do retorno de um descritor.</div><div class="ttdef"><b>Definição</b> <a href="Value_8cpp_source.html#l00185">Value.cpp:185</a></div></div>
+<div class="ttc" id="aValue_8hpp_html_a7d36c536ac06534cd221ee984b6253ab"><div class="ttname"><a href="Value_8hpp.html#a7d36c536ac06534cd221ee984b6253ab">slotToFloat</a></div><div class="ttdeci">float slotToFloat(Slot s)</div><div class="ttdoc">Converte os bits de um slot de volta para float.</div><div class="ttdef"><b>Definição</b> <a href="Value_8cpp_source.html#l00024">Value.cpp:24</a></div></div>
+<div class="ttc" id="aValue_8hpp_html_a86d327ec8a0687565c3bfae1d0407b97"><div class="ttname"><a href="Value_8hpp.html#a86d327ec8a0687565c3bfae1d0407b97">Slot</a></div><div class="ttdeci">u4 Slot</div><div class="ttdef"><b>Definição</b> <a href="Value_8hpp_source.html#l00023">Value.hpp:23</a></div></div>
+<div class="ttc" id="aValue_8hpp_html_adaee66ef07c3bbc742ffc349f5140eea"><div class="ttname"><a href="Value_8hpp.html#adaee66ef07c3bbc742ffc349f5140eea">toRef</a></div><div class="ttdeci">Ref toRef(HeapObj *p)</div><div class="ttdoc">Registra um objeto na tabela global e devolve a referência.</div><div class="ttdef"><b>Definição</b> <a href="Value_8cpp_source.html#l00090">Value.cpp:90</a></div></div>
+<div class="ttc" id="aValue_8hpp_html_adb0f5a4085494f3b3b1eed172b249b59"><div class="ttname"><a href="Value_8hpp.html#adb0f5a4085494f3b3b1eed172b249b59">fromRef</a></div><div class="ttdeci">HeapObj * fromRef(Ref r)</div><div class="ttdoc">Recupera o objeto apontado por uma referência.</div><div class="ttdef"><b>Definição</b> <a href="Value_8cpp_source.html#l00112">Value.cpp:112</a></div></div>
+<div class="ttc" id="aValue_8hpp_html_aebd6171b043240d64d16415be1b23351"><div class="ttname"><a href="Value_8hpp.html#aebd6171b043240d64d16415be1b23351">returnSlots</a></div><div class="ttdeci">int returnSlots(const std::string &amp;desc)</div><div class="ttdoc">Conta quantos slots o valor de retorno de um descritor ocupa.</div><div class="ttdef"><b>Definição</b> <a href="Value_8cpp_source.html#l00168">Value.cpp:168</a></div></div>
+<div class="ttc" id="astructHeapObj_html"><div class="ttname"><a href="structHeapObj.html">HeapObj</a></div><div class="ttdoc">Cabeçalho comum a todo objeto da heap sintética.</div><div class="ttdef"><b>Definição</b> <a href="Runtime_8hpp_source.html#l00038">Runtime.hpp:38</a></div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a class="el" href="dir_d44c64559bbebec7f509842c48db8b23.html">include</a></li><li class="navelem"><a class="el" href="dir_11d3030cd9bb05a1672f7c53e95657f0.html">jvm</a></li><li class="navelem"><a class="el" href="Value_8hpp.html">Value.hpp</a></li>
+    <li class="footer">Gerado por <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.8 </li>
+  </ul>
+</div>
+</body>
+</html>

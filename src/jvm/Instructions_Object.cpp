@@ -10,21 +10,21 @@
  *
  * getstatic/putstatic acessam o vetor statics do DONO do campo (que pode
  * ser uma superclasse); getfield/putfield usam o slotIndex absoluto no
- * vetor fields do objeto. new aloca o objeto zerado (sem rodar <init> —
+ * vetor fields do objeto. new aloca o objeto zerado (sem rodar `<init>` —
  * o invokespecial seguinte cuida disso). checkcast/instanceof usam
  * isInstance (classes, interfaces e arrays).
  */
 
 /**
- * @brief  Resolve um Fieldref do constant pool e inicializa a classe.
+ * @brief  Resolve um Fieldref do constant pool (sem inicializar a classe).
  *
  * @details Algoritmo: lê a entrada Fieldref (classe + NameAndType),
- *          carrega a classe indicada, roda o <clinit> (utilização ativa)
- *          e procura o campo por nome+descritor subindo a hierarquia.
+ *          carrega a classe indicada e procura o campo por nome+descritor
+ *          subindo a hierarquia. NÃO roda `<clinit>` aqui: a
+ *          inicialização empilha frames e invalida a referência do
+ *          frame corrente — os handlers chamam ensureInitialized no
+ *          momento certo e re-adquirem o frame via frames_.back().
  *
- * @param[in] f      Frame corrente (constant pool).
- * @param[in] index  Índice do Fieldref no CP.
- * @param[out] owner Classe que declara o campo.
  * @return     Descrição do campo (slotIndex/isStatic/descriptor).
  */
 const FieldSlotInfo *Interpreter::resolveField(Frame &f, u2 index, ClassRuntime **owner) {
@@ -35,7 +35,6 @@ const FieldSlotInfo *Interpreter::resolveField(Frame &f, u2 index, ClassRuntime 
     const std::string desc = f.cp->utf8(nat.index2);
 
     ClassRuntime *cls = area_.load(clsName);
-    area_.ensureInitialized(cls, *this);
     const FieldSlotInfo *fs = area_.findField(cls, name, desc, owner);
     if (fs == nullptr) {
         std::cout.flush();
@@ -49,9 +48,6 @@ const FieldSlotInfo *Interpreter::resolveField(Frame &f, u2 index, ClassRuntime 
 /**
  * @brief  Empilha o valor de um campo a partir de um vetor de slots.
  * @details long/double ocupam dois slots: empilha hi e depois lo.
- * @param[in,out] f     Frame destino.
- * @param[in] vec   Vetor (statics do dono ou fields do objeto).
- * @param[in] fs    Campo resolvido.
  */
 void Interpreter::pushFieldValue(Frame &f, const std::vector<Slot> &vec,
                                 const FieldSlotInfo *fs) {
@@ -64,9 +60,6 @@ void Interpreter::pushFieldValue(Frame &f, const std::vector<Slot> &vec,
 /**
  * @brief  Desempilha o valor de um campo e grava no vetor de slots.
  * @details Para long/double desempilha lo e hi (ordem inversa da pilha).
- * @param[in,out] f     Frame origem.
- * @param[in] vec   Vetor (statics do dono ou fields do objeto).
- * @param[in] fs    Campo resolvido.
  */
 void Interpreter::popFieldValue(Frame &f, std::vector<Slot> &vec, const FieldSlotInfo *fs) {
     if (fs->descriptor == "J" || fs->descriptor == "D") {
@@ -87,7 +80,6 @@ void Interpreter::popFieldValue(Frame &f, std::vector<Slot> &vec, const FieldSlo
  *          valor do vetor statics do DONO (campos herdados ficam na mãe).
  *
  * @param[in,out] f  Frame corrente.
- * @return     Nada (valor empilhado em f.stack).
  * @see Interpreter::resolveField
  */
 void Interpreter::op_getstatic(Frame &f) {
@@ -100,7 +92,9 @@ void Interpreter::op_getstatic(Frame &f) {
                      dottedName(owner->name).c_str(), fs->name.c_str());
         std::exit(4);
     }
-    pushFieldValue(f, owner->statics, fs);
+    // Utilização ativa: roda <clinit> (pode realocar frames_ — re-adquire).
+    area_.ensureInitialized(owner, *this);
+    pushFieldValue(frames_.back(), owner->statics, fs);
 }
 
 /**
@@ -111,7 +105,6 @@ void Interpreter::op_getstatic(Frame &f) {
  *          statics do dono.
  *
  * @param[in,out] f  Frame corrente.
- * @return     Nada.
  * @see Interpreter::resolveField
  */
 void Interpreter::op_putstatic(Frame &f) {
@@ -124,7 +117,20 @@ void Interpreter::op_putstatic(Frame &f) {
                      dottedName(owner->name).c_str(), fs->name.c_str());
         std::exit(4);
     }
-    popFieldValue(f, owner->statics, fs);
+    // Desempilha o valor ANTES do <clinit> (que invalida o frame).
+    const bool wide = fs->descriptor == "J" || fs->descriptor == "D";
+    Slot hi = 0, lo = 0;
+    if (wide) {
+        lo = f.pop();
+        hi = f.pop();
+    } else {
+        hi = f.pop();
+    }
+    area_.ensureInitialized(owner, *this);
+    owner->statics[static_cast<std::size_t>(fs->slotIndex)] = hi;
+    if (wide) {
+        owner->statics[static_cast<std::size_t>(fs->slotIndex) + 1] = lo;
+    }
 }
 
 /**
@@ -135,7 +141,6 @@ void Interpreter::op_putstatic(Frame &f) {
  *          slotIndex absoluto no vetor fields do objeto.
  *
  * @param[in,out] f  Frame corrente.
- * @return     Nada (valor empilhado em f.stack).
  * @see Interpreter::resolveField
  */
 void Interpreter::op_getfield(Frame &f) {
@@ -165,7 +170,6 @@ void Interpreter::op_getfield(Frame &f) {
  *          NullPointerException), gravando no slotIndex absoluto.
  *
  * @param[in,out] f  Frame corrente.
- * @return     Nada.
  * @see Interpreter::resolveField
  */
 void Interpreter::op_putfield(Frame &f) {
@@ -206,12 +210,11 @@ void Interpreter::op_putfield(Frame &f) {
  *
  * @details Algoritmo: lê a classe, carrega e inicializa (utilização
  *          ativa), aloca Object com instanceSlotCount slots zerados e
- *          empilha a referência. O <init> NÃO roda aqui — o
+ *          empilha a referência. O `<init>` NÃO roda aqui — o
  *          invokespecial seguinte cuida disso. StringBuilder e String
  *          sintéticas alocam as estruturas próprias (valor em C++).
  *
  * @param[in,out] f  Frame corrente.
- * @return     Nada (referência empilhada).
  * @see Interpreter::op_invokespecial
  */
 void Interpreter::op_new(Frame &f) {
@@ -227,7 +230,8 @@ void Interpreter::op_new(Frame &f) {
     } else {
         r = toRef(new Object(c, c->instanceSlotCount));
     }
-    f.pushRef(r);
+    // ensureInitialized pode ter realocado frames_ — re-adquire o frame.
+    frames_.back().pushRef(r);
 }
 
 /**
@@ -238,7 +242,6 @@ void Interpreter::op_new(Frame &f) {
  *          lança ClassCastException com mensagem no formato da JVM 8.
  *
  * @param[in,out] f  Frame corrente.
- * @return     Nada (a referência permanece na pilha).
  * @see Interpreter::isInstance
  */
 void Interpreter::op_checkcast(Frame &f) {
@@ -268,7 +271,6 @@ void Interpreter::op_checkcast(Frame &f) {
  *          empilha 1 se for instância do alvo (null → 0).
  *
  * @param[in,out] f  Frame corrente.
- * @return     Nada (resultado empilhado).
  * @see Interpreter::isInstance
  */
 void Interpreter::op_instanceof(Frame &f) {
@@ -286,7 +288,6 @@ void Interpreter::op_instanceof(Frame &f) {
  *          handler da exception_table ou em mensagem de não capturada.
  *
  * @param[in,out] f  Frame corrente.
- * @return     Nada (sempre lança).
  * @see Interpreter::handleException
  */
 void Interpreter::op_athrow(Frame &f) {
@@ -303,7 +304,6 @@ void Interpreter::op_athrow(Frame &f) {
  * @details Threads estão fora do escopo; apenas confere a referência
  *          (null → NullPointerException, como na JVM real).
  * @param[in,out] f  Frame corrente.
- * @return     Nada.
  */
 void Interpreter::op_monitorenter(Frame &f) {
     const Ref r = f.popRef();
@@ -316,7 +316,6 @@ void Interpreter::op_monitorenter(Frame &f) {
  * @brief  Executa monitorexit: desempilha e não faz nada.
  * @details Idêntico a monitorenter (no-op do projeto).
  * @param[in,out] f  Frame corrente.
- * @return     Nada.
  */
 void Interpreter::op_monitorexit(Frame &f) {
     const Ref r = f.popRef();

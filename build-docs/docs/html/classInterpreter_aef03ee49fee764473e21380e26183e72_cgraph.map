@@ -1,0 +1,7 @@
+<map id="Interpreter::op_lload" name="Interpreter::op_lload">
+<area shape="rect" id="Node000001" title="Executa lload: empilha long (2 slots) da local." alt="" coords="5,31,160,56"/>
+<area shape="rect" id="Node000002" href="$structFrame.html#ad28f45fa016c69c1522fae8b9fae772e" title=" " alt="" coords="230,5,333,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="160,31,216,24,217,29,161,36"/>
+<area shape="rect" id="Node000003" href="$classInterpreter.html#af85adc01348ad8242b34d301ab4d0d87" title="Lê 1 byte sem sinal." alt="" coords="208,55,355,80"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="161,50,194,54,194,59,160,55"/>
+</map>

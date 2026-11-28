@@ -1,0 +1,14 @@
+ArithmeticException msg: / by zero
+NullPointerException classe: java.lang.NullPointerException
+ArrayIndexOutOfBoundsException classe: java.lang.ArrayIndexOutOfBoundsException
+ClassCastException classe: java.lang.ClassCastException
+SaldoInsuficienteException msg: Saldo insuficiente para saque de 250.0
+aninhado capturado msg: / by zero
+try sem excecao, contador: 1
+finally sem excecao, contador: 11
+catch com excecao, contador: 101
+finally com excecao, contador: 111
+catch especifico ClassCastException
+relanca: capturou e vai relancar: Saldo insuficiente para saque de 500.0
+re-throw capturado no main: Saldo insuficiente para saque de 500.0
+fim dos testes de excecao

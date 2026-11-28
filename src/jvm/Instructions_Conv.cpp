@@ -48,7 +48,6 @@ int64_t saturateToLong(double d) {
 /**
  * @brief  Executa i2l: converte int em long (extensão de sinal).
  * @param[in,out] f  Frame corrente.
- * @return     Nada.
  */
 void Interpreter::op_i2l(Frame &f) {
     f.pushLong(static_cast<int64_t>(f.popInt()));
@@ -57,7 +56,6 @@ void Interpreter::op_i2l(Frame &f) {
 /**
  * @brief  Executa i2f: converte int em float.
  * @param[in,out] f  Frame corrente.
- * @return     Nada.
  */
 void Interpreter::op_i2f(Frame &f) {
     f.pushFloat(static_cast<float>(f.popInt()));
@@ -66,7 +64,6 @@ void Interpreter::op_i2f(Frame &f) {
 /**
  * @brief  Executa i2d: converte int em double.
  * @param[in,out] f  Frame corrente.
- * @return     Nada.
  */
 void Interpreter::op_i2d(Frame &f) {
     f.pushDouble(static_cast<double>(f.popInt()));
@@ -75,7 +72,6 @@ void Interpreter::op_i2d(Frame &f) {
 /**
  * @brief  Executa l2i: converte long em int (trunca 32 bits).
  * @param[in,out] f  Frame corrente.
- * @return     Nada.
  */
 void Interpreter::op_l2i(Frame &f) {
     f.pushInt(static_cast<int32_t>(static_cast<uint64_t>(f.popLong()) & 0xFFFFFFFFu));
@@ -84,7 +80,6 @@ void Interpreter::op_l2i(Frame &f) {
 /**
  * @brief  Executa l2f: converte long em float.
  * @param[in,out] f  Frame corrente.
- * @return     Nada.
  */
 void Interpreter::op_l2f(Frame &f) {
     f.pushFloat(static_cast<float>(f.popLong()));
@@ -93,7 +88,6 @@ void Interpreter::op_l2f(Frame &f) {
 /**
  * @brief  Executa l2d: converte long em double.
  * @param[in,out] f  Frame corrente.
- * @return     Nada.
  */
 void Interpreter::op_l2d(Frame &f) {
     f.pushDouble(static_cast<double>(f.popLong()));
@@ -103,7 +97,6 @@ void Interpreter::op_l2d(Frame &f) {
  * @brief  Executa f2i: converte float em int com saturação Java.
  * @details NaN → 0; fora da faixa → INT32_MAX/INT32_MIN.
  * @param[in,out] f  Frame corrente.
- * @return     Nada.
  */
 void Interpreter::op_f2i(Frame &f) {
     const float v = f.popFloat();
@@ -113,7 +106,6 @@ void Interpreter::op_f2i(Frame &f) {
 /**
  * @brief  Executa f2l: converte float em long com saturação Java.
  * @param[in,out] f  Frame corrente.
- * @return     Nada.
  */
 void Interpreter::op_f2l(Frame &f) {
     const float v = f.popFloat();
@@ -123,7 +115,6 @@ void Interpreter::op_f2l(Frame &f) {
 /**
  * @brief  Executa f2d: converte float em double.
  * @param[in,out] f  Frame corrente.
- * @return     Nada.
  */
 void Interpreter::op_f2d(Frame &f) {
     f.pushDouble(static_cast<double>(f.popFloat()));
@@ -132,7 +123,6 @@ void Interpreter::op_f2d(Frame &f) {
 /**
  * @brief  Executa d2i: converte double em int com saturação Java.
  * @param[in,out] f  Frame corrente.
- * @return     Nada.
  */
 void Interpreter::op_d2i(Frame &f) {
     f.pushInt(saturateToInt(f.popDouble()));
@@ -141,7 +131,6 @@ void Interpreter::op_d2i(Frame &f) {
 /**
  * @brief  Executa d2l: converte double em long com saturação Java.
  * @param[in,out] f  Frame corrente.
- * @return     Nada.
  */
 void Interpreter::op_d2l(Frame &f) {
     f.pushLong(saturateToLong(f.popDouble()));
@@ -150,7 +139,6 @@ void Interpreter::op_d2l(Frame &f) {
 /**
  * @brief  Executa d2f: converte double em float (arredondamento IEEE).
  * @param[in,out] f  Frame corrente.
- * @return     Nada.
  */
 void Interpreter::op_d2f(Frame &f) {
     f.pushFloat(static_cast<float>(f.popDouble()));
@@ -159,7 +147,6 @@ void Interpreter::op_d2f(Frame &f) {
 /**
  * @brief  Executa i2b: trunca int para byte com extensão de sinal.
  * @param[in,out] f  Frame corrente.
- * @return     Nada.
  */
 void Interpreter::op_i2b(Frame &f) {
     f.pushInt(static_cast<int32_t>(static_cast<int8_t>(f.popInt())));
@@ -168,7 +155,6 @@ void Interpreter::op_i2b(Frame &f) {
 /**
  * @brief  Executa i2c: trunca int para char com extensão zero.
  * @param[in,out] f  Frame corrente.
- * @return     Nada.
  */
 void Interpreter::op_i2c(Frame &f) {
     f.pushInt(static_cast<int32_t>(static_cast<uint16_t>(f.popInt())));
@@ -177,7 +163,6 @@ void Interpreter::op_i2c(Frame &f) {
 /**
  * @brief  Executa i2s: trunca int para short com extensão de sinal.
  * @param[in,out] f  Frame corrente.
- * @return     Nada.
  */
 void Interpreter::op_i2s(Frame &f) {
     f.pushInt(static_cast<int32_t>(static_cast<int16_t>(f.popInt())));

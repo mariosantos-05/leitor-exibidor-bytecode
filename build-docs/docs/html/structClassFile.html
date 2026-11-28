@@ -1,0 +1,453 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pt-BR">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>JVM - Software Básico UnB 2026/2: Referência da Estrutura ClassFile</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="resize.js"></script>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">JVM - Software Básico UnB 2026/2<span id="projectnumber">&#160;0.1.0</span>
+   </div>
+   <div id="projectbrief">Leitor-exibidor de bytecode e interpretador JVM (C++11)</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Gerado por Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function() {
+  initMenu('',true,false,'search.php','Busca');
+  $(document).ready(function() { init_search(); });
+});
+/* @license-end */
+</script>
+<div id="main-nav"></div>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(document).ready(function(){initNavTree('structClassFile.html',''); initResizable(); });
+/* @license-end */
+</script>
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Carregando...</div>
+<div class="SRStatus" id="Searching">Procurando...</div>
+<div class="SRStatus" id="NoMatches">Nenhuma entrada encontrado</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="summary">
+<a href="#pub-methods">Membros Públicos</a> &#124;
+<a href="#pub-attribs">Atributos Públicos</a> &#124;
+<a href="structClassFile-members.html">Lista de todos os Membros</a>  </div>
+  <div class="headertitle"><div class="title">Referência da Estrutura ClassFile</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p><code>#include &lt;<a class="el" href="ClassReader_8hpp_source.html">ClassReader.hpp</a>&gt;</code></p>
+<div class="dynheader">
+Diagrama de colaboração para ClassFile:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" frameborder="0" src="structClassFile__coll__graph.svg" width="1887" height="380"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<center><span class="legend">[<a target="top" href="graph_legend.html">legenda</a>]</span></center></div>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Membros Públicos</h2></td></tr>
+<tr class="memitem:a47669d90346c9fa0db30ae582c74a199" id="r_a47669d90346c9fa0db30ae582c74a199"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structClassFile.html#a47669d90346c9fa0db30ae582c74a199">ClassFile</a> ()</td></tr>
+<tr class="separator:a47669d90346c9fa0db30ae582c74a199"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a851c713d0119f08ca30f8b24e24688c9" id="r_a851c713d0119f08ca30f8b24e24688c9"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structClassFile.html#a851c713d0119f08ca30f8b24e24688c9">thisClassName</a> () const</td></tr>
+<tr class="separator:a851c713d0119f08ca30f8b24e24688c9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3267ce81204b3dd353866c7fb77e24eb" id="r_a3267ce81204b3dd353866c7fb77e24eb"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structClassFile.html#a3267ce81204b3dd353866c7fb77e24eb">superClassName</a> () const</td></tr>
+<tr class="separator:a3267ce81204b3dd353866c7fb77e24eb"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
+Atributos Públicos</h2></td></tr>
+<tr class="memitem:a09085e9db513dae2f46da6e0a26c1b59" id="r_a09085e9db513dae2f46da6e0a26c1b59"><td class="memItemLeft" align="right" valign="top"><a class="el" href="Common_8hpp.html#a833a4cbac5a1dc57bb21af7ad806da26">u4</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structClassFile.html#a09085e9db513dae2f46da6e0a26c1b59">magic</a></td></tr>
+<tr class="separator:a09085e9db513dae2f46da6e0a26c1b59"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af0db7b0ea01cb9cea2cee177ca81df09" id="r_af0db7b0ea01cb9cea2cee177ca81df09"><td class="memItemLeft" align="right" valign="top"><a class="el" href="Common_8hpp.html#afea45f27dec1707a71156b28cc246398">u2</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structClassFile.html#af0db7b0ea01cb9cea2cee177ca81df09">minor_version</a></td></tr>
+<tr class="separator:af0db7b0ea01cb9cea2cee177ca81df09"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:abede9cb937e65072517d0ee6e26e2757" id="r_abede9cb937e65072517d0ee6e26e2757"><td class="memItemLeft" align="right" valign="top"><a class="el" href="Common_8hpp.html#afea45f27dec1707a71156b28cc246398">u2</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structClassFile.html#abede9cb937e65072517d0ee6e26e2757">major_version</a></td></tr>
+<tr class="separator:abede9cb937e65072517d0ee6e26e2757"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a86e88f1efc5c824f060b6d708496eb44" id="r_a86e88f1efc5c824f060b6d708496eb44"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classConstantPool.html">ConstantPool</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structClassFile.html#a86e88f1efc5c824f060b6d708496eb44">constant_pool</a></td></tr>
+<tr class="separator:a86e88f1efc5c824f060b6d708496eb44"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae88db578147f7ee0d6fc1aeacb341854" id="r_ae88db578147f7ee0d6fc1aeacb341854"><td class="memItemLeft" align="right" valign="top"><a class="el" href="Common_8hpp.html#afea45f27dec1707a71156b28cc246398">u2</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structClassFile.html#ae88db578147f7ee0d6fc1aeacb341854">access_flags</a></td></tr>
+<tr class="separator:ae88db578147f7ee0d6fc1aeacb341854"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2d33db0a560a71b94bc572dd1e4ec03a" id="r_a2d33db0a560a71b94bc572dd1e4ec03a"><td class="memItemLeft" align="right" valign="top"><a class="el" href="Common_8hpp.html#afea45f27dec1707a71156b28cc246398">u2</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structClassFile.html#a2d33db0a560a71b94bc572dd1e4ec03a">this_class</a></td></tr>
+<tr class="separator:a2d33db0a560a71b94bc572dd1e4ec03a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5f6c11c0ccb02fd992b5c102725253ec" id="r_a5f6c11c0ccb02fd992b5c102725253ec"><td class="memItemLeft" align="right" valign="top"><a class="el" href="Common_8hpp.html#afea45f27dec1707a71156b28cc246398">u2</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structClassFile.html#a5f6c11c0ccb02fd992b5c102725253ec">super_class</a></td></tr>
+<tr class="separator:a5f6c11c0ccb02fd992b5c102725253ec"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1009dcff6b691164e7b52db5fb7c0d8d" id="r_a1009dcff6b691164e7b52db5fb7c0d8d"><td class="memItemLeft" align="right" valign="top">std::vector&lt; <a class="el" href="Common_8hpp.html#afea45f27dec1707a71156b28cc246398">u2</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structClassFile.html#a1009dcff6b691164e7b52db5fb7c0d8d">interfaces</a></td></tr>
+<tr class="separator:a1009dcff6b691164e7b52db5fb7c0d8d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0c24a1f13a2c2247ece0e922186610d1" id="r_a0c24a1f13a2c2247ece0e922186610d1"><td class="memItemLeft" align="right" valign="top">std::vector&lt; <a class="el" href="structFieldInfo.html">FieldInfo</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structClassFile.html#a0c24a1f13a2c2247ece0e922186610d1">fields</a></td></tr>
+<tr class="separator:a0c24a1f13a2c2247ece0e922186610d1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a26c5b8c943590be5aab6fcd235e5d0f0" id="r_a26c5b8c943590be5aab6fcd235e5d0f0"><td class="memItemLeft" align="right" valign="top">std::vector&lt; <a class="el" href="structMethodInfo.html">MethodInfo</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structClassFile.html#a26c5b8c943590be5aab6fcd235e5d0f0">methods</a></td></tr>
+<tr class="separator:a26c5b8c943590be5aab6fcd235e5d0f0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0911fbe348c36c4200718a5702de01f3" id="r_a0911fbe348c36c4200718a5702de01f3"><td class="memItemLeft" align="right" valign="top">std::vector&lt; <a class="el" href="structAttributeInfo.html">AttributeInfo</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structClassFile.html#a0911fbe348c36c4200718a5702de01f3">attributes</a></td></tr>
+<tr class="separator:a0911fbe348c36c4200718a5702de01f3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Descrição detalhada</h2>
+<div class="textblock">
+<p class="definition">Definição na linha <a class="el" href="ClassReader_8hpp_source.html#l00021">21</a> do arquivo <a class="el" href="ClassReader_8hpp_source.html">ClassReader.hpp</a>.</p>
+</div><h2 class="groupheader">Construtores e Destrutores</h2>
+<a id="a47669d90346c9fa0db30ae582c74a199" name="a47669d90346c9fa0db30ae582c74a199"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a47669d90346c9fa0db30ae582c74a199">&#9670;&#160;</a></span>ClassFile()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">ClassFile::ClassFile </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definição na linha <a class="el" href="ClassReader_8hpp_source.html#l00034">34</a> do arquivo <a class="el" href="ClassReader_8hpp_source.html">ClassReader.hpp</a>.</p>
+
+</div>
+</div>
+<h2 class="groupheader">Documentação das funções</h2>
+<a id="a3267ce81204b3dd353866c7fb77e24eb" name="a3267ce81204b3dd353866c7fb77e24eb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3267ce81204b3dd353866c7fb77e24eb">&#9670;&#160;</a></span>superClassName()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string ClassFile::superClassName </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definição na linha <a class="el" href="ClassReader_8cpp_source.html#l00231">231</a> do arquivo <a class="el" href="ClassReader_8cpp_source.html">ClassReader.cpp</a>.</p>
+
+<p class="reference">Referencias <a class="el" href="ConstantPool_8cpp_source.html#l00152">ConstantPool::className()</a>, <a class="el" href="ClassReader_8hpp_source.html#l00025">constant_pool</a> e <a class="el" href="ClassReader_8hpp_source.html#l00028">super_class</a>.</p>
+
+<p class="reference">Referenciado(a) por <a class="el" href="MethodArea_8cpp_source.html#l00052">MethodArea::load()</a>.</p>
+<div class="dynheader">
+Este é o diagrama das funções utilizadas por essa função:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" frameborder="0" src="structClassFile_a3267ce81204b3dd353866c7fb77e24eb_cgraph.svg" width="814" height="62"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+<div class="dynheader">
+Esse é o diagrama das funções que utilizam essa função:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" frameborder="0" src="structClassFile_a3267ce81204b3dd353866c7fb77e24eb_icgraph.svg" width="3120" height="2016"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="a851c713d0119f08ca30f8b24e24688c9" name="a851c713d0119f08ca30f8b24e24688c9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a851c713d0119f08ca30f8b24e24688c9">&#9670;&#160;</a></span>thisClassName()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string ClassFile::thisClassName </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definição na linha <a class="el" href="ClassReader_8cpp_source.html#l00224">224</a> do arquivo <a class="el" href="ClassReader_8cpp_source.html">ClassReader.cpp</a>.</p>
+
+<p class="reference">Referencias <a class="el" href="ConstantPool_8cpp_source.html#l00152">ConstantPool::className()</a>, <a class="el" href="ClassReader_8hpp_source.html#l00025">constant_pool</a> e <a class="el" href="ClassReader_8hpp_source.html#l00027">this_class</a>.</p>
+
+<p class="reference">Referenciado(a) por <a class="el" href="ClassReader_8cpp_source.html#l00196">ClassReader::validateFileName()</a>.</p>
+<div class="dynheader">
+Este é o diagrama das funções utilizadas por essa função:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" frameborder="0" src="structClassFile_a851c713d0119f08ca30f8b24e24688c9_cgraph.svg" width="802" height="62"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+<div class="dynheader">
+Esse é o diagrama das funções que utilizam essa função:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" frameborder="0" src="structClassFile_a851c713d0119f08ca30f8b24e24688c9_icgraph.svg" width="3594" height="2015"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<h2 class="groupheader">Atributos</h2>
+<a id="ae88db578147f7ee0d6fc1aeacb341854" name="ae88db578147f7ee0d6fc1aeacb341854"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae88db578147f7ee0d6fc1aeacb341854">&#9670;&#160;</a></span>access_flags</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="Common_8hpp.html#afea45f27dec1707a71156b28cc246398">u2</a> ClassFile::access_flags</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definição na linha <a class="el" href="ClassReader_8hpp_source.html#l00026">26</a> do arquivo <a class="el" href="ClassReader_8hpp_source.html">ClassReader.hpp</a>.</p>
+
+<p class="reference">Referenciado(a) por <a class="el" href="ClassReader_8cpp_source.html#l00094">ClassReader::read()</a>.</p>
+
+</div>
+</div>
+<a id="a0911fbe348c36c4200718a5702de01f3" name="a0911fbe348c36c4200718a5702de01f3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0911fbe348c36c4200718a5702de01f3">&#9670;&#160;</a></span>attributes</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt;<a class="el" href="structAttributeInfo.html">AttributeInfo</a>&gt; ClassFile::attributes</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definição na linha <a class="el" href="ClassReader_8hpp_source.html#l00032">32</a> do arquivo <a class="el" href="ClassReader_8hpp_source.html">ClassReader.hpp</a>.</p>
+
+<p class="reference">Referenciado(a) por <a class="el" href="ClassReader_8cpp_source.html#l00094">ClassReader::read()</a>.</p>
+
+</div>
+</div>
+<a id="a86e88f1efc5c824f060b6d708496eb44" name="a86e88f1efc5c824f060b6d708496eb44"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a86e88f1efc5c824f060b6d708496eb44">&#9670;&#160;</a></span>constant_pool</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classConstantPool.html">ConstantPool</a> ClassFile::constant_pool</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definição na linha <a class="el" href="ClassReader_8hpp_source.html#l00025">25</a> do arquivo <a class="el" href="ClassReader_8hpp_source.html">ClassReader.hpp</a>.</p>
+
+<p class="reference">Referenciado(a) por <a class="el" href="Instructions__Invoke_8cpp_source.html#l00030">Interpreter::dispatchInvoke()</a>, <a class="el" href="MethodArea_8cpp_source.html#l00204">MethodArea::ensureInitialized()</a>, <a class="el" href="Interpreter_8cpp_source.html#l00402">Interpreter::invokeMethod()</a>, <a class="el" href="MethodArea_8cpp_source.html#l00110">MethodArea::layoutFields()</a>, <a class="el" href="MethodArea_8cpp_source.html#l00052">MethodArea::load()</a>, <a class="el" href="Interpreter_8cpp_source.html#l00268">Interpreter::op_unimplemented()</a>, <a class="el" href="Printer_8cpp_source.html#l00265">printDetailedClassFile()</a>, <a class="el" href="ClassReader_8cpp_source.html#l00094">ClassReader::read()</a>, <a class="el" href="MethodArea_8cpp_source.html#l00236">MethodArea::resolveMethod()</a>, <a class="el" href="ClassReader_8cpp_source.html#l00231">superClassName()</a> e <a class="el" href="ClassReader_8cpp_source.html#l00224">thisClassName()</a>.</p>
+
+</div>
+</div>
+<a id="a0c24a1f13a2c2247ece0e922186610d1" name="a0c24a1f13a2c2247ece0e922186610d1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0c24a1f13a2c2247ece0e922186610d1">&#9670;&#160;</a></span>fields</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt;<a class="el" href="structFieldInfo.html">FieldInfo</a>&gt; ClassFile::fields</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definição na linha <a class="el" href="ClassReader_8hpp_source.html#l00030">30</a> do arquivo <a class="el" href="ClassReader_8hpp_source.html">ClassReader.hpp</a>.</p>
+
+<p class="reference">Referenciado(a) por <a class="el" href="MethodArea_8cpp_source.html#l00110">MethodArea::layoutFields()</a> e <a class="el" href="ClassReader_8cpp_source.html#l00094">ClassReader::read()</a>.</p>
+
+</div>
+</div>
+<a id="a1009dcff6b691164e7b52db5fb7c0d8d" name="a1009dcff6b691164e7b52db5fb7c0d8d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1009dcff6b691164e7b52db5fb7c0d8d">&#9670;&#160;</a></span>interfaces</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt;<a class="el" href="Common_8hpp.html#afea45f27dec1707a71156b28cc246398">u2</a>&gt; ClassFile::interfaces</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definição na linha <a class="el" href="ClassReader_8hpp_source.html#l00029">29</a> do arquivo <a class="el" href="ClassReader_8hpp_source.html">ClassReader.hpp</a>.</p>
+
+<p class="reference">Referenciado(a) por <a class="el" href="MethodArea_8cpp_source.html#l00052">MethodArea::load()</a> e <a class="el" href="ClassReader_8cpp_source.html#l00094">ClassReader::read()</a>.</p>
+
+</div>
+</div>
+<a id="a09085e9db513dae2f46da6e0a26c1b59" name="a09085e9db513dae2f46da6e0a26c1b59"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a09085e9db513dae2f46da6e0a26c1b59">&#9670;&#160;</a></span>magic</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="Common_8hpp.html#a833a4cbac5a1dc57bb21af7ad806da26">u4</a> ClassFile::magic</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definição na linha <a class="el" href="ClassReader_8hpp_source.html#l00022">22</a> do arquivo <a class="el" href="ClassReader_8hpp_source.html">ClassReader.hpp</a>.</p>
+
+<p class="reference">Referenciado(a) por <a class="el" href="ClassReader_8cpp_source.html#l00094">ClassReader::read()</a>.</p>
+
+</div>
+</div>
+<a id="abede9cb937e65072517d0ee6e26e2757" name="abede9cb937e65072517d0ee6e26e2757"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abede9cb937e65072517d0ee6e26e2757">&#9670;&#160;</a></span>major_version</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="Common_8hpp.html#afea45f27dec1707a71156b28cc246398">u2</a> ClassFile::major_version</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definição na linha <a class="el" href="ClassReader_8hpp_source.html#l00024">24</a> do arquivo <a class="el" href="ClassReader_8hpp_source.html">ClassReader.hpp</a>.</p>
+
+<p class="reference">Referenciado(a) por <a class="el" href="ClassReader_8cpp_source.html#l00094">ClassReader::read()</a>.</p>
+
+</div>
+</div>
+<a id="a26c5b8c943590be5aab6fcd235e5d0f0" name="a26c5b8c943590be5aab6fcd235e5d0f0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a26c5b8c943590be5aab6fcd235e5d0f0">&#9670;&#160;</a></span>methods</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt;<a class="el" href="structMethodInfo.html">MethodInfo</a>&gt; ClassFile::methods</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definição na linha <a class="el" href="ClassReader_8hpp_source.html#l00031">31</a> do arquivo <a class="el" href="ClassReader_8hpp_source.html">ClassReader.hpp</a>.</p>
+
+<p class="reference">Referenciado(a) por <a class="el" href="MethodArea_8cpp_source.html#l00204">MethodArea::ensureInitialized()</a>, <a class="el" href="ClassReader_8cpp_source.html#l00094">ClassReader::read()</a> e <a class="el" href="MethodArea_8cpp_source.html#l00236">MethodArea::resolveMethod()</a>.</p>
+
+</div>
+</div>
+<a id="af0db7b0ea01cb9cea2cee177ca81df09" name="af0db7b0ea01cb9cea2cee177ca81df09"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af0db7b0ea01cb9cea2cee177ca81df09">&#9670;&#160;</a></span>minor_version</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="Common_8hpp.html#afea45f27dec1707a71156b28cc246398">u2</a> ClassFile::minor_version</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definição na linha <a class="el" href="ClassReader_8hpp_source.html#l00023">23</a> do arquivo <a class="el" href="ClassReader_8hpp_source.html">ClassReader.hpp</a>.</p>
+
+<p class="reference">Referenciado(a) por <a class="el" href="ClassReader_8cpp_source.html#l00094">ClassReader::read()</a>.</p>
+
+</div>
+</div>
+<a id="a5f6c11c0ccb02fd992b5c102725253ec" name="a5f6c11c0ccb02fd992b5c102725253ec"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5f6c11c0ccb02fd992b5c102725253ec">&#9670;&#160;</a></span>super_class</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="Common_8hpp.html#afea45f27dec1707a71156b28cc246398">u2</a> ClassFile::super_class</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definição na linha <a class="el" href="ClassReader_8hpp_source.html#l00028">28</a> do arquivo <a class="el" href="ClassReader_8hpp_source.html">ClassReader.hpp</a>.</p>
+
+<p class="reference">Referenciado(a) por <a class="el" href="MethodArea_8cpp_source.html#l00052">MethodArea::load()</a>, <a class="el" href="ClassReader_8cpp_source.html#l00094">ClassReader::read()</a> e <a class="el" href="ClassReader_8cpp_source.html#l00231">superClassName()</a>.</p>
+
+</div>
+</div>
+<a id="a2d33db0a560a71b94bc572dd1e4ec03a" name="a2d33db0a560a71b94bc572dd1e4ec03a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2d33db0a560a71b94bc572dd1e4ec03a">&#9670;&#160;</a></span>this_class</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="Common_8hpp.html#afea45f27dec1707a71156b28cc246398">u2</a> ClassFile::this_class</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definição na linha <a class="el" href="ClassReader_8hpp_source.html#l00027">27</a> do arquivo <a class="el" href="ClassReader_8hpp_source.html">ClassReader.hpp</a>.</p>
+
+<p class="reference">Referenciado(a) por <a class="el" href="ClassReader_8cpp_source.html#l00094">ClassReader::read()</a> e <a class="el" href="ClassReader_8cpp_source.html#l00224">thisClassName()</a>.</p>
+
+</div>
+</div>
+<hr/>A documentação para essa estrutura foi gerada a partir dos seguintes arquivos:<ul>
+<li>/root/unb/leitor-exibidor-bytecode/include/bytecode_viewer/<a class="el" href="ClassReader_8hpp_source.html">ClassReader.hpp</a></li>
+<li>/root/unb/leitor-exibidor-bytecode/src/bytecode_viewer/<a class="el" href="ClassReader_8cpp_source.html">ClassReader.cpp</a></li>
+</ul>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a class="el" href="structClassFile.html">ClassFile</a></li>
+    <li class="footer">Gerado por <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.8 </li>
+  </ul>
+</div>
+</body>
+</html>

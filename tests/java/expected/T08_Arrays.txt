@@ -1,0 +1,27 @@
+boolean[0..2]: true false true
+byte 127/-128/0: 127 -128 0
+char: A B Z
+short: -32768 32767
+int: 10 -20 30 40
+int length: 4
+long: 9223372036854775807 -9223372036854775808
+float: 1.5 -0.25
+double: 3.14159 2.71828
+nome[0]: Ana
+nome[1]: Bob
+nome[2]: Caio
+array de objetos length: 2
+itens[0]: 7 sete
+itens[1]: 9 nove
+matriz 2x3 soma: 21
+matriz[0][2]: 3 matriz[1][0]: 4
+irregular linha 0 length: 1
+irregular linha 1 length: 3
+irregular linha 2 length: 2
+irregular soma: 45
+cubo dims: 3 4 5
+cubo[2][3][4]: 9
+copia soma: 31 copia[5]: 9
+vi ordenado: -20 10 30 40
+orig ordenado: 1 1 2 3 4 5 6 9
+soma parametro: 600

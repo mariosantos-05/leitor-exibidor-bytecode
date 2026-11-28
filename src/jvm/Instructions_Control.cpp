@@ -14,7 +14,6 @@
  * @details Lê o offset com sinal (relativo ao pc da própria instrução,
  *          f.opPc) e desempilha o valor.
  * @param[in,out] f  Frame corrente.
- * @return     Nada.
  */
 void Interpreter::op_ifeq(Frame &f) {
     const int16_t off = readS2(f);
@@ -26,7 +25,6 @@ void Interpreter::op_ifeq(Frame &f) {
 /**
  * @brief  Executa ifne: desvia se o int do topo é diferente de zero.
  * @param[in,out] f  Frame corrente.
- * @return     Nada.
  */
 void Interpreter::op_ifne(Frame &f) {
     const int16_t off = readS2(f);
@@ -38,7 +36,6 @@ void Interpreter::op_ifne(Frame &f) {
 /**
  * @brief  Executa iflt: desvia se o int do topo é menor que zero.
  * @param[in,out] f  Frame corrente.
- * @return     Nada.
  */
 void Interpreter::op_iflt(Frame &f) {
     const int16_t off = readS2(f);
@@ -50,7 +47,6 @@ void Interpreter::op_iflt(Frame &f) {
 /**
  * @brief  Executa ifge: desvia se o int do topo é maior ou igual a zero.
  * @param[in,out] f  Frame corrente.
- * @return     Nada.
  */
 void Interpreter::op_ifge(Frame &f) {
     const int16_t off = readS2(f);
@@ -62,7 +58,6 @@ void Interpreter::op_ifge(Frame &f) {
 /**
  * @brief  Executa ifgt: desvia se o int do topo é maior que zero.
  * @param[in,out] f  Frame corrente.
- * @return     Nada.
  */
 void Interpreter::op_ifgt(Frame &f) {
     const int16_t off = readS2(f);
@@ -74,7 +69,6 @@ void Interpreter::op_ifgt(Frame &f) {
 /**
  * @brief  Executa ifle: desvia se o int do topo é menor ou igual a zero.
  * @param[in,out] f  Frame corrente.
- * @return     Nada.
  */
 void Interpreter::op_ifle(Frame &f) {
     const int16_t off = readS2(f);
@@ -87,7 +81,6 @@ void Interpreter::op_ifle(Frame &f) {
  * @brief  Executa if_icmpeq: desvia se os dois ints são iguais.
  * @details Desempilha value2 (topo) e value1; compara value1 com value2.
  * @param[in,out] f  Frame corrente.
- * @return     Nada.
  */
 void Interpreter::op_if_icmpeq(Frame &f) {
     const int16_t off = readS2(f);
@@ -101,7 +94,6 @@ void Interpreter::op_if_icmpeq(Frame &f) {
 /**
  * @brief  Executa if_icmpne: desvia se os ints são diferentes.
  * @param[in,out] f  Frame corrente.
- * @return     Nada.
  */
 void Interpreter::op_if_icmpne(Frame &f) {
     const int16_t off = readS2(f);
@@ -115,7 +107,6 @@ void Interpreter::op_if_icmpne(Frame &f) {
 /**
  * @brief  Executa if_icmplt: desvia se value1 < value2.
  * @param[in,out] f  Frame corrente.
- * @return     Nada.
  */
 void Interpreter::op_if_icmplt(Frame &f) {
     const int16_t off = readS2(f);
@@ -129,7 +120,6 @@ void Interpreter::op_if_icmplt(Frame &f) {
 /**
  * @brief  Executa if_icmpge: desvia se value1 >= value2.
  * @param[in,out] f  Frame corrente.
- * @return     Nada.
  */
 void Interpreter::op_if_icmpge(Frame &f) {
     const int16_t off = readS2(f);
@@ -143,7 +133,6 @@ void Interpreter::op_if_icmpge(Frame &f) {
 /**
  * @brief  Executa if_icmpgt: desvia se value1 > value2.
  * @param[in,out] f  Frame corrente.
- * @return     Nada.
  */
 void Interpreter::op_if_icmpgt(Frame &f) {
     const int16_t off = readS2(f);
@@ -157,7 +146,6 @@ void Interpreter::op_if_icmpgt(Frame &f) {
 /**
  * @brief  Executa if_icmple: desvia se value1 <= value2.
  * @param[in,out] f  Frame corrente.
- * @return     Nada.
  */
 void Interpreter::op_if_icmple(Frame &f) {
     const int16_t off = readS2(f);
@@ -171,7 +159,6 @@ void Interpreter::op_if_icmple(Frame &f) {
 /**
  * @brief  Executa if_acmpeq: desvia se as referências são iguais.
  * @param[in,out] f  Frame corrente.
- * @return     Nada.
  */
 void Interpreter::op_if_acmpeq(Frame &f) {
     const int16_t off = readS2(f);
@@ -185,7 +172,6 @@ void Interpreter::op_if_acmpeq(Frame &f) {
 /**
  * @brief  Executa if_acmpne: desvia se as referências são diferentes.
  * @param[in,out] f  Frame corrente.
- * @return     Nada.
  */
 void Interpreter::op_if_acmpne(Frame &f) {
     const int16_t off = readS2(f);
@@ -200,7 +186,6 @@ void Interpreter::op_if_acmpne(Frame &f) {
  * @brief  Executa goto: desvio incondicional de 16 bits com sinal.
  * @details O destino é opPc + offset (offset relativo à própria instrução).
  * @param[in,out] f  Frame corrente.
- * @return     Nada.
  */
 void Interpreter::op_goto(Frame &f) {
     const int16_t off = readS2(f);
@@ -210,7 +195,6 @@ void Interpreter::op_goto(Frame &f) {
 /**
  * @brief  Executa goto_w: desvio incondicional de 32 bits com sinal.
  * @param[in,out] f  Frame corrente.
- * @return     Nada.
  */
 void Interpreter::op_goto_w(Frame &f) {
     const int32_t off = readS4(f);
@@ -222,7 +206,6 @@ void Interpreter::op_goto_w(Frame &f) {
  * @details O endereço empilhado é o da instrução seguinte ao jsr
  *          (opPc + 3); o desvio é opPc + offset.
  * @param[in,out] f  Frame corrente.
- * @return     Nada.
  */
 void Interpreter::op_jsr(Frame &f) {
     const int16_t off = readS2(f);
@@ -233,7 +216,6 @@ void Interpreter::op_jsr(Frame &f) {
 /**
  * @brief  Executa jsr_w: jsr com offset de 32 bits.
  * @param[in,out] f  Frame corrente.
- * @return     Nada.
  */
 void Interpreter::op_jsr_w(Frame &f) {
     const int32_t off = readS4(f);
@@ -245,7 +227,6 @@ void Interpreter::op_jsr_w(Frame &f) {
  * @brief  Executa ret: desvia para o endereço guardado na local.
  * @details Usado com jsr para subrotinas (finally antigo).
  * @param[in,out] f  Frame corrente.
- * @return     Nada.
  */
 void Interpreter::op_ret(Frame &f) {
     const u1 idx = readU1(f);
@@ -260,7 +241,6 @@ void Interpreter::op_ret(Frame &f) {
  *          offsets anteriores para posicionar no offset do caso; o
  *          desvio é sempre opPc + offset (default ou caso).
  * @param[in,out] f  Frame corrente.
- * @return     Nada.
  */
 void Interpreter::op_tableswitch(Frame &f) {
     const u4 pad = (4 - ((f.opPc + 1) % 4)) % 4;
@@ -286,7 +266,6 @@ void Interpreter::op_tableswitch(Frame &f) {
  *          Percorre os pares até achar a chave; sem casa, desvia para
  *          o default. Desvio sempre opPc + offset.
  * @param[in,out] f  Frame corrente.
- * @return     Nada.
  */
 void Interpreter::op_lookupswitch(Frame &f) {
     const u4 pad = (4 - ((f.opPc + 1) % 4)) % 4;
@@ -311,7 +290,6 @@ void Interpreter::op_lookupswitch(Frame &f) {
  * @details Copia o valor ANTES do pop_back (a referência f morre);
  *          empilha no novo topo (chamador), se houver.
  * @param[in,out] f  Frame corrente.
- * @return     Nada.
  */
 void Interpreter::op_ireturn(Frame &f) {
     const Slot v = f.pop();
@@ -324,7 +302,6 @@ void Interpreter::op_ireturn(Frame &f) {
 /**
  * @brief  Executa lreturn: retorna long (2 slots) ao chamador.
  * @param[in,out] f  Frame corrente.
- * @return     Nada.
  */
 void Interpreter::op_lreturn(Frame &f) {
     const Slot lo = f.pop();
@@ -339,7 +316,6 @@ void Interpreter::op_lreturn(Frame &f) {
 /**
  * @brief  Executa freturn: retorna float ao chamador.
  * @param[in,out] f  Frame corrente.
- * @return     Nada.
  */
 void Interpreter::op_freturn(Frame &f) {
     const Slot v = f.pop();
@@ -352,7 +328,6 @@ void Interpreter::op_freturn(Frame &f) {
 /**
  * @brief  Executa dreturn: retorna double (2 slots) ao chamador.
  * @param[in,out] f  Frame corrente.
- * @return     Nada.
  */
 void Interpreter::op_dreturn(Frame &f) {
     const Slot lo = f.pop();
@@ -367,7 +342,6 @@ void Interpreter::op_dreturn(Frame &f) {
 /**
  * @brief  Executa areturn: retorna referência ao chamador.
  * @param[in,out] f  Frame corrente.
- * @return     Nada.
  */
 void Interpreter::op_areturn(Frame &f) {
     const Slot v = f.pop();
@@ -380,7 +354,6 @@ void Interpreter::op_areturn(Frame &f) {
 /**
  * @brief  Executa return: encerra método void (descarta o frame).
  * @param[in,out] f  Frame corrente.
- * @return     Nada.
  */
 void Interpreter::op_return(Frame &f) {
     (void)f;
@@ -390,7 +363,6 @@ void Interpreter::op_return(Frame &f) {
 /**
  * @brief  Executa ifnull: desvia se a referência do topo é null.
  * @param[in,out] f  Frame corrente.
- * @return     Nada.
  */
 void Interpreter::op_ifnull(Frame &f) {
     const int16_t off = readS2(f);
@@ -402,7 +374,6 @@ void Interpreter::op_ifnull(Frame &f) {
 /**
  * @brief  Executa ifnonnull: desvia se a referência não é null.
  * @param[in,out] f  Frame corrente.
- * @return     Nada.
  */
 void Interpreter::op_ifnonnull(Frame &f) {
     const int16_t off = readS2(f);

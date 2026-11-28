@@ -12,7 +12,6 @@
 /**
  * @brief  Executa pop: descarta o slot do topo.
  * @param[in,out] f  Frame corrente.
- * @return     Nada.
  */
 void Interpreter::op_pop(Frame &f) {
     f.pop();
@@ -21,7 +20,6 @@ void Interpreter::op_pop(Frame &f) {
 /**
  * @brief  Executa pop2: descarta os dois slots do topo (categoria 2).
  * @param[in,out] f  Frame corrente.
- * @return     Nada.
  */
 void Interpreter::op_pop2(Frame &f) {
     f.pop();
@@ -31,7 +29,6 @@ void Interpreter::op_pop2(Frame &f) {
 /**
  * @brief  Executa dup: duplica o slot do topo.
  * @param[in,out] f  Frame corrente.
- * @return     Nada.
  */
 void Interpreter::op_dup(Frame &f) {
     const Slot v = f.stack.back();
@@ -42,7 +39,6 @@ void Interpreter::op_dup(Frame &f) {
  * @brief  Executa dup_x1: duplica o topo e insere 2 posições abaixo.
  * @details ..., v2, v1 → ..., v1, v2, v1 (slots individuais).
  * @param[in,out] f  Frame corrente.
- * @return     Nada.
  */
 void Interpreter::op_dup_x1(Frame &f) {
     const Slot v1 = f.pop();
@@ -56,7 +52,6 @@ void Interpreter::op_dup_x1(Frame &f) {
  * @brief  Executa dup_x2: duplica o topo e insere 3 posições abaixo.
  * @details ..., v3, v2, v1 → ..., v1, v3, v2, v1.
  * @param[in,out] f  Frame corrente.
- * @return     Nada.
  */
 void Interpreter::op_dup_x2(Frame &f) {
     const Slot v1 = f.pop();
@@ -73,7 +68,6 @@ void Interpreter::op_dup_x2(Frame &f) {
  * @details ..., v2, v1 → ..., v2, v1, v2, v1 (cobre valor de categoria 2
  *          ou dois de categoria 1).
  * @param[in,out] f  Frame corrente.
- * @return     Nada.
  */
 void Interpreter::op_dup2(Frame &f) {
     const Slot v1 = f.stack.back();
@@ -86,7 +80,6 @@ void Interpreter::op_dup2(Frame &f) {
  * @brief  Executa dup2_x1: duplica os 2 slots do topo 3 posições abaixo.
  * @details ..., v3, v2, v1 → ..., v2, v1, v3, v2, v1.
  * @param[in,out] f  Frame corrente.
- * @return     Nada.
  */
 void Interpreter::op_dup2_x1(Frame &f) {
     const Slot v1 = f.pop();
@@ -103,7 +96,6 @@ void Interpreter::op_dup2_x1(Frame &f) {
  * @brief  Executa dup2_x2: duplica os 2 slots do topo 4 posições abaixo.
  * @details ..., v4, v3, v2, v1 → ..., v2, v1, v4, v3, v2, v1.
  * @param[in,out] f  Frame corrente.
- * @return     Nada.
  */
 void Interpreter::op_dup2_x2(Frame &f) {
     const Slot v1 = f.pop();
@@ -122,7 +114,6 @@ void Interpreter::op_dup2_x2(Frame &f) {
  * @brief  Executa swap: troca os dois slots do topo.
  * @details ..., v2, v1 → ..., v1, v2.
  * @param[in,out] f  Frame corrente.
- * @return     Nada.
  */
 void Interpreter::op_swap(Frame &f) {
     const Slot v1 = f.pop();

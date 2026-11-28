@@ -1,0 +1,59 @@
+<map id="Frame::popLong" name="Frame::popLong">
+<area shape="rect" id="Node000001" title=" " alt="" coords="668,400,795,425"/>
+<area shape="rect" id="Node000002" href="$classInterpreter.html#a4d2c5458e194837fcafc25e34798d924" title="Executa l2d: converte long em double." alt="" coords="465,5,608,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="728,386,724,318,709,226,695,177,676,128,650,83,618,44,603,33,606,29,622,40,655,80,681,126,700,175,714,225,729,317,733,386"/>
+<area shape="rect" id="Node000006" href="$classInterpreter.html#a897be803b61208a44b8041ddd62d03f2" title="Executa l2f: converte long em float." alt="" coords="467,55,606,80"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="726,386,719,326,702,247,688,205,670,165,647,127,618,93,602,82,605,78,622,89,651,123,675,162,693,203,708,246,725,325,731,386"/>
+<area shape="rect" id="Node000007" href="$classInterpreter.html#a85f962c95b18fd31494ec72f639d950f" title="Executa l2i: converte long em int (trunca 32 bits)." alt="" coords="467,104,606,129"/>
+<area shape="poly" id="edge7_Node000001_Node000007" title=" " alt="" coords="724,387,715,335,696,269,665,201,644,170,618,143,601,132,604,127,622,139,648,167,669,198,701,267,720,334,730,386"/>
+<area shape="rect" id="Node000008" href="$classInterpreter.html#ac81d9f36864c3c098173079933073157" title="Executa ladd: soma dois longs (wraparound 64 bits)." alt="" coords="461,153,612,179"/>
+<area shape="poly" id="edge9_Node000001_Node000008" title=" " alt="" coords="722,387,710,345,689,292,659,238,640,213,618,192,600,181,603,176,622,188,644,210,663,235,694,290,715,343,727,386"/>
+<area shape="rect" id="Node000009" href="$classInterpreter.html#af939977be6ce64c99c9f795052b4d47e" title="Executa land: AND bit a bit de longs." alt="" coords="461,203,612,228"/>
+<area shape="poly" id="edge11_Node000001_Node000009" title=" " alt="" coords="718,388,703,355,682,315,653,275,618,241,599,230,601,226,622,237,657,272,686,312,708,352,723,386"/>
+<area shape="rect" id="Node000010" href="$classInterpreter.html#a99e0557c28ccca8e0f7c2c115eeb8435" title="Executa lastore: grava long no array." alt="" coords="453,252,620,277"/>
+<area shape="poly" id="edge13_Node000001_Node000010" title=" " alt="" coords="713,390,674,340,648,313,619,291,596,280,598,275,621,286,651,309,678,336,717,387"/>
+<area shape="rect" id="Node000011" href="$classInterpreter.html#a1b6dc9f54dd788c01e58a662e3ba95b1" title="Executa lcmp: compara dois longs, empilha &#45;1/0/1." alt="" coords="459,301,614,327"/>
+<area shape="poly" id="edge15_Node000001_Node000011" title=" " alt="" coords="702,394,664,366,619,340,590,329,591,324,621,336,667,362,705,389"/>
+<area shape="rect" id="Node000012" href="$classInterpreter.html#a8ef00a0402e8f8140961ee0372f7a9be" title="Executa ldiv: divisão long com exceção e caso MIN/&#45;1." alt="" coords="463,351,610,376"/>
+<area shape="poly" id="edge17_Node000001_Node000012" title=" " alt="" coords="667,399,587,379,589,374,668,394"/>
+<area shape="rect" id="Node000013" href="$classInterpreter.html#af508a18310a7af66a7654798bb962b4a" title="Executa lmul: multiplica dois longs (wraparound 64 bits)." alt="" coords="461,400,612,425"/>
+<area shape="poly" id="edge19_Node000001_Node000013" title=" " alt="" coords="654,415,612,415,612,410,654,410"/>
+<area shape="rect" id="Node000014" href="$classInterpreter.html#a263b56b6a6758a620ed7ea2eb4491374" title="Executa lneg: nega o long do topo (wraparound 64 bits)." alt="" coords="461,449,612,475"/>
+<area shape="poly" id="edge21_Node000001_Node000014" title=" " alt="" coords="668,431,589,452,587,447,667,426"/>
+<area shape="rect" id="Node000015" href="$classInterpreter.html#a3c9728b9910426240ed30b795436ebff" title="Executa lor: OR bit a bit de longs." alt="" coords="467,499,606,524"/>
+<area shape="poly" id="edge23_Node000001_Node000015" title=" " alt="" coords="705,436,666,463,621,488,588,501,586,496,619,484,663,458,702,432"/>
+<area shape="rect" id="Node000016" href="$classInterpreter.html#a39c551a667ad79925386a273bfbac4e8" title="Executa lrem: resto long com exceção e caso MIN/&#45;1." alt="" coords="461,548,613,573"/>
+<area shape="poly" id="edge25_Node000001_Node000016" title=" " alt="" coords="716,439,677,489,651,515,621,538,595,550,592,546,619,533,647,511,673,485,712,435"/>
+<area shape="rect" id="Node000017" href="$classInterpreter.html#ad1bbb9620e4be6b72125ca2b84cf11b9" title="Executa lshl: shift left de long com máscara de 6 bits." alt="" coords="464,597,609,623"/>
+<area shape="poly" id="edge27_Node000001_Node000017" title=" " alt="" coords="723,439,708,473,686,512,657,552,622,587,599,600,596,595,618,583,653,549,681,510,703,470,718,437"/>
+<area shape="rect" id="Node000018" href="$classInterpreter.html#a4b6ee748cf03b2b1fa84fde85974f42c" title="Executa lshr: shift right aritmético de long." alt="" coords="463,647,610,672"/>
+<area shape="poly" id="edge29_Node000001_Node000018" title=" " alt="" coords="727,439,714,482,694,535,663,589,644,614,622,636,601,649,598,644,618,632,640,611,659,586,689,532,709,480,722,438"/>
+<area shape="rect" id="Node000019" href="$classInterpreter.html#af8c491154eda7793b1b8a150dc9ab566" title="Executa lsub: subtrai longs (wraparound 64 bits)." alt="" coords="462,696,611,721"/>
+<area shape="poly" id="edge31_Node000001_Node000019" title=" " alt="" coords="729,440,720,491,700,557,669,626,647,657,622,685,602,698,599,694,618,681,643,654,664,623,695,555,714,490,724,439"/>
+<area shape="rect" id="Node000020" href="$classInterpreter.html#ac9ac981a62db942e70a0993c065efab7" title="Executa lushr: shift right lógico de long." alt="" coords="459,745,614,771"/>
+<area shape="poly" id="edge33_Node000001_Node000020" title=" " alt="" coords="731,440,724,500,707,579,693,621,674,662,651,701,622,735,603,747,600,743,618,731,647,697,670,659,688,619,702,577,719,499,726,439"/>
+<area shape="rect" id="Node000021" href="$classInterpreter.html#a629194fbc8f154df6d11089192ab18ef" title="Executa lxor: XOR bit a bit de longs." alt="" coords="463,795,610,820"/>
+<area shape="poly" id="edge35_Node000001_Node000021" title=" " alt="" coords="733,439,729,508,713,600,699,649,680,698,655,744,622,784,604,797,601,792,618,780,650,741,675,696,694,648,708,599,723,507,727,439"/>
+<area shape="rect" id="Node000003" href="$classInterpreter.html#afe7a28a4b895c2b7cbc78ec82f162665" title="Preenche a tabela estática de handlers (uma vez)." alt="" coords="251,400,405,425"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="460,40,455,44,419,87,391,136,370,188,354,241,337,337,332,400,327,400,332,336,349,240,365,186,386,133,415,84,451,40,456,36"/>
+<area shape="rect" id="Node000004" href="$classInterpreter.html#a7b6499b23063acd5ee73126637be895c" title="Cria o interpretador ligado a uma área de métodos." alt="" coords="20,375,188,400"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="237,405,188,399,188,394,237,400"/>
+<area shape="rect" id="Node000005" href="$classInterpreter.html#afa86fddae79bf6d74ab96a8eb63ec635" title="Informa se um opcode possui handler implementado." alt="" coords="5,424,203,449"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="237,425,203,429,202,423,237,420"/>
+<area shape="poly" id="edge6_Node000006_Node000003" title=" " alt="" coords="460,89,455,93,423,130,397,171,376,216,360,261,341,344,333,400,328,399,335,343,355,259,371,214,392,169,419,126,451,89,456,85"/>
+<area shape="poly" id="edge8_Node000007_Node000003" title=" " alt="" coords="461,138,455,143,426,173,402,207,382,244,366,282,344,352,334,400,329,399,339,350,361,280,377,242,397,204,422,169,452,139,457,134"/>
+<area shape="poly" id="edge10_Node000008_Node000003" title=" " alt="" coords="462,187,455,192,430,216,407,244,372,304,348,360,335,401,330,399,343,358,367,301,403,240,426,212,452,188,459,183"/>
+<area shape="poly" id="edge12_Node000009_Node000003" title=" " alt="" coords="464,236,455,241,413,280,378,326,353,369,337,401,332,399,348,366,374,323,409,277,452,237,461,232"/>
+<area shape="poly" id="edge14_Node000010_Node000003" title=" " alt="" coords="467,285,455,291,418,317,386,348,341,401,337,398,382,344,415,313,452,286,465,280"/>
+<area shape="poly" id="edge16_Node000011_Node000003" title=" " alt="" coords="472,333,454,340,395,372,348,402,346,398,393,367,452,336,471,328"/>
+<area shape="poly" id="edge18_Node000012_Node000003" title=" " alt="" coords="470,382,383,403,382,397,468,377"/>
+<area shape="poly" id="edge20_Node000013_Node000003" title=" " alt="" coords="447,415,406,415,406,410,447,410"/>
+<area shape="poly" id="edge22_Node000014_Node000003" title=" " alt="" coords="468,449,382,428,383,423,470,444"/>
+<area shape="poly" id="edge24_Node000015_Node000003" title=" " alt="" coords="473,497,452,488,393,458,346,428,349,423,396,453,454,484,475,492"/>
+<area shape="poly" id="edge26_Node000016_Node000003" title=" " alt="" coords="467,545,452,538,415,511,382,480,337,427,341,424,386,477,419,507,455,533,469,540"/>
+<area shape="poly" id="edge28_Node000017_Node000003" title=" " alt="" coords="463,594,452,587,409,548,375,502,349,459,333,427,337,424,354,457,379,499,413,544,455,583,466,589"/>
+<area shape="poly" id="edge30_Node000018_Node000003" title=" " alt="" coords="461,643,452,636,426,612,403,584,368,523,344,467,330,426,335,425,349,465,372,521,408,581,430,608,455,632,464,638"/>
+<area shape="poly" id="edge32_Node000019_Node000003" title=" " alt="" coords="460,692,452,685,422,655,398,620,378,582,361,544,339,475,329,426,334,425,345,473,366,542,382,580,402,617,426,651,455,681,463,687"/>
+<area shape="poly" id="edge34_Node000020_Node000003" title=" " alt="" coords="459,741,451,735,419,698,392,655,371,610,355,565,336,482,328,426,333,426,341,481,361,563,376,608,397,653,423,694,455,731,462,736"/>
+<area shape="poly" id="edge36_Node000021_Node000003" title=" " alt="" coords="459,790,451,784,415,740,387,691,365,638,350,585,332,489,327,426,332,425,337,488,355,584,370,636,392,688,420,737,455,780,462,786"/>
+</map>

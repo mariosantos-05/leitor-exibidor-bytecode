@@ -1,0 +1,5 @@
+<map id="Natives::registerAll" name="Natives::registerAll">
+<area shape="rect" id="Node000001" title="Cria e registra todas as classes sintéticas na área de métodos." alt="" coords="221,5,368,31"/>
+<area shape="rect" id="Node000002" href="$classInterpreter.html#a7b6499b23063acd5ee73126637be895c" title="Cria o interpretador ligado a uma área de métodos." alt="" coords="5,5,173,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="208,21,174,21,174,15,208,15"/>
+</map>

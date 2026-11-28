@@ -1,0 +1,18 @@
+<map id="Interpreter::op_lushr" name="Interpreter::op_lushr">
+<area shape="rect" id="Node000001" title="Executa lushr: shift right lógico de long." alt="" coords="5,55,160,80"/>
+<area shape="rect" id="Node000002" href="$structFrame.html#a28254a984aca17b364838f3ff43e879b" title=" " alt="" coords="219,5,331,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="132,52,210,32,212,37,133,57"/>
+<area shape="rect" id="Node000004" href="$structFrame.html#ae2880c0257b4f5b80ad33d659bdfcdfe" title=" " alt="" coords="211,55,338,80"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="160,65,198,65,198,70,160,70"/>
+<area shape="rect" id="Node000006" href="$structFrame.html#ad8d46d006e88803e2d2f2467ada74396" title=" " alt="" coords="208,104,341,129"/>
+<area shape="poly" id="edge6_Node000001_Node000006" title=" " alt="" coords="133,77,212,98,210,103,132,83"/>
+<area shape="rect" id="Node000003" href="$structFrame.html#ac7edd0a3466edafa702fc1f3f086a525" title=" " alt="" coords="393,5,488,31"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="331,15,379,15,379,21,331,21"/>
+<area shape="poly" id="edge4_Node000004_Node000003" title=" " alt="" coords="317,52,383,32,385,37,319,57"/>
+<area shape="rect" id="Node000005" href="$Value_8cpp.html#a4002d5291c611fbc07a518af9dab673b" title="Monta um long a partir de dois slots." alt="" coords="391,55,490,80"/>
+<area shape="poly" id="edge5_Node000004_Node000005" title=" " alt="" coords="338,65,377,65,377,70,338,70"/>
+<area shape="rect" id="Node000007" href="$Value_8cpp.html#a5eaeddedd33227afcd5536648e32431b" title="Divide um long em dois slots (hi e lo)." alt="" coords="393,104,489,129"/>
+<area shape="poly" id="edge7_Node000006_Node000007" title=" " alt="" coords="341,114,379,114,379,119,341,119"/>
+<area shape="rect" id="Node000008" href="$structFrame.html#ad28f45fa016c69c1522fae8b9fae772e" title=" " alt="" coords="389,153,492,179"/>
+<area shape="poly" id="edge8_Node000006_Node000008" title=" " alt="" coords="319,127,385,147,383,152,317,132"/>
+</map>

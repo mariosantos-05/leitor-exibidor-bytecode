@@ -100,6 +100,9 @@ ClassRuntime *makeClass(MethodArea &area, const std::string &name,
     c->initialized = true;
     if (!superName.empty()) {
         c->super = area.load(superName);
+        // Herda o layout de instância da superclasse (detailMessage etc.).
+        c->instanceSlotBase = c->super->instanceSlotCount;
+        c->instanceSlotCount = c->super->instanceSlotCount;
     }
     return area.registerSynthetic(c);
 }
@@ -146,7 +149,7 @@ void addMethod(ClassRuntime *c, const std::string &name, const std::string &desc
 // ---------------------------------------------------------------------
 
 /**
- * @brief  Nativa de Object.<init>: não faz nada ("faz de conta").
+ * @brief  Nativa de Object.`<init>`: não faz nada ("faz de conta").
  */
 void obj_init(Interpreter &, Frame &f) {
     f.popRef(); // this
@@ -177,6 +180,49 @@ void obj_equals(Interpreter &, Frame &f) {
     f.pushInt(self == other ? 1 : 0);
 }
 
+/**
+ * @brief  Nativa de Object.getClass: objeto-classe sintético do receptor.
+ * @details Arrays devolvem o descritor como nome ("[I"); objetos, o nome
+ *          interno da classe real (despacho dinâmico correto).
+ */
+void obj_getClass(Interpreter &vm, Frame &f) {
+    const Ref self = f.popRef();
+    HeapObj *o = fromRef(self);
+    std::string name;
+    if (o != nullptr) {
+        if (o->kind == HK_ARRAY) {
+            Array *a = static_cast<Array *>(o);
+            if (a->elemType == 'L') {
+                name = "[L" + a->elemClass + ";";
+            } else if (a->elemType == '[') {
+                name = "[" + a->elemClass;
+            } else {
+                name = "[" + std::string(1, a->elemType);
+            }
+        } else if (o->cls != nullptr) {
+            name = o->cls->name;
+        }
+    }
+    ClassRuntime *classClass = vm.area().load("java/lang/Class");
+    f.pushRef(toRef(new ClassObj(classClass, name)));
+}
+
+/**
+ * @brief  Nativa de Class.getName: nome dotted (ou descritor de array).
+ */
+void class_getName(Interpreter &, Frame &f) {
+    const Ref self = f.popRef();
+    HeapObj *o = fromRef(self);
+    std::string name;
+    if (o != nullptr && o->kind == HK_CLASS) {
+        name = static_cast<ClassObj *>(o)->name;
+    }
+    if (!name.empty() && name[0] != '[') {
+        name = Interpreter::dottedName(name);
+    }
+    f.pushRef(newString(name));
+}
+
 // ---------------------------------------------------------------------
 // java/lang/String
 // ---------------------------------------------------------------------
@@ -189,7 +235,18 @@ void str_init(Interpreter &, Frame &f) {
 }
 
 /**
- * @brief  Nativa de String.<init>([C): conteúdo do array de chars.
+ * @brief  Nativa de String.<init>(String): copia o conteúdo.
+ */
+void str_initStr(Interpreter &, Frame &f) {
+    const Ref other = f.popRef();
+    const Ref self = f.popRef();
+    JString *s = static_cast<JString *>(fromRef(self));
+    const JString *o = static_cast<JString *>(fromRef(other));
+    s->value = other != 0 ? o->value : "";
+}
+
+/**
+ * @brief  Nativa de String.`<init>`([C): conteúdo do array de chars.
  */
 void str_initChars(Interpreter &, Frame &f) {
     const Ref arrRef = f.popRef();
@@ -369,14 +426,14 @@ void str_toString(Interpreter &, Frame &f) {
 // ---------------------------------------------------------------------
 
 /**
- * @brief  Nativa de StringBuilder.<init>(): value = "".
+ * @brief  Nativa de StringBuilder.`<init>`(): value = "".
  */
 void sb_init(Interpreter &, Frame &f) {
     f.popRef(); // this
 }
 
 /**
- * @brief  Nativa de StringBuilder.<init>(String).
+ * @brief  Nativa de StringBuilder.`<init>`(String).
  */
 void sb_initStr(Interpreter &, Frame &f) {
     const Ref other = f.popRef();
@@ -936,7 +993,7 @@ void setExceptionMessage(Interpreter &vm, Ref ref, Ref msg) {
 }
 
 /**
- * @brief  Nativa de Throwable.<init>()V: mensagem nula.
+ * @brief  Nativa de Throwable.`<init>`()V: mensagem nula.
  */
 void ex_init(Interpreter &vm, Frame &f) {
     const Ref self = f.popRef();
@@ -944,7 +1001,7 @@ void ex_init(Interpreter &vm, Frame &f) {
 }
 
 /**
- * @brief  Nativa de Throwable.<init>(String): grava a mensagem.
+ * @brief  Nativa de Throwable.`<init>`(String): grava a mensagem.
  */
 void ex_initMsg(Interpreter &vm, Frame &f) {
     const Ref msg = f.popRef();
@@ -990,8 +1047,6 @@ namespace Natives {
 /**
  * @brief  Anexa o caractere (code point) em UTF-8 ao final da string.
  * @details Codificação UTF-8 padrão (1 a 3 bytes para o BMP).
- * @param[in,out] out  String destino.
- * @param[in] cp    Code point Unicode (0..0xFFFF para char Java).
  */
 void appendUtf8(std::string &out, uint32_t cp) {
     if (cp < 0x80) {
@@ -1010,7 +1065,6 @@ void appendUtf8(std::string &out, uint32_t cp) {
  * @brief  Devolve o texto de impressão padrão de um objeto sem toString.
  * @details Formato Java: `Nome.Com.Pontos@hash` (hash = índice da ref em
  *          hex). Arrays usam o descritor (`[I@1a2b`).
- * @param[in] r  Referência do objeto.
  * @return     Texto padrão do Object.toString.
  */
 std::string defaultToString(Ref r) {
@@ -1130,7 +1184,6 @@ static std::string formatJavaDouble(double value, bool isFloat) {
 
 /**
  * @brief  Formata um float exatamente como Float.toString da JVM.
- * @param[in] v  Valor a formatar.
  * @return     Texto idêntico ao que o Java imprime.
  */
 std::string javaToString(float v) {
@@ -1139,7 +1192,6 @@ std::string javaToString(float v) {
 
 /**
  * @brief  Formata um double exatamente como Double.toString da JVM.
- * @param[in] v  Valor a formatar.
  * @return     Texto idêntico ao que o Java imprime.
  */
 std::string javaToString(double v) {
@@ -1152,7 +1204,6 @@ std::string javaToString(double v) {
  *          (campos static out/err com PrintStreams para stdout/stderr);
  *          Math e Integer; e as exceções Throwable → Exception →
  *          RuntimeException → filhas, mais Error e IndexOutOfBounds.
- * @param[in] area  Área de métodos que receberá as classes.
  */
 void registerAll(MethodArea &area) {
     if (area.findLoaded("java/lang/Object") != nullptr) {
@@ -1165,10 +1216,16 @@ void registerAll(MethodArea &area) {
     addMethod(object, "toString", "()Ljava/lang/String;", &obj_toString);
     addMethod(object, "hashCode", "()I", &obj_hashCode);
     addMethod(object, "equals", "(Ljava/lang/Object;)Z", &obj_equals);
+    addMethod(object, "getClass", "()Ljava/lang/Class;", &obj_getClass);
+
+    // ---- java/lang/Class ----
+    ClassRuntime *classClass = makeClass(area, "java/lang/Class", "java/lang/Object");
+    addMethod(classClass, "getName", "()Ljava/lang/String;", &class_getName);
 
     // ---- java/lang/String ----
     ClassRuntime *str = makeClass(area, "java/lang/String", "java/lang/Object");
     addMethod(str, "<init>", "()V", &str_init);
+    addMethod(str, "<init>", "(Ljava/lang/String;)V", &str_initStr);
     addMethod(str, "<init>", "([C)V", &str_initChars);
     addMethod(str, "length", "()I", &str_length);
     addMethod(str, "charAt", "(I)C", &str_charAt);

@@ -1,0 +1,5 @@
+<map id="newString" name="newString">
+<area shape="rect" id="Node000001" title="Cria uma string sintética NÃO internada (runtime)." alt="" coords="5,5,92,31"/>
+<area shape="rect" id="Node000002" href="$Value_8cpp.html#adaee66ef07c3bbc742ffc349f5140eea" title="Registra um objeto na tabela global e devolve a referência." alt="" coords="140,5,197,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="92,15,126,15,126,21,92,21"/>
+</map>

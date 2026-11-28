@@ -1,0 +1,420 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pt-BR">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>JVM - Software Básico UnB 2026/2: Referência da Estrutura ClassRuntime</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="resize.js"></script>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">JVM - Software Básico UnB 2026/2<span id="projectnumber">&#160;0.1.0</span>
+   </div>
+   <div id="projectbrief">Leitor-exibidor de bytecode e interpretador JVM (C++11)</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Gerado por Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function() {
+  initMenu('',true,false,'search.php','Busca');
+  $(document).ready(function() { init_search(); });
+});
+/* @license-end */
+</script>
+<div id="main-nav"></div>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(document).ready(function(){initNavTree('structClassRuntime.html',''); initResizable(); });
+/* @license-end */
+</script>
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Carregando...</div>
+<div class="SRStatus" id="Searching">Procurando...</div>
+<div class="SRStatus" id="NoMatches">Nenhuma entrada encontrado</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="summary">
+<a href="#pub-methods">Membros Públicos</a> &#124;
+<a href="#pub-attribs">Atributos Públicos</a> &#124;
+<a href="structClassRuntime-members.html">Lista de todos os Membros</a>  </div>
+  <div class="headertitle"><div class="title">Referência da Estrutura ClassRuntime</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Classe carregada em tempo de execução (do disco ou sintética).  
+ <a href="structClassRuntime.html#details">Mais...</a></p>
+
+<p><code>#include &lt;<a class="el" href="MethodArea_8hpp_source.html">MethodArea.hpp</a>&gt;</code></p>
+<div class="dynheader">
+Diagrama de colaboração para ClassRuntime:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" frameborder="0" src="structClassRuntime__coll__graph.svg" width="2390" height="628"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<center><span class="legend">[<a target="top" href="graph_legend.html">legenda</a>]</span></center></div>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Membros Públicos</h2></td></tr>
+<tr class="memitem:a0c320a4e0a4863da6cfe8eb81a71a87a" id="r_a0c320a4e0a4863da6cfe8eb81a71a87a"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structClassRuntime.html#a0c320a4e0a4863da6cfe8eb81a71a87a">ClassRuntime</a> ()</td></tr>
+<tr class="memdesc:a0c320a4e0a4863da6cfe8eb81a71a87a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Inicializa a classe com valores padrão.  <br /></td></tr>
+<tr class="separator:a0c320a4e0a4863da6cfe8eb81a71a87a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
+Atributos Públicos</h2></td></tr>
+<tr class="memitem:af99450027d2f52e0d6f2834801411b2a" id="r_af99450027d2f52e0d6f2834801411b2a"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structClassRuntime.html#af99450027d2f52e0d6f2834801411b2a">name</a></td></tr>
+<tr class="memdesc:af99450027d2f52e0d6f2834801411b2a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Nome interno ("pkg/Nome").  <br /></td></tr>
+<tr class="separator:af99450027d2f52e0d6f2834801411b2a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab6a85b45136e1b9cf2979beaafe59176" id="r_ab6a85b45136e1b9cf2979beaafe59176"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structClassFile.html">ClassFile</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structClassRuntime.html#ab6a85b45136e1b9cf2979beaafe59176">cf</a></td></tr>
+<tr class="memdesc:ab6a85b45136e1b9cf2979beaafe59176"><td class="mdescLeft">&#160;</td><td class="mdescRight">Estrutura lida do .class; nullptr p/ sintéticas.  <br /></td></tr>
+<tr class="separator:ab6a85b45136e1b9cf2979beaafe59176"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a068ef2ee0cbad12344eaafc69f8e130b" id="r_a068ef2ee0cbad12344eaafc69f8e130b"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structClassRuntime.html">ClassRuntime</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structClassRuntime.html#a068ef2ee0cbad12344eaafc69f8e130b">super</a></td></tr>
+<tr class="memdesc:a068ef2ee0cbad12344eaafc69f8e130b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Superclasse; nullptr só para java/lang/Object.  <br /></td></tr>
+<tr class="separator:a068ef2ee0cbad12344eaafc69f8e130b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4fd6fd4922070edbd9bfaa9726572d5a" id="r_a4fd6fd4922070edbd9bfaa9726572d5a"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structClassRuntime.html#a4fd6fd4922070edbd9bfaa9726572d5a">synthetic</a></td></tr>
+<tr class="memdesc:a4fd6fd4922070edbd9bfaa9726572d5a"><td class="mdescLeft">&#160;</td><td class="mdescRight">true para classes simuladas em C++.  <br /></td></tr>
+<tr class="separator:a4fd6fd4922070edbd9bfaa9726572d5a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4fad50ee019a786c871e926d78f6d34d" id="r_a4fad50ee019a786c871e926d78f6d34d"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structClassRuntime.html#a4fad50ee019a786c871e926d78f6d34d">initialized</a></td></tr>
+<tr class="memdesc:a4fad50ee019a786c871e926d78f6d34d"><td class="mdescLeft">&#160;</td><td class="mdescRight"><code>&lt;clinit&gt;</code> já executado?  <br /></td></tr>
+<tr class="separator:a4fad50ee019a786c871e926d78f6d34d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8add5959f74d6fe7b79423e5115aab1d" id="r_a8add5959f74d6fe7b79423e5115aab1d"><td class="memItemLeft" align="right" valign="top">std::vector&lt; <a class="el" href="Value_8hpp.html#a86d327ec8a0687565c3bfae1d0407b97">Slot</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structClassRuntime.html#a8add5959f74d6fe7b79423e5115aab1d">statics</a></td></tr>
+<tr class="memdesc:a8add5959f74d6fe7b79423e5115aab1d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Valores dos campos static DESTA classe.  <br /></td></tr>
+<tr class="separator:a8add5959f74d6fe7b79423e5115aab1d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a627e07109cc3c25afd682cd77603d8f5" id="r_a627e07109cc3c25afd682cd77603d8f5"><td class="memItemLeft" align="right" valign="top">std::vector&lt; <a class="el" href="structFieldSlotInfo.html">FieldSlotInfo</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structClassRuntime.html#a627e07109cc3c25afd682cd77603d8f5">ownFields</a></td></tr>
+<tr class="memdesc:a627e07109cc3c25afd682cd77603d8f5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Campos declarados AQUI.  <br /></td></tr>
+<tr class="separator:a627e07109cc3c25afd682cd77603d8f5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8e48a80d79c8c12d8868ecea44c0f357" id="r_a8e48a80d79c8c12d8868ecea44c0f357"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structClassRuntime.html#a8e48a80d79c8c12d8868ecea44c0f357">instanceSlotBase</a></td></tr>
+<tr class="memdesc:a8e48a80d79c8c12d8868ecea44c0f357"><td class="mdescLeft">&#160;</td><td class="mdescRight">Total de slots de instância da superclasse.  <br /></td></tr>
+<tr class="separator:a8e48a80d79c8c12d8868ecea44c0f357"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9a160ddb55986165f29c2e90e4ff78ca" id="r_a9a160ddb55986165f29c2e90e4ff78ca"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structClassRuntime.html#a9a160ddb55986165f29c2e90e4ff78ca">instanceSlotCount</a></td></tr>
+<tr class="memdesc:a9a160ddb55986165f29c2e90e4ff78ca"><td class="mdescLeft">&#160;</td><td class="mdescRight">base + slots próprios (long/double = 2).  <br /></td></tr>
+<tr class="separator:a9a160ddb55986165f29c2e90e4ff78ca"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa93b8a087b36bc78d48284eea5bb1c40" id="r_aa93b8a087b36bc78d48284eea5bb1c40"><td class="memItemLeft" align="right" valign="top">std::vector&lt; std::string &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structClassRuntime.html#aa93b8a087b36bc78d48284eea5bb1c40">interfaceNames</a></td></tr>
+<tr class="memdesc:aa93b8a087b36bc78d48284eea5bb1c40"><td class="mdescLeft">&#160;</td><td class="mdescRight">Interfaces declaradas (nomes internos).  <br /></td></tr>
+<tr class="separator:aa93b8a087b36bc78d48284eea5bb1c40"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3a81f84174be33e9b48f81ba7f13610f" id="r_a3a81f84174be33e9b48f81ba7f13610f"><td class="memItemLeft" align="right" valign="top">std::map&lt; std::string, <a class="el" href="MethodArea_8hpp.html#a95edcd48ff5f4336b130db024ece5bba">NativeFn</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structClassRuntime.html#a3a81f84174be33e9b48f81ba7f13610f">nativeMethods</a></td></tr>
+<tr class="memdesc:a3a81f84174be33e9b48f81ba7f13610f"><td class="mdescLeft">&#160;</td><td class="mdescRight">"nome:descritor" -&gt; nativa (sintéticas).  <br /></td></tr>
+<tr class="separator:a3a81f84174be33e9b48f81ba7f13610f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Descrição detalhada</h2>
+<div class="textblock"><p>Classe carregada em tempo de execução (do disco ou sintética). </p>
+<p>Guarda o <a class="el" href="structClassFile.html">ClassFile</a> original (sem cópias do bytecode), a cadeia de superclasses, o layout de campos próprios e os valores dos campos estáticos. Classes sintéticas (java/lang etc.) têm cf == nullptr e métodos registrados em nativeMethods. </p>
+
+<p class="definition">Definição na linha <a class="el" href="MethodArea_8hpp_source.html#l00062">62</a> do arquivo <a class="el" href="MethodArea_8hpp_source.html">MethodArea.hpp</a>.</p>
+</div><h2 class="groupheader">Construtores e Destrutores</h2>
+<a id="a0c320a4e0a4863da6cfe8eb81a71a87a" name="a0c320a4e0a4863da6cfe8eb81a71a87a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0c320a4e0a4863da6cfe8eb81a71a87a">&#9670;&#160;</a></span>ClassRuntime()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">ClassRuntime::ClassRuntime </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Inicializa a classe com valores padrão. </p>
+
+<p class="definition">Definição na linha <a class="el" href="MethodArea_8hpp_source.html#l00078">78</a> do arquivo <a class="el" href="MethodArea_8hpp_source.html">MethodArea.hpp</a>.</p>
+
+</div>
+</div>
+<h2 class="groupheader">Atributos</h2>
+<a id="ab6a85b45136e1b9cf2979beaafe59176" name="ab6a85b45136e1b9cf2979beaafe59176"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab6a85b45136e1b9cf2979beaafe59176">&#9670;&#160;</a></span>cf</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structClassFile.html">ClassFile</a>* ClassRuntime::cf</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Estrutura lida do .class; nullptr p/ sintéticas. </p>
+
+<p class="definition">Definição na linha <a class="el" href="MethodArea_8hpp_source.html#l00064">64</a> do arquivo <a class="el" href="MethodArea_8hpp_source.html">MethodArea.hpp</a>.</p>
+
+<p class="reference">Referenciado(a) por <a class="el" href="Instructions__Invoke_8cpp_source.html#l00030">Interpreter::dispatchInvoke()</a>, <a class="el" href="MethodArea_8cpp_source.html#l00204">MethodArea::ensureInitialized()</a>, <a class="el" href="Interpreter_8cpp_source.html#l00402">Interpreter::invokeMethod()</a>, <a class="el" href="MethodArea_8cpp_source.html#l00110">MethodArea::layoutFields()</a>, <a class="el" href="MethodArea_8cpp_source.html#l00052">MethodArea::load()</a> e <a class="el" href="Interpreter_8cpp_source.html#l00268">Interpreter::op_unimplemented()</a>.</p>
+
+</div>
+</div>
+<a id="a4fad50ee019a786c871e926d78f6d34d" name="a4fad50ee019a786c871e926d78f6d34d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4fad50ee019a786c871e926d78f6d34d">&#9670;&#160;</a></span>initialized</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool ClassRuntime::initialized</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p><code>&lt;clinit&gt;</code> já executado? </p>
+
+<p class="definition">Definição na linha <a class="el" href="MethodArea_8hpp_source.html#l00067">67</a> do arquivo <a class="el" href="MethodArea_8hpp_source.html">MethodArea.hpp</a>.</p>
+
+<p class="reference">Referenciado(a) por <a class="el" href="MethodArea_8cpp_source.html#l00204">MethodArea::ensureInitialized()</a> e <a class="el" href="MethodArea_8cpp_source.html#l00052">MethodArea::load()</a>.</p>
+
+</div>
+</div>
+<a id="a8e48a80d79c8c12d8868ecea44c0f357" name="a8e48a80d79c8c12d8868ecea44c0f357"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8e48a80d79c8c12d8868ecea44c0f357">&#9670;&#160;</a></span>instanceSlotBase</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int ClassRuntime::instanceSlotBase</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Total de slots de instância da superclasse. </p>
+
+<p class="definition">Definição na linha <a class="el" href="MethodArea_8hpp_source.html#l00070">70</a> do arquivo <a class="el" href="MethodArea_8hpp_source.html">MethodArea.hpp</a>.</p>
+
+<p class="reference">Referenciado(a) por <a class="el" href="MethodArea_8cpp_source.html#l00110">MethodArea::layoutFields()</a>.</p>
+
+</div>
+</div>
+<a id="a9a160ddb55986165f29c2e90e4ff78ca" name="a9a160ddb55986165f29c2e90e4ff78ca"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9a160ddb55986165f29c2e90e4ff78ca">&#9670;&#160;</a></span>instanceSlotCount</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int ClassRuntime::instanceSlotCount</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>base + slots próprios (long/double = 2). </p>
+
+<p class="definition">Definição na linha <a class="el" href="MethodArea_8hpp_source.html#l00071">71</a> do arquivo <a class="el" href="MethodArea_8hpp_source.html">MethodArea.hpp</a>.</p>
+
+<p class="reference">Referenciado(a) por <a class="el" href="MethodArea_8cpp_source.html#l00110">MethodArea::layoutFields()</a>, <a class="el" href="Instructions__Object_8cpp_source.html#l00220">Interpreter::op_new()</a> e <a class="el" href="Interpreter_8cpp_source.html#l00544">Interpreter::throwJava()</a>.</p>
+
+</div>
+</div>
+<a id="aa93b8a087b36bc78d48284eea5bb1c40" name="aa93b8a087b36bc78d48284eea5bb1c40"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa93b8a087b36bc78d48284eea5bb1c40">&#9670;&#160;</a></span>interfaceNames</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt;std::string&gt; ClassRuntime::interfaceNames</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Interfaces declaradas (nomes internos). </p>
+
+<p class="definition">Definição na linha <a class="el" href="MethodArea_8hpp_source.html#l00072">72</a> do arquivo <a class="el" href="MethodArea_8hpp_source.html">MethodArea.hpp</a>.</p>
+
+<p class="reference">Referenciado(a) por <a class="el" href="MethodArea_8cpp_source.html#l00318">MethodArea::implementsInterface()</a> e <a class="el" href="MethodArea_8cpp_source.html#l00052">MethodArea::load()</a>.</p>
+
+</div>
+</div>
+<a id="af99450027d2f52e0d6f2834801411b2a" name="af99450027d2f52e0d6f2834801411b2a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af99450027d2f52e0d6f2834801411b2a">&#9670;&#160;</a></span>name</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string ClassRuntime::name</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Nome interno ("pkg/Nome"). </p>
+
+<p class="definition">Definição na linha <a class="el" href="MethodArea_8hpp_source.html#l00063">63</a> do arquivo <a class="el" href="MethodArea_8hpp_source.html">MethodArea.hpp</a>.</p>
+
+<p class="reference">Referenciado(a) por <a class="el" href="Natives_8cpp_source.html#l01059">Natives::defaultToString()</a>, <a class="el" href="Instructions__Invoke_8cpp_source.html#l00030">Interpreter::dispatchInvoke()</a>, <a class="el" href="MethodArea_8cpp_source.html#l00052">MethodArea::load()</a>, <a class="el" href="Instructions__Object_8cpp_source.html#l00247">Interpreter::op_checkcast()</a>, <a class="el" href="Instructions__Object_8cpp_source.html#l00146">Interpreter::op_getfield()</a>, <a class="el" href="Instructions__Object_8cpp_source.html#l00085">Interpreter::op_getstatic()</a>, <a class="el" href="Instructions__Object_8cpp_source.html#l00175">Interpreter::op_putfield()</a>, <a class="el" href="Instructions__Object_8cpp_source.html#l00110">Interpreter::op_putstatic()</a>, <a class="el" href="Interpreter_8cpp_source.html#l00268">Interpreter::op_unimplemented()</a>, <a class="el" href="Interpreter_8cpp_source.html#l00505">Interpreter::printUncaught()</a> e <a class="el" href="MethodArea_8cpp_source.html#l00033">MethodArea::registerSynthetic()</a>.</p>
+
+</div>
+</div>
+<a id="a3a81f84174be33e9b48f81ba7f13610f" name="a3a81f84174be33e9b48f81ba7f13610f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3a81f84174be33e9b48f81ba7f13610f">&#9670;&#160;</a></span>nativeMethods</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::map&lt;std::string, <a class="el" href="MethodArea_8hpp.html#a95edcd48ff5f4336b130db024ece5bba">NativeFn</a>&gt; ClassRuntime::nativeMethods</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>"nome:descritor" -&gt; nativa (sintéticas). </p>
+
+<p class="definition">Definição na linha <a class="el" href="MethodArea_8hpp_source.html#l00073">73</a> do arquivo <a class="el" href="MethodArea_8hpp_source.html">MethodArea.hpp</a>.</p>
+
+</div>
+</div>
+<a id="a627e07109cc3c25afd682cd77603d8f5" name="a627e07109cc3c25afd682cd77603d8f5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a627e07109cc3c25afd682cd77603d8f5">&#9670;&#160;</a></span>ownFields</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt;<a class="el" href="structFieldSlotInfo.html">FieldSlotInfo</a>&gt; ClassRuntime::ownFields</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Campos declarados AQUI. </p>
+
+<p class="definition">Definição na linha <a class="el" href="MethodArea_8hpp_source.html#l00069">69</a> do arquivo <a class="el" href="MethodArea_8hpp_source.html">MethodArea.hpp</a>.</p>
+
+<p class="reference">Referenciado(a) por <a class="el" href="MethodArea_8cpp_source.html#l00274">MethodArea::findField()</a> e <a class="el" href="MethodArea_8cpp_source.html#l00110">MethodArea::layoutFields()</a>.</p>
+
+</div>
+</div>
+<a id="a8add5959f74d6fe7b79423e5115aab1d" name="a8add5959f74d6fe7b79423e5115aab1d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8add5959f74d6fe7b79423e5115aab1d">&#9670;&#160;</a></span>statics</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt;<a class="el" href="Value_8hpp.html#a86d327ec8a0687565c3bfae1d0407b97">Slot</a>&gt; ClassRuntime::statics</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Valores dos campos static DESTA classe. </p>
+
+<p class="definition">Definição na linha <a class="el" href="MethodArea_8hpp_source.html#l00068">68</a> do arquivo <a class="el" href="MethodArea_8hpp_source.html">MethodArea.hpp</a>.</p>
+
+<p class="reference">Referenciado(a) por <a class="el" href="MethodArea_8cpp_source.html#l00110">MethodArea::layoutFields()</a>, <a class="el" href="Instructions__Object_8cpp_source.html#l00085">Interpreter::op_getstatic()</a>, <a class="el" href="Instructions__Object_8cpp_source.html#l00110">Interpreter::op_putstatic()</a> e <a class="el" href="Natives_8cpp_source.html#l01197">Natives::registerAll()</a>.</p>
+
+</div>
+</div>
+<a id="a068ef2ee0cbad12344eaafc69f8e130b" name="a068ef2ee0cbad12344eaafc69f8e130b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a068ef2ee0cbad12344eaafc69f8e130b">&#9670;&#160;</a></span>super</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structClassRuntime.html">ClassRuntime</a>* ClassRuntime::super</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Superclasse; nullptr só para java/lang/Object. </p>
+
+<p class="definition">Definição na linha <a class="el" href="MethodArea_8hpp_source.html#l00065">65</a> do arquivo <a class="el" href="MethodArea_8hpp_source.html">MethodArea.hpp</a>.</p>
+
+<p class="reference">Referenciado(a) por <a class="el" href="MethodArea_8cpp_source.html#l00204">MethodArea::ensureInitialized()</a>, <a class="el" href="MethodArea_8cpp_source.html#l00274">MethodArea::findField()</a>, <a class="el" href="MethodArea_8cpp_source.html#l00297">MethodArea::isSubclassOf()</a>, <a class="el" href="MethodArea_8cpp_source.html#l00110">MethodArea::layoutFields()</a>, <a class="el" href="MethodArea_8cpp_source.html#l00052">MethodArea::load()</a> e <a class="el" href="MethodArea_8cpp_source.html#l00236">MethodArea::resolveMethod()</a>.</p>
+
+</div>
+</div>
+<a id="a4fd6fd4922070edbd9bfaa9726572d5a" name="a4fd6fd4922070edbd9bfaa9726572d5a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4fd6fd4922070edbd9bfaa9726572d5a">&#9670;&#160;</a></span>synthetic</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool ClassRuntime::synthetic</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>true para classes simuladas em C++. </p>
+
+<p class="definition">Definição na linha <a class="el" href="MethodArea_8hpp_source.html#l00066">66</a> do arquivo <a class="el" href="MethodArea_8hpp_source.html">MethodArea.hpp</a>.</p>
+
+<p class="reference">Referenciado(a) por <a class="el" href="MethodArea_8cpp_source.html#l00052">MethodArea::load()</a>.</p>
+
+</div>
+</div>
+<hr/>A documentação para essa estrutura foi gerada a partir do seguinte arquivo:<ul>
+<li>/root/unb/leitor-exibidor-bytecode/include/jvm/<a class="el" href="MethodArea_8hpp_source.html">MethodArea.hpp</a></li>
+</ul>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a class="el" href="structClassRuntime.html">ClassRuntime</a></li>
+    <li class="footer">Gerado por <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.8 </li>
+  </ul>
+</div>
+</body>
+</html>

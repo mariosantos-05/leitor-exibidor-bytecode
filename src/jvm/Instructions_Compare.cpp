@@ -11,7 +11,6 @@
 /**
  * @brief  Executa lcmp: compara dois longs, empilha -1/0/1.
  * @param[in,out] f  Frame corrente.
- * @return     Nada.
  */
 void Interpreter::op_lcmp(Frame &f) {
     const int64_t v2 = f.popLong();
@@ -21,6 +20,7 @@ void Interpreter::op_lcmp(Frame &f) {
 
 /**
  * @brief  Compara dois floats com a política de NaN dada.
+ * @param[in] vm         Interpretador (não usado aqui; mantido na assinatura).
  * @param[in,out] f      Frame corrente.
  * @param[in] nanResult  -1 (fcmpl) ou +1 (fcmpg) quando há NaN.
  */
@@ -38,7 +38,6 @@ static void floatCompare(Interpreter &vm, Frame &f, int nanResult) {
 /**
  * @brief  Executa fcmpl: compara floats; NaN → -1.
  * @param[in,out] f  Frame corrente.
- * @return     Nada.
  */
 void Interpreter::op_fcmpl(Frame &f) {
     floatCompare(*this, f, -1);
@@ -47,7 +46,6 @@ void Interpreter::op_fcmpl(Frame &f) {
 /**
  * @brief  Executa fcmpg: compara floats; NaN → +1.
  * @param[in,out] f  Frame corrente.
- * @return     Nada.
  */
 void Interpreter::op_fcmpg(Frame &f) {
     floatCompare(*this, f, 1);
@@ -71,7 +69,6 @@ static void doubleCompare(Frame &f, int nanResult) {
 /**
  * @brief  Executa dcmpl: compara doubles; NaN → -1.
  * @param[in,out] f  Frame corrente.
- * @return     Nada.
  */
 void Interpreter::op_dcmpl(Frame &f) {
     doubleCompare(f, -1);
@@ -80,7 +77,6 @@ void Interpreter::op_dcmpl(Frame &f) {
 /**
  * @brief  Executa dcmpg: compara doubles; NaN → +1.
  * @param[in,out] f  Frame corrente.
- * @return     Nada.
  */
 void Interpreter::op_dcmpg(Frame &f) {
     doubleCompare(f, 1);

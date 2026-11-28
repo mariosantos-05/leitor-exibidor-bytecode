@@ -1,0 +1,11 @@
+<map id="Interpreter::op_jsr_w" name="Interpreter::op_jsr_w">
+<area shape="rect" id="Node000001" title="Executa jsr_w: jsr com offset de 32 bits." alt="" coords="5,31,161,56"/>
+<area shape="rect" id="Node000002" href="$structFrame.html#ab5a07d3ae27c716bd30f55034ca67d2f" title=" " alt="" coords="222,5,341,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="162,31,208,25,208,30,162,36"/>
+<area shape="rect" id="Node000004" href="$classInterpreter.html#a12a03bfda0c5859c1de72e030bb59d84" title="Lê 4 bytes big&#45;endian com sinal." alt="" coords="209,55,353,80"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="162,50,196,54,195,60,162,55"/>
+<area shape="rect" id="Node000003" href="$structFrame.html#ad28f45fa016c69c1522fae8b9fae772e" title=" " alt="" coords="423,5,526,31"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="341,15,410,15,410,21,341,21"/>
+<area shape="rect" id="Node000005" href="$classInterpreter.html#af85adc01348ad8242b34d301ab4d0d87" title="Lê 1 byte sem sinal." alt="" coords="401,55,548,80"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="354,65,387,65,387,70,354,70"/>
+</map>

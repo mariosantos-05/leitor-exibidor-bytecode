@@ -1,0 +1,13 @@
+<map id="Gráfico de Hierarquia de Classes" name="Gráfico de Hierarquia de Classes">
+<area shape="rect" id="Node000000" href="$structHeapObj.html" title="Cabeçalho comum a todo objeto da heap sintética." alt="" coords="5,104,84,129"/>
+<area shape="rect" id="Node000001" href="$structArray.html" title="Array unidimensional com elementos no tamanho real do tipo." alt="" coords="159,5,216,31"/>
+<area shape="poly" id="edge1_Node000000_Node000001" title=" " alt="" coords="66,92,96,66,131,40,157,26,159,31,133,44,99,70,70,96"/>
+<area shape="rect" id="Node000002" href="$structClassObj.html" title="Objeto sintético que representa uma classe carregada (ldc de Class)." alt="" coords="148,55,227,80"/>
+<area shape="poly" id="edge2_Node000000_Node000002" title=" " alt="" coords="94,97,149,78,150,83,96,102"/>
+<area shape="rect" id="Node000003" href="$structJString.html" title="java/lang/String sintética: o valor é guardado como std::string." alt="" coords="155,104,219,129"/>
+<area shape="poly" id="edge3_Node000000_Node000003" title=" " alt="" coords="98,114,155,114,155,119,98,119"/>
+<area shape="rect" id="Node000004" href="$structJStringBuilder.html" title="java/lang/StringBuilder sintética usada na concatenação do javac." alt="" coords="132,153,243,179"/>
+<area shape="poly" id="edge4_Node000000_Node000004" title=" " alt="" coords="96,131,150,151,149,156,94,136"/>
+<area shape="rect" id="Node000005" href="$structObject.html" title="Instância de classe Java com seus campos de instância." alt="" coords="155,203,219,228"/>
+<area shape="poly" id="edge5_Node000000_Node000005" title=" " alt="" coords="71,137,100,163,133,188,156,200,154,205,131,192,96,167,67,141"/>
+</map>

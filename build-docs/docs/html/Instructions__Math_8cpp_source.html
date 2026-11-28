@@ -1,0 +1,523 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pt-BR">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>JVM - Software Básico UnB 2026/2: Código-Fonte de /root/unb/leitor-exibidor-bytecode/src/jvm/Instructions_Math.cpp</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="resize.js"></script>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">JVM - Software Básico UnB 2026/2<span id="projectnumber">&#160;0.1.0</span>
+   </div>
+   <div id="projectbrief">Leitor-exibidor de bytecode e interpretador JVM (C++11)</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Gerado por Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function() {
+  initMenu('',true,false,'search.php','Busca');
+  $(document).ready(function() { init_search(); });
+});
+/* @license-end */
+</script>
+<div id="main-nav"></div>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(document).ready(function() { init_codefold(0); });
+/* @license-end */
+</script>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(document).ready(function(){initNavTree('Instructions__Math_8cpp_source.html',''); initResizable(); });
+/* @license-end */
+</script>
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Carregando...</div>
+<div class="SRStatus" id="Searching">Procurando...</div>
+<div class="SRStatus" id="NoMatches">Nenhuma entrada encontrado</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Instructions_Math.cpp</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="Instructions__Math_8cpp.html">Ir para a documentação desse arquivo.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="preprocessor">#include &quot;<a class="code" href="Interpreter_8hpp.html">jvm/Interpreter.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span> </div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="preprocessor">#include &lt;cmath&gt;</span></div>
+<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="preprocessor">#include &lt;cstdint&gt;</span></div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span> </div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="comment">/*</span></div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span><span class="comment"> * Instructions_Math.cpp</span></div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="comment"> * Aritmética, shifts e operações bit a bit (int/long/float/double).</span></div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="comment"> *</span></div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="comment"> * Regras anti-UB (obrigatórias): overflow de int/long via aritmética</span></div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="comment"> * unsigned; idiv/irem por zero → ArithmeticException &quot;/ by zero&quot;;</span></div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="comment"> * MIN_VALUE / -1 = MIN_VALUE e MIN_VALUE % -1 = 0; shifts mascarados</span></div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="comment"> * (&amp; 31 / &amp; 63); fdiv/ddiv por zero NÃO lançam (Inf/NaN); frem/drem</span></div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="comment"> * usam std::fmod.</span></div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span><span class="comment"> */</span></div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span> </div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span><span class="keyword">namespace </span>{</div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span> </div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span>int32_t iadd32(int32_t a, int32_t b) {</div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span>    <span class="keywordflow">return</span> <span class="keyword">static_cast&lt;</span>int32_t<span class="keyword">&gt;</span>(<span class="keyword">static_cast&lt;</span>uint32_t<span class="keyword">&gt;</span>(a) + <span class="keyword">static_cast&lt;</span>uint32_t<span class="keyword">&gt;</span>(b));</div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span>}</div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span> </div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span>int32_t isub32(int32_t a, int32_t b) {</div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span>    <span class="keywordflow">return</span> <span class="keyword">static_cast&lt;</span>int32_t<span class="keyword">&gt;</span>(<span class="keyword">static_cast&lt;</span>uint32_t<span class="keyword">&gt;</span>(a) - <span class="keyword">static_cast&lt;</span>uint32_t<span class="keyword">&gt;</span>(b));</div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span>}</div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span> </div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span>int32_t imul32(int32_t a, int32_t b) {</div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span>    <span class="keywordflow">return</span> <span class="keyword">static_cast&lt;</span>int32_t<span class="keyword">&gt;</span>(<span class="keyword">static_cast&lt;</span>uint32_t<span class="keyword">&gt;</span>(a) * <span class="keyword">static_cast&lt;</span>uint32_t<span class="keyword">&gt;</span>(b));</div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span>}</div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span> </div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>int64_t ladd64(int64_t a, int64_t b) {</div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span>    <span class="keywordflow">return</span> <span class="keyword">static_cast&lt;</span>int64_t<span class="keyword">&gt;</span>(<span class="keyword">static_cast&lt;</span>uint64_t<span class="keyword">&gt;</span>(a) + <span class="keyword">static_cast&lt;</span>uint64_t<span class="keyword">&gt;</span>(b));</div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>}</div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span> </div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>int64_t lsub64(int64_t a, int64_t b) {</div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>    <span class="keywordflow">return</span> <span class="keyword">static_cast&lt;</span>int64_t<span class="keyword">&gt;</span>(<span class="keyword">static_cast&lt;</span>uint64_t<span class="keyword">&gt;</span>(a) - <span class="keyword">static_cast&lt;</span>uint64_t<span class="keyword">&gt;</span>(b));</div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>}</div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span> </div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>int64_t lmul64(int64_t a, int64_t b) {</div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>    <span class="keywordflow">return</span> <span class="keyword">static_cast&lt;</span>int64_t<span class="keyword">&gt;</span>(<span class="keyword">static_cast&lt;</span>uint64_t<span class="keyword">&gt;</span>(a) * <span class="keyword">static_cast&lt;</span>uint64_t<span class="keyword">&gt;</span>(b));</div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>}</div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span> </div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>} <span class="comment">// namespace</span></div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span> </div>
+<div class="foldopen" id="foldopen00058" data-start="{" data-end="}">
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno"><a class="line" href="classInterpreter.html#a37c67f2b8ca5c7a7eb624fd04fc6b06e">   58</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="classInterpreter.html#a37c67f2b8ca5c7a7eb624fd04fc6b06e">Interpreter::op_iadd</a>(<a class="code hl_struct" href="structFrame.html">Frame</a> &amp;f) {</div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>    <span class="keyword">const</span> int32_t v2 = f.<a class="code hl_function" href="structFrame.html#a28254a984aca17b364838f3ff43e879b">popInt</a>();</div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>    <span class="keyword">const</span> int32_t v1 = f.<a class="code hl_function" href="structFrame.html#a28254a984aca17b364838f3ff43e879b">popInt</a>();</div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>    f.<a class="code hl_function" href="structFrame.html#ab5a07d3ae27c716bd30f55034ca67d2f">pushInt</a>(iadd32(v1, v2));</div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>}</div>
+</div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span> </div>
+<div class="foldopen" id="foldopen00068" data-start="{" data-end="}">
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno"><a class="line" href="classInterpreter.html#ac81d9f36864c3c098173079933073157">   68</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="classInterpreter.html#ac81d9f36864c3c098173079933073157">Interpreter::op_ladd</a>(<a class="code hl_struct" href="structFrame.html">Frame</a> &amp;f) {</div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>    <span class="keyword">const</span> int64_t v2 = f.<a class="code hl_function" href="structFrame.html#ae2880c0257b4f5b80ad33d659bdfcdfe">popLong</a>();</div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>    <span class="keyword">const</span> int64_t v1 = f.<a class="code hl_function" href="structFrame.html#ae2880c0257b4f5b80ad33d659bdfcdfe">popLong</a>();</div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>    f.<a class="code hl_function" href="structFrame.html#ad8d46d006e88803e2d2f2467ada74396">pushLong</a>(ladd64(v1, v2));</div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>}</div>
+</div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span> </div>
+<div class="foldopen" id="foldopen00078" data-start="{" data-end="}">
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno"><a class="line" href="classInterpreter.html#a630b532611e385d844f1a4c47f5465a5">   78</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="classInterpreter.html#a630b532611e385d844f1a4c47f5465a5">Interpreter::op_fadd</a>(<a class="code hl_struct" href="structFrame.html">Frame</a> &amp;f) {</div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span>    <span class="keyword">const</span> <span class="keywordtype">float</span> v2 = f.<a class="code hl_function" href="structFrame.html#a3d2582af7cefcd86671ba28047685a1b">popFloat</a>();</div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span>    <span class="keyword">const</span> <span class="keywordtype">float</span> v1 = f.<a class="code hl_function" href="structFrame.html#a3d2582af7cefcd86671ba28047685a1b">popFloat</a>();</div>
+<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>    f.<a class="code hl_function" href="structFrame.html#a6053a2469c697ed7f8e366b858f1c848">pushFloat</a>(v1 + v2);</div>
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span>}</div>
+</div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span> </div>
+<div class="foldopen" id="foldopen00088" data-start="{" data-end="}">
+<div class="line"><a id="l00088" name="l00088"></a><span class="lineno"><a class="line" href="classInterpreter.html#a2d4f5003be8ce354d769ce1571def4e5">   88</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="classInterpreter.html#a2d4f5003be8ce354d769ce1571def4e5">Interpreter::op_dadd</a>(<a class="code hl_struct" href="structFrame.html">Frame</a> &amp;f) {</div>
+<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span>    <span class="keyword">const</span> <span class="keywordtype">double</span> v2 = f.<a class="code hl_function" href="structFrame.html#a956aeba18920550de89795950613f993">popDouble</a>();</div>
+<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span>    <span class="keyword">const</span> <span class="keywordtype">double</span> v1 = f.<a class="code hl_function" href="structFrame.html#a956aeba18920550de89795950613f993">popDouble</a>();</div>
+<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span>    f.<a class="code hl_function" href="structFrame.html#a4e9d433944d6b3fa6590ace264f424fe">pushDouble</a>(v1 + v2);</div>
+<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span>}</div>
+</div>
+<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span> </div>
+<div class="foldopen" id="foldopen00098" data-start="{" data-end="}">
+<div class="line"><a id="l00098" name="l00098"></a><span class="lineno"><a class="line" href="classInterpreter.html#a895ca551b62159276f62e1ff0dc73fff">   98</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="classInterpreter.html#a895ca551b62159276f62e1ff0dc73fff">Interpreter::op_isub</a>(<a class="code hl_struct" href="structFrame.html">Frame</a> &amp;f) {</div>
+<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span>    <span class="keyword">const</span> int32_t v2 = f.<a class="code hl_function" href="structFrame.html#a28254a984aca17b364838f3ff43e879b">popInt</a>();</div>
+<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span>    <span class="keyword">const</span> int32_t v1 = f.<a class="code hl_function" href="structFrame.html#a28254a984aca17b364838f3ff43e879b">popInt</a>();</div>
+<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span>    f.<a class="code hl_function" href="structFrame.html#ab5a07d3ae27c716bd30f55034ca67d2f">pushInt</a>(isub32(v1, v2));</div>
+<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span>}</div>
+</div>
+<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span> </div>
+<div class="foldopen" id="foldopen00108" data-start="{" data-end="}">
+<div class="line"><a id="l00108" name="l00108"></a><span class="lineno"><a class="line" href="classInterpreter.html#af8c491154eda7793b1b8a150dc9ab566">  108</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="classInterpreter.html#af8c491154eda7793b1b8a150dc9ab566">Interpreter::op_lsub</a>(<a class="code hl_struct" href="structFrame.html">Frame</a> &amp;f) {</div>
+<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span>    <span class="keyword">const</span> int64_t v2 = f.<a class="code hl_function" href="structFrame.html#ae2880c0257b4f5b80ad33d659bdfcdfe">popLong</a>();</div>
+<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span>    <span class="keyword">const</span> int64_t v1 = f.<a class="code hl_function" href="structFrame.html#ae2880c0257b4f5b80ad33d659bdfcdfe">popLong</a>();</div>
+<div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span>    f.<a class="code hl_function" href="structFrame.html#ad8d46d006e88803e2d2f2467ada74396">pushLong</a>(lsub64(v1, v2));</div>
+<div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span>}</div>
+</div>
+<div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span> </div>
+<div class="foldopen" id="foldopen00118" data-start="{" data-end="}">
+<div class="line"><a id="l00118" name="l00118"></a><span class="lineno"><a class="line" href="classInterpreter.html#acb693c559bc773ffd82b627e71b18dc3">  118</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="classInterpreter.html#acb693c559bc773ffd82b627e71b18dc3">Interpreter::op_fsub</a>(<a class="code hl_struct" href="structFrame.html">Frame</a> &amp;f) {</div>
+<div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span>    <span class="keyword">const</span> <span class="keywordtype">float</span> v2 = f.<a class="code hl_function" href="structFrame.html#a3d2582af7cefcd86671ba28047685a1b">popFloat</a>();</div>
+<div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span>    <span class="keyword">const</span> <span class="keywordtype">float</span> v1 = f.<a class="code hl_function" href="structFrame.html#a3d2582af7cefcd86671ba28047685a1b">popFloat</a>();</div>
+<div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span>    f.<a class="code hl_function" href="structFrame.html#a6053a2469c697ed7f8e366b858f1c848">pushFloat</a>(v1 - v2);</div>
+<div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span>}</div>
+</div>
+<div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span> </div>
+<div class="foldopen" id="foldopen00128" data-start="{" data-end="}">
+<div class="line"><a id="l00128" name="l00128"></a><span class="lineno"><a class="line" href="classInterpreter.html#a16f12684eaa15afdbe0fcb33de898e79">  128</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="classInterpreter.html#a16f12684eaa15afdbe0fcb33de898e79">Interpreter::op_dsub</a>(<a class="code hl_struct" href="structFrame.html">Frame</a> &amp;f) {</div>
+<div class="line"><a id="l00129" name="l00129"></a><span class="lineno">  129</span>    <span class="keyword">const</span> <span class="keywordtype">double</span> v2 = f.<a class="code hl_function" href="structFrame.html#a956aeba18920550de89795950613f993">popDouble</a>();</div>
+<div class="line"><a id="l00130" name="l00130"></a><span class="lineno">  130</span>    <span class="keyword">const</span> <span class="keywordtype">double</span> v1 = f.<a class="code hl_function" href="structFrame.html#a956aeba18920550de89795950613f993">popDouble</a>();</div>
+<div class="line"><a id="l00131" name="l00131"></a><span class="lineno">  131</span>    f.<a class="code hl_function" href="structFrame.html#a4e9d433944d6b3fa6590ace264f424fe">pushDouble</a>(v1 - v2);</div>
+<div class="line"><a id="l00132" name="l00132"></a><span class="lineno">  132</span>}</div>
+</div>
+<div class="line"><a id="l00133" name="l00133"></a><span class="lineno">  133</span> </div>
+<div class="foldopen" id="foldopen00138" data-start="{" data-end="}">
+<div class="line"><a id="l00138" name="l00138"></a><span class="lineno"><a class="line" href="classInterpreter.html#a3ca1f899054ab8ffce9999b30b627913">  138</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="classInterpreter.html#a3ca1f899054ab8ffce9999b30b627913">Interpreter::op_imul</a>(<a class="code hl_struct" href="structFrame.html">Frame</a> &amp;f) {</div>
+<div class="line"><a id="l00139" name="l00139"></a><span class="lineno">  139</span>    <span class="keyword">const</span> int32_t v2 = f.<a class="code hl_function" href="structFrame.html#a28254a984aca17b364838f3ff43e879b">popInt</a>();</div>
+<div class="line"><a id="l00140" name="l00140"></a><span class="lineno">  140</span>    <span class="keyword">const</span> int32_t v1 = f.<a class="code hl_function" href="structFrame.html#a28254a984aca17b364838f3ff43e879b">popInt</a>();</div>
+<div class="line"><a id="l00141" name="l00141"></a><span class="lineno">  141</span>    f.<a class="code hl_function" href="structFrame.html#ab5a07d3ae27c716bd30f55034ca67d2f">pushInt</a>(imul32(v1, v2));</div>
+<div class="line"><a id="l00142" name="l00142"></a><span class="lineno">  142</span>}</div>
+</div>
+<div class="line"><a id="l00143" name="l00143"></a><span class="lineno">  143</span> </div>
+<div class="foldopen" id="foldopen00148" data-start="{" data-end="}">
+<div class="line"><a id="l00148" name="l00148"></a><span class="lineno"><a class="line" href="classInterpreter.html#af508a18310a7af66a7654798bb962b4a">  148</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="classInterpreter.html#af508a18310a7af66a7654798bb962b4a">Interpreter::op_lmul</a>(<a class="code hl_struct" href="structFrame.html">Frame</a> &amp;f) {</div>
+<div class="line"><a id="l00149" name="l00149"></a><span class="lineno">  149</span>    <span class="keyword">const</span> int64_t v2 = f.<a class="code hl_function" href="structFrame.html#ae2880c0257b4f5b80ad33d659bdfcdfe">popLong</a>();</div>
+<div class="line"><a id="l00150" name="l00150"></a><span class="lineno">  150</span>    <span class="keyword">const</span> int64_t v1 = f.<a class="code hl_function" href="structFrame.html#ae2880c0257b4f5b80ad33d659bdfcdfe">popLong</a>();</div>
+<div class="line"><a id="l00151" name="l00151"></a><span class="lineno">  151</span>    f.<a class="code hl_function" href="structFrame.html#ad8d46d006e88803e2d2f2467ada74396">pushLong</a>(lmul64(v1, v2));</div>
+<div class="line"><a id="l00152" name="l00152"></a><span class="lineno">  152</span>}</div>
+</div>
+<div class="line"><a id="l00153" name="l00153"></a><span class="lineno">  153</span> </div>
+<div class="foldopen" id="foldopen00158" data-start="{" data-end="}">
+<div class="line"><a id="l00158" name="l00158"></a><span class="lineno"><a class="line" href="classInterpreter.html#a44cd12631069f29a4576ae04909f712e">  158</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="classInterpreter.html#a44cd12631069f29a4576ae04909f712e">Interpreter::op_fmul</a>(<a class="code hl_struct" href="structFrame.html">Frame</a> &amp;f) {</div>
+<div class="line"><a id="l00159" name="l00159"></a><span class="lineno">  159</span>    <span class="keyword">const</span> <span class="keywordtype">float</span> v2 = f.<a class="code hl_function" href="structFrame.html#a3d2582af7cefcd86671ba28047685a1b">popFloat</a>();</div>
+<div class="line"><a id="l00160" name="l00160"></a><span class="lineno">  160</span>    <span class="keyword">const</span> <span class="keywordtype">float</span> v1 = f.<a class="code hl_function" href="structFrame.html#a3d2582af7cefcd86671ba28047685a1b">popFloat</a>();</div>
+<div class="line"><a id="l00161" name="l00161"></a><span class="lineno">  161</span>    f.<a class="code hl_function" href="structFrame.html#a6053a2469c697ed7f8e366b858f1c848">pushFloat</a>(v1 * v2);</div>
+<div class="line"><a id="l00162" name="l00162"></a><span class="lineno">  162</span>}</div>
+</div>
+<div class="line"><a id="l00163" name="l00163"></a><span class="lineno">  163</span> </div>
+<div class="foldopen" id="foldopen00168" data-start="{" data-end="}">
+<div class="line"><a id="l00168" name="l00168"></a><span class="lineno"><a class="line" href="classInterpreter.html#ad0fdf9c023b4e630418196270afe9da5">  168</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="classInterpreter.html#ad0fdf9c023b4e630418196270afe9da5">Interpreter::op_dmul</a>(<a class="code hl_struct" href="structFrame.html">Frame</a> &amp;f) {</div>
+<div class="line"><a id="l00169" name="l00169"></a><span class="lineno">  169</span>    <span class="keyword">const</span> <span class="keywordtype">double</span> v2 = f.<a class="code hl_function" href="structFrame.html#a956aeba18920550de89795950613f993">popDouble</a>();</div>
+<div class="line"><a id="l00170" name="l00170"></a><span class="lineno">  170</span>    <span class="keyword">const</span> <span class="keywordtype">double</span> v1 = f.<a class="code hl_function" href="structFrame.html#a956aeba18920550de89795950613f993">popDouble</a>();</div>
+<div class="line"><a id="l00171" name="l00171"></a><span class="lineno">  171</span>    f.<a class="code hl_function" href="structFrame.html#a4e9d433944d6b3fa6590ace264f424fe">pushDouble</a>(v1 * v2);</div>
+<div class="line"><a id="l00172" name="l00172"></a><span class="lineno">  172</span>}</div>
+</div>
+<div class="line"><a id="l00173" name="l00173"></a><span class="lineno">  173</span> </div>
+<div class="foldopen" id="foldopen00180" data-start="{" data-end="}">
+<div class="line"><a id="l00180" name="l00180"></a><span class="lineno"><a class="line" href="classInterpreter.html#ae7d89af2868ecb217825459d6b8e97a3">  180</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="classInterpreter.html#ae7d89af2868ecb217825459d6b8e97a3">Interpreter::op_idiv</a>(<a class="code hl_struct" href="structFrame.html">Frame</a> &amp;f) {</div>
+<div class="line"><a id="l00181" name="l00181"></a><span class="lineno">  181</span>    <span class="keyword">const</span> int32_t v2 = f.<a class="code hl_function" href="structFrame.html#a28254a984aca17b364838f3ff43e879b">popInt</a>();</div>
+<div class="line"><a id="l00182" name="l00182"></a><span class="lineno">  182</span>    <span class="keyword">const</span> int32_t v1 = f.<a class="code hl_function" href="structFrame.html#a28254a984aca17b364838f3ff43e879b">popInt</a>();</div>
+<div class="line"><a id="l00183" name="l00183"></a><span class="lineno">  183</span>    <span class="keywordflow">if</span> (v2 == 0) {</div>
+<div class="line"><a id="l00184" name="l00184"></a><span class="lineno">  184</span>        <a class="code hl_function" href="classInterpreter.html#a8ef12531e25dbe016fe647e0f5d0f10c">throwJava</a>(<span class="stringliteral">&quot;java/lang/ArithmeticException&quot;</span>, <span class="stringliteral">&quot;/ by zero&quot;</span>);</div>
+<div class="line"><a id="l00185" name="l00185"></a><span class="lineno">  185</span>        <span class="keywordflow">return</span>;</div>
+<div class="line"><a id="l00186" name="l00186"></a><span class="lineno">  186</span>    }</div>
+<div class="line"><a id="l00187" name="l00187"></a><span class="lineno">  187</span>    <span class="keywordflow">if</span> (v1 == INT32_MIN &amp;&amp; v2 == -1) {</div>
+<div class="line"><a id="l00188" name="l00188"></a><span class="lineno">  188</span>        f.<a class="code hl_function" href="structFrame.html#ab5a07d3ae27c716bd30f55034ca67d2f">pushInt</a>(INT32_MIN);</div>
+<div class="line"><a id="l00189" name="l00189"></a><span class="lineno">  189</span>        <span class="keywordflow">return</span>;</div>
+<div class="line"><a id="l00190" name="l00190"></a><span class="lineno">  190</span>    }</div>
+<div class="line"><a id="l00191" name="l00191"></a><span class="lineno">  191</span>    f.<a class="code hl_function" href="structFrame.html#ab5a07d3ae27c716bd30f55034ca67d2f">pushInt</a>(v1 / v2);</div>
+<div class="line"><a id="l00192" name="l00192"></a><span class="lineno">  192</span>}</div>
+</div>
+<div class="line"><a id="l00193" name="l00193"></a><span class="lineno">  193</span> </div>
+<div class="foldopen" id="foldopen00198" data-start="{" data-end="}">
+<div class="line"><a id="l00198" name="l00198"></a><span class="lineno"><a class="line" href="classInterpreter.html#a8ef00a0402e8f8140961ee0372f7a9be">  198</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="classInterpreter.html#a8ef00a0402e8f8140961ee0372f7a9be">Interpreter::op_ldiv</a>(<a class="code hl_struct" href="structFrame.html">Frame</a> &amp;f) {</div>
+<div class="line"><a id="l00199" name="l00199"></a><span class="lineno">  199</span>    <span class="keyword">const</span> int64_t v2 = f.<a class="code hl_function" href="structFrame.html#ae2880c0257b4f5b80ad33d659bdfcdfe">popLong</a>();</div>
+<div class="line"><a id="l00200" name="l00200"></a><span class="lineno">  200</span>    <span class="keyword">const</span> int64_t v1 = f.<a class="code hl_function" href="structFrame.html#ae2880c0257b4f5b80ad33d659bdfcdfe">popLong</a>();</div>
+<div class="line"><a id="l00201" name="l00201"></a><span class="lineno">  201</span>    <span class="keywordflow">if</span> (v2 == 0) {</div>
+<div class="line"><a id="l00202" name="l00202"></a><span class="lineno">  202</span>        <a class="code hl_function" href="classInterpreter.html#a8ef12531e25dbe016fe647e0f5d0f10c">throwJava</a>(<span class="stringliteral">&quot;java/lang/ArithmeticException&quot;</span>, <span class="stringliteral">&quot;/ by zero&quot;</span>);</div>
+<div class="line"><a id="l00203" name="l00203"></a><span class="lineno">  203</span>        <span class="keywordflow">return</span>;</div>
+<div class="line"><a id="l00204" name="l00204"></a><span class="lineno">  204</span>    }</div>
+<div class="line"><a id="l00205" name="l00205"></a><span class="lineno">  205</span>    <span class="keywordflow">if</span> (v1 == INT64_MIN &amp;&amp; v2 == -1) {</div>
+<div class="line"><a id="l00206" name="l00206"></a><span class="lineno">  206</span>        f.<a class="code hl_function" href="structFrame.html#ad8d46d006e88803e2d2f2467ada74396">pushLong</a>(INT64_MIN);</div>
+<div class="line"><a id="l00207" name="l00207"></a><span class="lineno">  207</span>        <span class="keywordflow">return</span>;</div>
+<div class="line"><a id="l00208" name="l00208"></a><span class="lineno">  208</span>    }</div>
+<div class="line"><a id="l00209" name="l00209"></a><span class="lineno">  209</span>    f.<a class="code hl_function" href="structFrame.html#ad8d46d006e88803e2d2f2467ada74396">pushLong</a>(v1 / v2);</div>
+<div class="line"><a id="l00210" name="l00210"></a><span class="lineno">  210</span>}</div>
+</div>
+<div class="line"><a id="l00211" name="l00211"></a><span class="lineno">  211</span> </div>
+<div class="foldopen" id="foldopen00216" data-start="{" data-end="}">
+<div class="line"><a id="l00216" name="l00216"></a><span class="lineno"><a class="line" href="classInterpreter.html#a579ef5d93bbb70c167a1262f61934615">  216</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="classInterpreter.html#a579ef5d93bbb70c167a1262f61934615">Interpreter::op_fdiv</a>(<a class="code hl_struct" href="structFrame.html">Frame</a> &amp;f) {</div>
+<div class="line"><a id="l00217" name="l00217"></a><span class="lineno">  217</span>    <span class="keyword">const</span> <span class="keywordtype">float</span> v2 = f.<a class="code hl_function" href="structFrame.html#a3d2582af7cefcd86671ba28047685a1b">popFloat</a>();</div>
+<div class="line"><a id="l00218" name="l00218"></a><span class="lineno">  218</span>    <span class="keyword">const</span> <span class="keywordtype">float</span> v1 = f.<a class="code hl_function" href="structFrame.html#a3d2582af7cefcd86671ba28047685a1b">popFloat</a>();</div>
+<div class="line"><a id="l00219" name="l00219"></a><span class="lineno">  219</span>    f.<a class="code hl_function" href="structFrame.html#a6053a2469c697ed7f8e366b858f1c848">pushFloat</a>(v1 / v2);</div>
+<div class="line"><a id="l00220" name="l00220"></a><span class="lineno">  220</span>}</div>
+</div>
+<div class="line"><a id="l00221" name="l00221"></a><span class="lineno">  221</span> </div>
+<div class="foldopen" id="foldopen00226" data-start="{" data-end="}">
+<div class="line"><a id="l00226" name="l00226"></a><span class="lineno"><a class="line" href="classInterpreter.html#a4835a8b08f65affecb5df46b48554dc2">  226</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="classInterpreter.html#a4835a8b08f65affecb5df46b48554dc2">Interpreter::op_ddiv</a>(<a class="code hl_struct" href="structFrame.html">Frame</a> &amp;f) {</div>
+<div class="line"><a id="l00227" name="l00227"></a><span class="lineno">  227</span>    <span class="keyword">const</span> <span class="keywordtype">double</span> v2 = f.<a class="code hl_function" href="structFrame.html#a956aeba18920550de89795950613f993">popDouble</a>();</div>
+<div class="line"><a id="l00228" name="l00228"></a><span class="lineno">  228</span>    <span class="keyword">const</span> <span class="keywordtype">double</span> v1 = f.<a class="code hl_function" href="structFrame.html#a956aeba18920550de89795950613f993">popDouble</a>();</div>
+<div class="line"><a id="l00229" name="l00229"></a><span class="lineno">  229</span>    f.<a class="code hl_function" href="structFrame.html#a4e9d433944d6b3fa6590ace264f424fe">pushDouble</a>(v1 / v2);</div>
+<div class="line"><a id="l00230" name="l00230"></a><span class="lineno">  230</span>}</div>
+</div>
+<div class="line"><a id="l00231" name="l00231"></a><span class="lineno">  231</span> </div>
+<div class="foldopen" id="foldopen00238" data-start="{" data-end="}">
+<div class="line"><a id="l00238" name="l00238"></a><span class="lineno"><a class="line" href="classInterpreter.html#adb255ad688b43bb771b3831cf8e8e3d4">  238</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="classInterpreter.html#adb255ad688b43bb771b3831cf8e8e3d4">Interpreter::op_irem</a>(<a class="code hl_struct" href="structFrame.html">Frame</a> &amp;f) {</div>
+<div class="line"><a id="l00239" name="l00239"></a><span class="lineno">  239</span>    <span class="keyword">const</span> int32_t v2 = f.<a class="code hl_function" href="structFrame.html#a28254a984aca17b364838f3ff43e879b">popInt</a>();</div>
+<div class="line"><a id="l00240" name="l00240"></a><span class="lineno">  240</span>    <span class="keyword">const</span> int32_t v1 = f.<a class="code hl_function" href="structFrame.html#a28254a984aca17b364838f3ff43e879b">popInt</a>();</div>
+<div class="line"><a id="l00241" name="l00241"></a><span class="lineno">  241</span>    <span class="keywordflow">if</span> (v2 == 0) {</div>
+<div class="line"><a id="l00242" name="l00242"></a><span class="lineno">  242</span>        <a class="code hl_function" href="classInterpreter.html#a8ef12531e25dbe016fe647e0f5d0f10c">throwJava</a>(<span class="stringliteral">&quot;java/lang/ArithmeticException&quot;</span>, <span class="stringliteral">&quot;/ by zero&quot;</span>);</div>
+<div class="line"><a id="l00243" name="l00243"></a><span class="lineno">  243</span>        <span class="keywordflow">return</span>;</div>
+<div class="line"><a id="l00244" name="l00244"></a><span class="lineno">  244</span>    }</div>
+<div class="line"><a id="l00245" name="l00245"></a><span class="lineno">  245</span>    <span class="keywordflow">if</span> (v1 == INT32_MIN &amp;&amp; v2 == -1) {</div>
+<div class="line"><a id="l00246" name="l00246"></a><span class="lineno">  246</span>        f.<a class="code hl_function" href="structFrame.html#ab5a07d3ae27c716bd30f55034ca67d2f">pushInt</a>(0);</div>
+<div class="line"><a id="l00247" name="l00247"></a><span class="lineno">  247</span>        <span class="keywordflow">return</span>;</div>
+<div class="line"><a id="l00248" name="l00248"></a><span class="lineno">  248</span>    }</div>
+<div class="line"><a id="l00249" name="l00249"></a><span class="lineno">  249</span>    f.<a class="code hl_function" href="structFrame.html#ab5a07d3ae27c716bd30f55034ca67d2f">pushInt</a>(v1 % v2);</div>
+<div class="line"><a id="l00250" name="l00250"></a><span class="lineno">  250</span>}</div>
+</div>
+<div class="line"><a id="l00251" name="l00251"></a><span class="lineno">  251</span> </div>
+<div class="foldopen" id="foldopen00256" data-start="{" data-end="}">
+<div class="line"><a id="l00256" name="l00256"></a><span class="lineno"><a class="line" href="classInterpreter.html#a39c551a667ad79925386a273bfbac4e8">  256</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="classInterpreter.html#a39c551a667ad79925386a273bfbac4e8">Interpreter::op_lrem</a>(<a class="code hl_struct" href="structFrame.html">Frame</a> &amp;f) {</div>
+<div class="line"><a id="l00257" name="l00257"></a><span class="lineno">  257</span>    <span class="keyword">const</span> int64_t v2 = f.<a class="code hl_function" href="structFrame.html#ae2880c0257b4f5b80ad33d659bdfcdfe">popLong</a>();</div>
+<div class="line"><a id="l00258" name="l00258"></a><span class="lineno">  258</span>    <span class="keyword">const</span> int64_t v1 = f.<a class="code hl_function" href="structFrame.html#ae2880c0257b4f5b80ad33d659bdfcdfe">popLong</a>();</div>
+<div class="line"><a id="l00259" name="l00259"></a><span class="lineno">  259</span>    <span class="keywordflow">if</span> (v2 == 0) {</div>
+<div class="line"><a id="l00260" name="l00260"></a><span class="lineno">  260</span>        <a class="code hl_function" href="classInterpreter.html#a8ef12531e25dbe016fe647e0f5d0f10c">throwJava</a>(<span class="stringliteral">&quot;java/lang/ArithmeticException&quot;</span>, <span class="stringliteral">&quot;/ by zero&quot;</span>);</div>
+<div class="line"><a id="l00261" name="l00261"></a><span class="lineno">  261</span>        <span class="keywordflow">return</span>;</div>
+<div class="line"><a id="l00262" name="l00262"></a><span class="lineno">  262</span>    }</div>
+<div class="line"><a id="l00263" name="l00263"></a><span class="lineno">  263</span>    <span class="keywordflow">if</span> (v1 == INT64_MIN &amp;&amp; v2 == -1) {</div>
+<div class="line"><a id="l00264" name="l00264"></a><span class="lineno">  264</span>        f.<a class="code hl_function" href="structFrame.html#ad8d46d006e88803e2d2f2467ada74396">pushLong</a>(0);</div>
+<div class="line"><a id="l00265" name="l00265"></a><span class="lineno">  265</span>        <span class="keywordflow">return</span>;</div>
+<div class="line"><a id="l00266" name="l00266"></a><span class="lineno">  266</span>    }</div>
+<div class="line"><a id="l00267" name="l00267"></a><span class="lineno">  267</span>    f.<a class="code hl_function" href="structFrame.html#ad8d46d006e88803e2d2f2467ada74396">pushLong</a>(v1 % v2);</div>
+<div class="line"><a id="l00268" name="l00268"></a><span class="lineno">  268</span>}</div>
+</div>
+<div class="line"><a id="l00269" name="l00269"></a><span class="lineno">  269</span> </div>
+<div class="foldopen" id="foldopen00274" data-start="{" data-end="}">
+<div class="line"><a id="l00274" name="l00274"></a><span class="lineno"><a class="line" href="classInterpreter.html#a17dee9d8a2698fc7b9334ccd701b12a2">  274</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="classInterpreter.html#a17dee9d8a2698fc7b9334ccd701b12a2">Interpreter::op_frem</a>(<a class="code hl_struct" href="structFrame.html">Frame</a> &amp;f) {</div>
+<div class="line"><a id="l00275" name="l00275"></a><span class="lineno">  275</span>    <span class="keyword">const</span> <span class="keywordtype">float</span> v2 = f.<a class="code hl_function" href="structFrame.html#a3d2582af7cefcd86671ba28047685a1b">popFloat</a>();</div>
+<div class="line"><a id="l00276" name="l00276"></a><span class="lineno">  276</span>    <span class="keyword">const</span> <span class="keywordtype">float</span> v1 = f.<a class="code hl_function" href="structFrame.html#a3d2582af7cefcd86671ba28047685a1b">popFloat</a>();</div>
+<div class="line"><a id="l00277" name="l00277"></a><span class="lineno">  277</span>    f.<a class="code hl_function" href="structFrame.html#a6053a2469c697ed7f8e366b858f1c848">pushFloat</a>(std::fmod(v1, v2));</div>
+<div class="line"><a id="l00278" name="l00278"></a><span class="lineno">  278</span>}</div>
+</div>
+<div class="line"><a id="l00279" name="l00279"></a><span class="lineno">  279</span> </div>
+<div class="foldopen" id="foldopen00284" data-start="{" data-end="}">
+<div class="line"><a id="l00284" name="l00284"></a><span class="lineno"><a class="line" href="classInterpreter.html#aacd7d5e6564742b7dcac0602931f7e70">  284</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="classInterpreter.html#aacd7d5e6564742b7dcac0602931f7e70">Interpreter::op_drem</a>(<a class="code hl_struct" href="structFrame.html">Frame</a> &amp;f) {</div>
+<div class="line"><a id="l00285" name="l00285"></a><span class="lineno">  285</span>    <span class="keyword">const</span> <span class="keywordtype">double</span> v2 = f.<a class="code hl_function" href="structFrame.html#a956aeba18920550de89795950613f993">popDouble</a>();</div>
+<div class="line"><a id="l00286" name="l00286"></a><span class="lineno">  286</span>    <span class="keyword">const</span> <span class="keywordtype">double</span> v1 = f.<a class="code hl_function" href="structFrame.html#a956aeba18920550de89795950613f993">popDouble</a>();</div>
+<div class="line"><a id="l00287" name="l00287"></a><span class="lineno">  287</span>    f.<a class="code hl_function" href="structFrame.html#a4e9d433944d6b3fa6590ace264f424fe">pushDouble</a>(std::fmod(v1, v2));</div>
+<div class="line"><a id="l00288" name="l00288"></a><span class="lineno">  288</span>}</div>
+</div>
+<div class="line"><a id="l00289" name="l00289"></a><span class="lineno">  289</span> </div>
+<div class="foldopen" id="foldopen00294" data-start="{" data-end="}">
+<div class="line"><a id="l00294" name="l00294"></a><span class="lineno"><a class="line" href="classInterpreter.html#a6031a1bbd50d4cef437a99b6f78a80d1">  294</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="classInterpreter.html#a6031a1bbd50d4cef437a99b6f78a80d1">Interpreter::op_ineg</a>(<a class="code hl_struct" href="structFrame.html">Frame</a> &amp;f) {</div>
+<div class="line"><a id="l00295" name="l00295"></a><span class="lineno">  295</span>    <span class="keyword">const</span> int32_t v = f.<a class="code hl_function" href="structFrame.html#a28254a984aca17b364838f3ff43e879b">popInt</a>();</div>
+<div class="line"><a id="l00296" name="l00296"></a><span class="lineno">  296</span>    f.<a class="code hl_function" href="structFrame.html#ab5a07d3ae27c716bd30f55034ca67d2f">pushInt</a>(<span class="keyword">static_cast&lt;</span>int32_t<span class="keyword">&gt;</span>(0u - <span class="keyword">static_cast&lt;</span>uint32_t<span class="keyword">&gt;</span>(v)));</div>
+<div class="line"><a id="l00297" name="l00297"></a><span class="lineno">  297</span>}</div>
+</div>
+<div class="line"><a id="l00298" name="l00298"></a><span class="lineno">  298</span> </div>
+<div class="foldopen" id="foldopen00303" data-start="{" data-end="}">
+<div class="line"><a id="l00303" name="l00303"></a><span class="lineno"><a class="line" href="classInterpreter.html#a263b56b6a6758a620ed7ea2eb4491374">  303</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="classInterpreter.html#a263b56b6a6758a620ed7ea2eb4491374">Interpreter::op_lneg</a>(<a class="code hl_struct" href="structFrame.html">Frame</a> &amp;f) {</div>
+<div class="line"><a id="l00304" name="l00304"></a><span class="lineno">  304</span>    <span class="keyword">const</span> int64_t v = f.<a class="code hl_function" href="structFrame.html#ae2880c0257b4f5b80ad33d659bdfcdfe">popLong</a>();</div>
+<div class="line"><a id="l00305" name="l00305"></a><span class="lineno">  305</span>    f.<a class="code hl_function" href="structFrame.html#ad8d46d006e88803e2d2f2467ada74396">pushLong</a>(<span class="keyword">static_cast&lt;</span>int64_t<span class="keyword">&gt;</span>(0ull - <span class="keyword">static_cast&lt;</span>uint64_t<span class="keyword">&gt;</span>(v)));</div>
+<div class="line"><a id="l00306" name="l00306"></a><span class="lineno">  306</span>}</div>
+</div>
+<div class="line"><a id="l00307" name="l00307"></a><span class="lineno">  307</span> </div>
+<div class="foldopen" id="foldopen00312" data-start="{" data-end="}">
+<div class="line"><a id="l00312" name="l00312"></a><span class="lineno"><a class="line" href="classInterpreter.html#afaf824794e485d6d3ac9d9d238a9fb84">  312</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="classInterpreter.html#afaf824794e485d6d3ac9d9d238a9fb84">Interpreter::op_fneg</a>(<a class="code hl_struct" href="structFrame.html">Frame</a> &amp;f) {</div>
+<div class="line"><a id="l00313" name="l00313"></a><span class="lineno">  313</span>    f.<a class="code hl_function" href="structFrame.html#a6053a2469c697ed7f8e366b858f1c848">pushFloat</a>(-f.<a class="code hl_function" href="structFrame.html#a3d2582af7cefcd86671ba28047685a1b">popFloat</a>());</div>
+<div class="line"><a id="l00314" name="l00314"></a><span class="lineno">  314</span>}</div>
+</div>
+<div class="line"><a id="l00315" name="l00315"></a><span class="lineno">  315</span> </div>
+<div class="foldopen" id="foldopen00320" data-start="{" data-end="}">
+<div class="line"><a id="l00320" name="l00320"></a><span class="lineno"><a class="line" href="classInterpreter.html#a06644aa0b74e7a6ebcc07130822c50a9">  320</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="classInterpreter.html#a06644aa0b74e7a6ebcc07130822c50a9">Interpreter::op_dneg</a>(<a class="code hl_struct" href="structFrame.html">Frame</a> &amp;f) {</div>
+<div class="line"><a id="l00321" name="l00321"></a><span class="lineno">  321</span>    f.<a class="code hl_function" href="structFrame.html#a4e9d433944d6b3fa6590ace264f424fe">pushDouble</a>(-f.<a class="code hl_function" href="structFrame.html#a956aeba18920550de89795950613f993">popDouble</a>());</div>
+<div class="line"><a id="l00322" name="l00322"></a><span class="lineno">  322</span>}</div>
+</div>
+<div class="line"><a id="l00323" name="l00323"></a><span class="lineno">  323</span> </div>
+<div class="foldopen" id="foldopen00328" data-start="{" data-end="}">
+<div class="line"><a id="l00328" name="l00328"></a><span class="lineno"><a class="line" href="classInterpreter.html#a356b18751974e01ba3ad28a2155818bc">  328</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="classInterpreter.html#a356b18751974e01ba3ad28a2155818bc">Interpreter::op_ishl</a>(<a class="code hl_struct" href="structFrame.html">Frame</a> &amp;f) {</div>
+<div class="line"><a id="l00329" name="l00329"></a><span class="lineno">  329</span>    <span class="keyword">const</span> int32_t s = f.<a class="code hl_function" href="structFrame.html#a28254a984aca17b364838f3ff43e879b">popInt</a>();</div>
+<div class="line"><a id="l00330" name="l00330"></a><span class="lineno">  330</span>    <span class="keyword">const</span> uint32_t a = <span class="keyword">static_cast&lt;</span>uint32_t<span class="keyword">&gt;</span>(f.<a class="code hl_function" href="structFrame.html#a28254a984aca17b364838f3ff43e879b">popInt</a>());</div>
+<div class="line"><a id="l00331" name="l00331"></a><span class="lineno">  331</span>    f.<a class="code hl_function" href="structFrame.html#ab5a07d3ae27c716bd30f55034ca67d2f">pushInt</a>(<span class="keyword">static_cast&lt;</span>int32_t<span class="keyword">&gt;</span>(a &lt;&lt; (s &amp; 31)));</div>
+<div class="line"><a id="l00332" name="l00332"></a><span class="lineno">  332</span>}</div>
+</div>
+<div class="line"><a id="l00333" name="l00333"></a><span class="lineno">  333</span> </div>
+<div class="foldopen" id="foldopen00338" data-start="{" data-end="}">
+<div class="line"><a id="l00338" name="l00338"></a><span class="lineno"><a class="line" href="classInterpreter.html#ad1bbb9620e4be6b72125ca2b84cf11b9">  338</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="classInterpreter.html#ad1bbb9620e4be6b72125ca2b84cf11b9">Interpreter::op_lshl</a>(<a class="code hl_struct" href="structFrame.html">Frame</a> &amp;f) {</div>
+<div class="line"><a id="l00339" name="l00339"></a><span class="lineno">  339</span>    <span class="keyword">const</span> int32_t s = f.<a class="code hl_function" href="structFrame.html#a28254a984aca17b364838f3ff43e879b">popInt</a>();</div>
+<div class="line"><a id="l00340" name="l00340"></a><span class="lineno">  340</span>    <span class="keyword">const</span> uint64_t a = <span class="keyword">static_cast&lt;</span>uint64_t<span class="keyword">&gt;</span>(f.<a class="code hl_function" href="structFrame.html#ae2880c0257b4f5b80ad33d659bdfcdfe">popLong</a>());</div>
+<div class="line"><a id="l00341" name="l00341"></a><span class="lineno">  341</span>    f.<a class="code hl_function" href="structFrame.html#ad8d46d006e88803e2d2f2467ada74396">pushLong</a>(<span class="keyword">static_cast&lt;</span>int64_t<span class="keyword">&gt;</span>(a &lt;&lt; (s &amp; 63)));</div>
+<div class="line"><a id="l00342" name="l00342"></a><span class="lineno">  342</span>}</div>
+</div>
+<div class="line"><a id="l00343" name="l00343"></a><span class="lineno">  343</span> </div>
+<div class="foldopen" id="foldopen00349" data-start="{" data-end="}">
+<div class="line"><a id="l00349" name="l00349"></a><span class="lineno"><a class="line" href="classInterpreter.html#ad69772f6efcab34fbf73153debba9a81">  349</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="classInterpreter.html#ad69772f6efcab34fbf73153debba9a81">Interpreter::op_ishr</a>(<a class="code hl_struct" href="structFrame.html">Frame</a> &amp;f) {</div>
+<div class="line"><a id="l00350" name="l00350"></a><span class="lineno">  350</span>    <span class="keyword">const</span> int32_t s = f.<a class="code hl_function" href="structFrame.html#a28254a984aca17b364838f3ff43e879b">popInt</a>() &amp; 31;</div>
+<div class="line"><a id="l00351" name="l00351"></a><span class="lineno">  351</span>    <span class="keyword">const</span> int32_t a = f.<a class="code hl_function" href="structFrame.html#a28254a984aca17b364838f3ff43e879b">popInt</a>();</div>
+<div class="line"><a id="l00352" name="l00352"></a><span class="lineno">  352</span>    <span class="keywordflow">if</span> (a &lt; 0) {</div>
+<div class="line"><a id="l00353" name="l00353"></a><span class="lineno">  353</span>        f.<a class="code hl_function" href="structFrame.html#ab5a07d3ae27c716bd30f55034ca67d2f">pushInt</a>(<span class="keyword">static_cast&lt;</span>int32_t<span class="keyword">&gt;</span>(~((~<span class="keyword">static_cast&lt;</span>uint32_t<span class="keyword">&gt;</span>(a)) &gt;&gt; s)));</div>
+<div class="line"><a id="l00354" name="l00354"></a><span class="lineno">  354</span>    } <span class="keywordflow">else</span> {</div>
+<div class="line"><a id="l00355" name="l00355"></a><span class="lineno">  355</span>        f.<a class="code hl_function" href="structFrame.html#ab5a07d3ae27c716bd30f55034ca67d2f">pushInt</a>(a &gt;&gt; s);</div>
+<div class="line"><a id="l00356" name="l00356"></a><span class="lineno">  356</span>    }</div>
+<div class="line"><a id="l00357" name="l00357"></a><span class="lineno">  357</span>}</div>
+</div>
+<div class="line"><a id="l00358" name="l00358"></a><span class="lineno">  358</span> </div>
+<div class="foldopen" id="foldopen00363" data-start="{" data-end="}">
+<div class="line"><a id="l00363" name="l00363"></a><span class="lineno"><a class="line" href="classInterpreter.html#a4b6ee748cf03b2b1fa84fde85974f42c">  363</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="classInterpreter.html#a4b6ee748cf03b2b1fa84fde85974f42c">Interpreter::op_lshr</a>(<a class="code hl_struct" href="structFrame.html">Frame</a> &amp;f) {</div>
+<div class="line"><a id="l00364" name="l00364"></a><span class="lineno">  364</span>    <span class="keyword">const</span> int32_t s = f.<a class="code hl_function" href="structFrame.html#a28254a984aca17b364838f3ff43e879b">popInt</a>() &amp; 63;</div>
+<div class="line"><a id="l00365" name="l00365"></a><span class="lineno">  365</span>    <span class="keyword">const</span> int64_t a = f.<a class="code hl_function" href="structFrame.html#ae2880c0257b4f5b80ad33d659bdfcdfe">popLong</a>();</div>
+<div class="line"><a id="l00366" name="l00366"></a><span class="lineno">  366</span>    <span class="keywordflow">if</span> (a &lt; 0) {</div>
+<div class="line"><a id="l00367" name="l00367"></a><span class="lineno">  367</span>        f.<a class="code hl_function" href="structFrame.html#ad8d46d006e88803e2d2f2467ada74396">pushLong</a>(<span class="keyword">static_cast&lt;</span>int64_t<span class="keyword">&gt;</span>(~((~<span class="keyword">static_cast&lt;</span>uint64_t<span class="keyword">&gt;</span>(a)) &gt;&gt; s)));</div>
+<div class="line"><a id="l00368" name="l00368"></a><span class="lineno">  368</span>    } <span class="keywordflow">else</span> {</div>
+<div class="line"><a id="l00369" name="l00369"></a><span class="lineno">  369</span>        f.<a class="code hl_function" href="structFrame.html#ad8d46d006e88803e2d2f2467ada74396">pushLong</a>(a &gt;&gt; s);</div>
+<div class="line"><a id="l00370" name="l00370"></a><span class="lineno">  370</span>    }</div>
+<div class="line"><a id="l00371" name="l00371"></a><span class="lineno">  371</span>}</div>
+</div>
+<div class="line"><a id="l00372" name="l00372"></a><span class="lineno">  372</span> </div>
+<div class="foldopen" id="foldopen00377" data-start="{" data-end="}">
+<div class="line"><a id="l00377" name="l00377"></a><span class="lineno"><a class="line" href="classInterpreter.html#a655d74cd37637d93cec3e615adec9dfb">  377</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="classInterpreter.html#a655d74cd37637d93cec3e615adec9dfb">Interpreter::op_iushr</a>(<a class="code hl_struct" href="structFrame.html">Frame</a> &amp;f) {</div>
+<div class="line"><a id="l00378" name="l00378"></a><span class="lineno">  378</span>    <span class="keyword">const</span> int32_t s = f.<a class="code hl_function" href="structFrame.html#a28254a984aca17b364838f3ff43e879b">popInt</a>();</div>
+<div class="line"><a id="l00379" name="l00379"></a><span class="lineno">  379</span>    <span class="keyword">const</span> uint32_t a = <span class="keyword">static_cast&lt;</span>uint32_t<span class="keyword">&gt;</span>(f.<a class="code hl_function" href="structFrame.html#a28254a984aca17b364838f3ff43e879b">popInt</a>());</div>
+<div class="line"><a id="l00380" name="l00380"></a><span class="lineno">  380</span>    f.<a class="code hl_function" href="structFrame.html#ab5a07d3ae27c716bd30f55034ca67d2f">pushInt</a>(<span class="keyword">static_cast&lt;</span>int32_t<span class="keyword">&gt;</span>(a &gt;&gt; (s &amp; 31)));</div>
+<div class="line"><a id="l00381" name="l00381"></a><span class="lineno">  381</span>}</div>
+</div>
+<div class="line"><a id="l00382" name="l00382"></a><span class="lineno">  382</span> </div>
+<div class="foldopen" id="foldopen00387" data-start="{" data-end="}">
+<div class="line"><a id="l00387" name="l00387"></a><span class="lineno"><a class="line" href="classInterpreter.html#ac9ac981a62db942e70a0993c065efab7">  387</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="classInterpreter.html#ac9ac981a62db942e70a0993c065efab7">Interpreter::op_lushr</a>(<a class="code hl_struct" href="structFrame.html">Frame</a> &amp;f) {</div>
+<div class="line"><a id="l00388" name="l00388"></a><span class="lineno">  388</span>    <span class="keyword">const</span> int32_t s = f.<a class="code hl_function" href="structFrame.html#a28254a984aca17b364838f3ff43e879b">popInt</a>();</div>
+<div class="line"><a id="l00389" name="l00389"></a><span class="lineno">  389</span>    <span class="keyword">const</span> uint64_t a = <span class="keyword">static_cast&lt;</span>uint64_t<span class="keyword">&gt;</span>(f.<a class="code hl_function" href="structFrame.html#ae2880c0257b4f5b80ad33d659bdfcdfe">popLong</a>());</div>
+<div class="line"><a id="l00390" name="l00390"></a><span class="lineno">  390</span>    f.<a class="code hl_function" href="structFrame.html#ad8d46d006e88803e2d2f2467ada74396">pushLong</a>(<span class="keyword">static_cast&lt;</span>int64_t<span class="keyword">&gt;</span>(a &gt;&gt; (s &amp; 63)));</div>
+<div class="line"><a id="l00391" name="l00391"></a><span class="lineno">  391</span>}</div>
+</div>
+<div class="line"><a id="l00392" name="l00392"></a><span class="lineno">  392</span> </div>
+<div class="foldopen" id="foldopen00397" data-start="{" data-end="}">
+<div class="line"><a id="l00397" name="l00397"></a><span class="lineno"><a class="line" href="classInterpreter.html#accace0ab74ad379dcc5ce2c9f7ba18da">  397</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="classInterpreter.html#accace0ab74ad379dcc5ce2c9f7ba18da">Interpreter::op_iand</a>(<a class="code hl_struct" href="structFrame.html">Frame</a> &amp;f) {</div>
+<div class="line"><a id="l00398" name="l00398"></a><span class="lineno">  398</span>    <span class="keyword">const</span> int32_t v2 = f.<a class="code hl_function" href="structFrame.html#a28254a984aca17b364838f3ff43e879b">popInt</a>();</div>
+<div class="line"><a id="l00399" name="l00399"></a><span class="lineno">  399</span>    <span class="keyword">const</span> int32_t v1 = f.<a class="code hl_function" href="structFrame.html#a28254a984aca17b364838f3ff43e879b">popInt</a>();</div>
+<div class="line"><a id="l00400" name="l00400"></a><span class="lineno">  400</span>    f.<a class="code hl_function" href="structFrame.html#ab5a07d3ae27c716bd30f55034ca67d2f">pushInt</a>(v1 &amp; v2);</div>
+<div class="line"><a id="l00401" name="l00401"></a><span class="lineno">  401</span>}</div>
+</div>
+<div class="line"><a id="l00402" name="l00402"></a><span class="lineno">  402</span> </div>
+<div class="foldopen" id="foldopen00407" data-start="{" data-end="}">
+<div class="line"><a id="l00407" name="l00407"></a><span class="lineno"><a class="line" href="classInterpreter.html#af939977be6ce64c99c9f795052b4d47e">  407</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="classInterpreter.html#af939977be6ce64c99c9f795052b4d47e">Interpreter::op_land</a>(<a class="code hl_struct" href="structFrame.html">Frame</a> &amp;f) {</div>
+<div class="line"><a id="l00408" name="l00408"></a><span class="lineno">  408</span>    <span class="keyword">const</span> int64_t v2 = f.<a class="code hl_function" href="structFrame.html#ae2880c0257b4f5b80ad33d659bdfcdfe">popLong</a>();</div>
+<div class="line"><a id="l00409" name="l00409"></a><span class="lineno">  409</span>    <span class="keyword">const</span> int64_t v1 = f.<a class="code hl_function" href="structFrame.html#ae2880c0257b4f5b80ad33d659bdfcdfe">popLong</a>();</div>
+<div class="line"><a id="l00410" name="l00410"></a><span class="lineno">  410</span>    f.<a class="code hl_function" href="structFrame.html#ad8d46d006e88803e2d2f2467ada74396">pushLong</a>(v1 &amp; v2);</div>
+<div class="line"><a id="l00411" name="l00411"></a><span class="lineno">  411</span>}</div>
+</div>
+<div class="line"><a id="l00412" name="l00412"></a><span class="lineno">  412</span> </div>
+<div class="foldopen" id="foldopen00417" data-start="{" data-end="}">
+<div class="line"><a id="l00417" name="l00417"></a><span class="lineno"><a class="line" href="classInterpreter.html#a72f17a2836e504f038d141d92198526b">  417</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="classInterpreter.html#a72f17a2836e504f038d141d92198526b">Interpreter::op_ior</a>(<a class="code hl_struct" href="structFrame.html">Frame</a> &amp;f) {</div>
+<div class="line"><a id="l00418" name="l00418"></a><span class="lineno">  418</span>    <span class="keyword">const</span> int32_t v2 = f.<a class="code hl_function" href="structFrame.html#a28254a984aca17b364838f3ff43e879b">popInt</a>();</div>
+<div class="line"><a id="l00419" name="l00419"></a><span class="lineno">  419</span>    <span class="keyword">const</span> int32_t v1 = f.<a class="code hl_function" href="structFrame.html#a28254a984aca17b364838f3ff43e879b">popInt</a>();</div>
+<div class="line"><a id="l00420" name="l00420"></a><span class="lineno">  420</span>    f.<a class="code hl_function" href="structFrame.html#ab5a07d3ae27c716bd30f55034ca67d2f">pushInt</a>(v1 | v2);</div>
+<div class="line"><a id="l00421" name="l00421"></a><span class="lineno">  421</span>}</div>
+</div>
+<div class="line"><a id="l00422" name="l00422"></a><span class="lineno">  422</span> </div>
+<div class="foldopen" id="foldopen00427" data-start="{" data-end="}">
+<div class="line"><a id="l00427" name="l00427"></a><span class="lineno"><a class="line" href="classInterpreter.html#a3c9728b9910426240ed30b795436ebff">  427</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="classInterpreter.html#a3c9728b9910426240ed30b795436ebff">Interpreter::op_lor</a>(<a class="code hl_struct" href="structFrame.html">Frame</a> &amp;f) {</div>
+<div class="line"><a id="l00428" name="l00428"></a><span class="lineno">  428</span>    <span class="keyword">const</span> int64_t v2 = f.<a class="code hl_function" href="structFrame.html#ae2880c0257b4f5b80ad33d659bdfcdfe">popLong</a>();</div>
+<div class="line"><a id="l00429" name="l00429"></a><span class="lineno">  429</span>    <span class="keyword">const</span> int64_t v1 = f.<a class="code hl_function" href="structFrame.html#ae2880c0257b4f5b80ad33d659bdfcdfe">popLong</a>();</div>
+<div class="line"><a id="l00430" name="l00430"></a><span class="lineno">  430</span>    f.<a class="code hl_function" href="structFrame.html#ad8d46d006e88803e2d2f2467ada74396">pushLong</a>(v1 | v2);</div>
+<div class="line"><a id="l00431" name="l00431"></a><span class="lineno">  431</span>}</div>
+</div>
+<div class="line"><a id="l00432" name="l00432"></a><span class="lineno">  432</span> </div>
+<div class="foldopen" id="foldopen00437" data-start="{" data-end="}">
+<div class="line"><a id="l00437" name="l00437"></a><span class="lineno"><a class="line" href="classInterpreter.html#ae983f884f084a8e1d31d68671bb45c3f">  437</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="classInterpreter.html#ae983f884f084a8e1d31d68671bb45c3f">Interpreter::op_ixor</a>(<a class="code hl_struct" href="structFrame.html">Frame</a> &amp;f) {</div>
+<div class="line"><a id="l00438" name="l00438"></a><span class="lineno">  438</span>    <span class="keyword">const</span> int32_t v2 = f.<a class="code hl_function" href="structFrame.html#a28254a984aca17b364838f3ff43e879b">popInt</a>();</div>
+<div class="line"><a id="l00439" name="l00439"></a><span class="lineno">  439</span>    <span class="keyword">const</span> int32_t v1 = f.<a class="code hl_function" href="structFrame.html#a28254a984aca17b364838f3ff43e879b">popInt</a>();</div>
+<div class="line"><a id="l00440" name="l00440"></a><span class="lineno">  440</span>    f.<a class="code hl_function" href="structFrame.html#ab5a07d3ae27c716bd30f55034ca67d2f">pushInt</a>(v1 ^ v2);</div>
+<div class="line"><a id="l00441" name="l00441"></a><span class="lineno">  441</span>}</div>
+</div>
+<div class="line"><a id="l00442" name="l00442"></a><span class="lineno">  442</span> </div>
+<div class="foldopen" id="foldopen00447" data-start="{" data-end="}">
+<div class="line"><a id="l00447" name="l00447"></a><span class="lineno"><a class="line" href="classInterpreter.html#a629194fbc8f154df6d11089192ab18ef">  447</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="classInterpreter.html#a629194fbc8f154df6d11089192ab18ef">Interpreter::op_lxor</a>(<a class="code hl_struct" href="structFrame.html">Frame</a> &amp;f) {</div>
+<div class="line"><a id="l00448" name="l00448"></a><span class="lineno">  448</span>    <span class="keyword">const</span> int64_t v2 = f.<a class="code hl_function" href="structFrame.html#ae2880c0257b4f5b80ad33d659bdfcdfe">popLong</a>();</div>
+<div class="line"><a id="l00449" name="l00449"></a><span class="lineno">  449</span>    <span class="keyword">const</span> int64_t v1 = f.<a class="code hl_function" href="structFrame.html#ae2880c0257b4f5b80ad33d659bdfcdfe">popLong</a>();</div>
+<div class="line"><a id="l00450" name="l00450"></a><span class="lineno">  450</span>    f.<a class="code hl_function" href="structFrame.html#ad8d46d006e88803e2d2f2467ada74396">pushLong</a>(v1 ^ v2);</div>
+<div class="line"><a id="l00451" name="l00451"></a><span class="lineno">  451</span>}</div>
+</div>
+<div class="ttc" id="aInterpreter_8hpp_html"><div class="ttname"><a href="Interpreter_8hpp.html">Interpreter.hpp</a></div></div>
+<div class="ttc" id="aclassInterpreter_html_a06644aa0b74e7a6ebcc07130822c50a9"><div class="ttname"><a href="classInterpreter.html#a06644aa0b74e7a6ebcc07130822c50a9">Interpreter::op_dneg</a></div><div class="ttdeci">void op_dneg(Frame &amp;f)</div><div class="ttdoc">Executa dneg: nega o double do topo.</div><div class="ttdef"><b>Definição</b> <a href="Instructions__Math_8cpp_source.html#l00320">Instructions_Math.cpp:320</a></div></div>
+<div class="ttc" id="aclassInterpreter_html_a16f12684eaa15afdbe0fcb33de898e79"><div class="ttname"><a href="classInterpreter.html#a16f12684eaa15afdbe0fcb33de898e79">Interpreter::op_dsub</a></div><div class="ttdeci">void op_dsub(Frame &amp;f)</div><div class="ttdoc">Executa dsub: subtrai doubles.</div><div class="ttdef"><b>Definição</b> <a href="Instructions__Math_8cpp_source.html#l00128">Instructions_Math.cpp:128</a></div></div>
+<div class="ttc" id="aclassInterpreter_html_a17dee9d8a2698fc7b9334ccd701b12a2"><div class="ttname"><a href="classInterpreter.html#a17dee9d8a2698fc7b9334ccd701b12a2">Interpreter::op_frem</a></div><div class="ttdeci">void op_frem(Frame &amp;f)</div><div class="ttdoc">Executa frem: resto de floats (std::fmod; NaN, sem exceção).</div><div class="ttdef"><b>Definição</b> <a href="Instructions__Math_8cpp_source.html#l00274">Instructions_Math.cpp:274</a></div></div>
+<div class="ttc" id="aclassInterpreter_html_a263b56b6a6758a620ed7ea2eb4491374"><div class="ttname"><a href="classInterpreter.html#a263b56b6a6758a620ed7ea2eb4491374">Interpreter::op_lneg</a></div><div class="ttdeci">void op_lneg(Frame &amp;f)</div><div class="ttdoc">Executa lneg: nega o long do topo (wraparound 64 bits).</div><div class="ttdef"><b>Definição</b> <a href="Instructions__Math_8cpp_source.html#l00303">Instructions_Math.cpp:303</a></div></div>
+<div class="ttc" id="aclassInterpreter_html_a2d4f5003be8ce354d769ce1571def4e5"><div class="ttname"><a href="classInterpreter.html#a2d4f5003be8ce354d769ce1571def4e5">Interpreter::op_dadd</a></div><div class="ttdeci">void op_dadd(Frame &amp;f)</div><div class="ttdoc">Executa dadd: soma dois doubles.</div><div class="ttdef"><b>Definição</b> <a href="Instructions__Math_8cpp_source.html#l00088">Instructions_Math.cpp:88</a></div></div>
+<div class="ttc" id="aclassInterpreter_html_a356b18751974e01ba3ad28a2155818bc"><div class="ttname"><a href="classInterpreter.html#a356b18751974e01ba3ad28a2155818bc">Interpreter::op_ishl</a></div><div class="ttdeci">void op_ishl(Frame &amp;f)</div><div class="ttdoc">Executa ishl: shift left de int com máscara de 5 bits.</div><div class="ttdef"><b>Definição</b> <a href="Instructions__Math_8cpp_source.html#l00328">Instructions_Math.cpp:328</a></div></div>
+<div class="ttc" id="aclassInterpreter_html_a37c67f2b8ca5c7a7eb624fd04fc6b06e"><div class="ttname"><a href="classInterpreter.html#a37c67f2b8ca5c7a7eb624fd04fc6b06e">Interpreter::op_iadd</a></div><div class="ttdeci">void op_iadd(Frame &amp;f)</div><div class="ttdoc">Executa iadd: soma os dois ints do topo (wraparound 32 bits).</div><div class="ttdef"><b>Definição</b> <a href="Instructions__Math_8cpp_source.html#l00058">Instructions_Math.cpp:58</a></div></div>
+<div class="ttc" id="aclassInterpreter_html_a39c551a667ad79925386a273bfbac4e8"><div class="ttname"><a href="classInterpreter.html#a39c551a667ad79925386a273bfbac4e8">Interpreter::op_lrem</a></div><div class="ttdeci">void op_lrem(Frame &amp;f)</div><div class="ttdoc">Executa lrem: resto long com exceção e caso MIN/-1.</div><div class="ttdef"><b>Definição</b> <a href="Instructions__Math_8cpp_source.html#l00256">Instructions_Math.cpp:256</a></div></div>
+<div class="ttc" id="aclassInterpreter_html_a3c9728b9910426240ed30b795436ebff"><div class="ttname"><a href="classInterpreter.html#a3c9728b9910426240ed30b795436ebff">Interpreter::op_lor</a></div><div class="ttdeci">void op_lor(Frame &amp;f)</div><div class="ttdoc">Executa lor: OR bit a bit de longs.</div><div class="ttdef"><b>Definição</b> <a href="Instructions__Math_8cpp_source.html#l00427">Instructions_Math.cpp:427</a></div></div>
+<div class="ttc" id="aclassInterpreter_html_a3ca1f899054ab8ffce9999b30b627913"><div class="ttname"><a href="classInterpreter.html#a3ca1f899054ab8ffce9999b30b627913">Interpreter::op_imul</a></div><div class="ttdeci">void op_imul(Frame &amp;f)</div><div class="ttdoc">Executa imul: multiplica dois ints (wraparound 32 bits).</div><div class="ttdef"><b>Definição</b> <a href="Instructions__Math_8cpp_source.html#l00138">Instructions_Math.cpp:138</a></div></div>
+<div class="ttc" id="aclassInterpreter_html_a44cd12631069f29a4576ae04909f712e"><div class="ttname"><a href="classInterpreter.html#a44cd12631069f29a4576ae04909f712e">Interpreter::op_fmul</a></div><div class="ttdeci">void op_fmul(Frame &amp;f)</div><div class="ttdoc">Executa fmul: multiplica dois floats.</div><div class="ttdef"><b>Definição</b> <a href="Instructions__Math_8cpp_source.html#l00158">Instructions_Math.cpp:158</a></div></div>
+<div class="ttc" id="aclassInterpreter_html_a4835a8b08f65affecb5df46b48554dc2"><div class="ttname"><a href="classInterpreter.html#a4835a8b08f65affecb5df46b48554dc2">Interpreter::op_ddiv</a></div><div class="ttdeci">void op_ddiv(Frame &amp;f)</div><div class="ttdoc">Executa ddiv: divisão de doubles (Inf/NaN, sem exceção).</div><div class="ttdef"><b>Definição</b> <a href="Instructions__Math_8cpp_source.html#l00226">Instructions_Math.cpp:226</a></div></div>
+<div class="ttc" id="aclassInterpreter_html_a4b6ee748cf03b2b1fa84fde85974f42c"><div class="ttname"><a href="classInterpreter.html#a4b6ee748cf03b2b1fa84fde85974f42c">Interpreter::op_lshr</a></div><div class="ttdeci">void op_lshr(Frame &amp;f)</div><div class="ttdoc">Executa lshr: shift right aritmético de long.</div><div class="ttdef"><b>Definição</b> <a href="Instructions__Math_8cpp_source.html#l00363">Instructions_Math.cpp:363</a></div></div>
+<div class="ttc" id="aclassInterpreter_html_a579ef5d93bbb70c167a1262f61934615"><div class="ttname"><a href="classInterpreter.html#a579ef5d93bbb70c167a1262f61934615">Interpreter::op_fdiv</a></div><div class="ttdeci">void op_fdiv(Frame &amp;f)</div><div class="ttdoc">Executa fdiv: divisão de floats (NÃO lança; dá Inf/NaN).</div><div class="ttdef"><b>Definição</b> <a href="Instructions__Math_8cpp_source.html#l00216">Instructions_Math.cpp:216</a></div></div>
+<div class="ttc" id="aclassInterpreter_html_a6031a1bbd50d4cef437a99b6f78a80d1"><div class="ttname"><a href="classInterpreter.html#a6031a1bbd50d4cef437a99b6f78a80d1">Interpreter::op_ineg</a></div><div class="ttdeci">void op_ineg(Frame &amp;f)</div><div class="ttdoc">Executa ineg: nega o int do topo (wraparound, sem UB).</div><div class="ttdef"><b>Definição</b> <a href="Instructions__Math_8cpp_source.html#l00294">Instructions_Math.cpp:294</a></div></div>
+<div class="ttc" id="aclassInterpreter_html_a629194fbc8f154df6d11089192ab18ef"><div class="ttname"><a href="classInterpreter.html#a629194fbc8f154df6d11089192ab18ef">Interpreter::op_lxor</a></div><div class="ttdeci">void op_lxor(Frame &amp;f)</div><div class="ttdoc">Executa lxor: XOR bit a bit de longs.</div><div class="ttdef"><b>Definição</b> <a href="Instructions__Math_8cpp_source.html#l00447">Instructions_Math.cpp:447</a></div></div>
+<div class="ttc" id="aclassInterpreter_html_a630b532611e385d844f1a4c47f5465a5"><div class="ttname"><a href="classInterpreter.html#a630b532611e385d844f1a4c47f5465a5">Interpreter::op_fadd</a></div><div class="ttdeci">void op_fadd(Frame &amp;f)</div><div class="ttdoc">Executa fadd: soma dois floats.</div><div class="ttdef"><b>Definição</b> <a href="Instructions__Math_8cpp_source.html#l00078">Instructions_Math.cpp:78</a></div></div>
+<div class="ttc" id="aclassInterpreter_html_a655d74cd37637d93cec3e615adec9dfb"><div class="ttname"><a href="classInterpreter.html#a655d74cd37637d93cec3e615adec9dfb">Interpreter::op_iushr</a></div><div class="ttdeci">void op_iushr(Frame &amp;f)</div><div class="ttdoc">Executa iushr: shift right lógico de int (sem sinal).</div><div class="ttdef"><b>Definição</b> <a href="Instructions__Math_8cpp_source.html#l00377">Instructions_Math.cpp:377</a></div></div>
+<div class="ttc" id="aclassInterpreter_html_a72f17a2836e504f038d141d92198526b"><div class="ttname"><a href="classInterpreter.html#a72f17a2836e504f038d141d92198526b">Interpreter::op_ior</a></div><div class="ttdeci">void op_ior(Frame &amp;f)</div><div class="ttdoc">Executa ior: OR bit a bit de ints.</div><div class="ttdef"><b>Definição</b> <a href="Instructions__Math_8cpp_source.html#l00417">Instructions_Math.cpp:417</a></div></div>
+<div class="ttc" id="aclassInterpreter_html_a895ca551b62159276f62e1ff0dc73fff"><div class="ttname"><a href="classInterpreter.html#a895ca551b62159276f62e1ff0dc73fff">Interpreter::op_isub</a></div><div class="ttdeci">void op_isub(Frame &amp;f)</div><div class="ttdoc">Executa isub: subtrai int do topo do segundo (wraparound).</div><div class="ttdef"><b>Definição</b> <a href="Instructions__Math_8cpp_source.html#l00098">Instructions_Math.cpp:98</a></div></div>
+<div class="ttc" id="aclassInterpreter_html_a8ef00a0402e8f8140961ee0372f7a9be"><div class="ttname"><a href="classInterpreter.html#a8ef00a0402e8f8140961ee0372f7a9be">Interpreter::op_ldiv</a></div><div class="ttdeci">void op_ldiv(Frame &amp;f)</div><div class="ttdoc">Executa ldiv: divisão long com exceção e caso MIN/-1.</div><div class="ttdef"><b>Definição</b> <a href="Instructions__Math_8cpp_source.html#l00198">Instructions_Math.cpp:198</a></div></div>
+<div class="ttc" id="aclassInterpreter_html_a8ef12531e25dbe016fe647e0f5d0f10c"><div class="ttname"><a href="classInterpreter.html#a8ef12531e25dbe016fe647e0f5d0f10c">Interpreter::throwJava</a></div><div class="ttdeci">void throwJava(const std::string &amp;exClass, const std::string &amp;msg)</div><div class="ttdoc">Cria e lança uma exceção Java (usado pela JVM e pelas nativas).</div><div class="ttdef"><b>Definição</b> <a href="Interpreter_8cpp_source.html#l00544">Interpreter.cpp:544</a></div></div>
+<div class="ttc" id="aclassInterpreter_html_aacd7d5e6564742b7dcac0602931f7e70"><div class="ttname"><a href="classInterpreter.html#aacd7d5e6564742b7dcac0602931f7e70">Interpreter::op_drem</a></div><div class="ttdeci">void op_drem(Frame &amp;f)</div><div class="ttdoc">Executa drem: resto de doubles (std::fmod).</div><div class="ttdef"><b>Definição</b> <a href="Instructions__Math_8cpp_source.html#l00284">Instructions_Math.cpp:284</a></div></div>
+<div class="ttc" id="aclassInterpreter_html_ac81d9f36864c3c098173079933073157"><div class="ttname"><a href="classInterpreter.html#ac81d9f36864c3c098173079933073157">Interpreter::op_ladd</a></div><div class="ttdeci">void op_ladd(Frame &amp;f)</div><div class="ttdoc">Executa ladd: soma dois longs (wraparound 64 bits).</div><div class="ttdef"><b>Definição</b> <a href="Instructions__Math_8cpp_source.html#l00068">Instructions_Math.cpp:68</a></div></div>
+<div class="ttc" id="aclassInterpreter_html_ac9ac981a62db942e70a0993c065efab7"><div class="ttname"><a href="classInterpreter.html#ac9ac981a62db942e70a0993c065efab7">Interpreter::op_lushr</a></div><div class="ttdeci">void op_lushr(Frame &amp;f)</div><div class="ttdoc">Executa lushr: shift right lógico de long.</div><div class="ttdef"><b>Definição</b> <a href="Instructions__Math_8cpp_source.html#l00387">Instructions_Math.cpp:387</a></div></div>
+<div class="ttc" id="aclassInterpreter_html_acb693c559bc773ffd82b627e71b18dc3"><div class="ttname"><a href="classInterpreter.html#acb693c559bc773ffd82b627e71b18dc3">Interpreter::op_fsub</a></div><div class="ttdeci">void op_fsub(Frame &amp;f)</div><div class="ttdoc">Executa fsub: subtrai floats.</div><div class="ttdef"><b>Definição</b> <a href="Instructions__Math_8cpp_source.html#l00118">Instructions_Math.cpp:118</a></div></div>
+<div class="ttc" id="aclassInterpreter_html_accace0ab74ad379dcc5ce2c9f7ba18da"><div class="ttname"><a href="classInterpreter.html#accace0ab74ad379dcc5ce2c9f7ba18da">Interpreter::op_iand</a></div><div class="ttdeci">void op_iand(Frame &amp;f)</div><div class="ttdoc">Executa iand: AND bit a bit de ints.</div><div class="ttdef"><b>Definição</b> <a href="Instructions__Math_8cpp_source.html#l00397">Instructions_Math.cpp:397</a></div></div>
+<div class="ttc" id="aclassInterpreter_html_ad0fdf9c023b4e630418196270afe9da5"><div class="ttname"><a href="classInterpreter.html#ad0fdf9c023b4e630418196270afe9da5">Interpreter::op_dmul</a></div><div class="ttdeci">void op_dmul(Frame &amp;f)</div><div class="ttdoc">Executa dmul: multiplica dois doubles.</div><div class="ttdef"><b>Definição</b> <a href="Instructions__Math_8cpp_source.html#l00168">Instructions_Math.cpp:168</a></div></div>
+<div class="ttc" id="aclassInterpreter_html_ad1bbb9620e4be6b72125ca2b84cf11b9"><div class="ttname"><a href="classInterpreter.html#ad1bbb9620e4be6b72125ca2b84cf11b9">Interpreter::op_lshl</a></div><div class="ttdeci">void op_lshl(Frame &amp;f)</div><div class="ttdoc">Executa lshl: shift left de long com máscara de 6 bits.</div><div class="ttdef"><b>Definição</b> <a href="Instructions__Math_8cpp_source.html#l00338">Instructions_Math.cpp:338</a></div></div>
+<div class="ttc" id="aclassInterpreter_html_ad69772f6efcab34fbf73153debba9a81"><div class="ttname"><a href="classInterpreter.html#ad69772f6efcab34fbf73153debba9a81">Interpreter::op_ishr</a></div><div class="ttdeci">void op_ishr(Frame &amp;f)</div><div class="ttdoc">Executa ishr: shift right aritmético de int (sem UB).</div><div class="ttdef"><b>Definição</b> <a href="Instructions__Math_8cpp_source.html#l00349">Instructions_Math.cpp:349</a></div></div>
+<div class="ttc" id="aclassInterpreter_html_adb255ad688b43bb771b3831cf8e8e3d4"><div class="ttname"><a href="classInterpreter.html#adb255ad688b43bb771b3831cf8e8e3d4">Interpreter::op_irem</a></div><div class="ttdeci">void op_irem(Frame &amp;f)</div><div class="ttdoc">Executa irem: resto inteiro com exceção e caso MIN/-1.</div><div class="ttdef"><b>Definição</b> <a href="Instructions__Math_8cpp_source.html#l00238">Instructions_Math.cpp:238</a></div></div>
+<div class="ttc" id="aclassInterpreter_html_ae7d89af2868ecb217825459d6b8e97a3"><div class="ttname"><a href="classInterpreter.html#ae7d89af2868ecb217825459d6b8e97a3">Interpreter::op_idiv</a></div><div class="ttdeci">void op_idiv(Frame &amp;f)</div><div class="ttdoc">Executa idiv: divisão inteira com exceção e caso MIN/-1.</div><div class="ttdef"><b>Definição</b> <a href="Instructions__Math_8cpp_source.html#l00180">Instructions_Math.cpp:180</a></div></div>
+<div class="ttc" id="aclassInterpreter_html_ae983f884f084a8e1d31d68671bb45c3f"><div class="ttname"><a href="classInterpreter.html#ae983f884f084a8e1d31d68671bb45c3f">Interpreter::op_ixor</a></div><div class="ttdeci">void op_ixor(Frame &amp;f)</div><div class="ttdoc">Executa ixor: XOR bit a bit de ints.</div><div class="ttdef"><b>Definição</b> <a href="Instructions__Math_8cpp_source.html#l00437">Instructions_Math.cpp:437</a></div></div>
+<div class="ttc" id="aclassInterpreter_html_af508a18310a7af66a7654798bb962b4a"><div class="ttname"><a href="classInterpreter.html#af508a18310a7af66a7654798bb962b4a">Interpreter::op_lmul</a></div><div class="ttdeci">void op_lmul(Frame &amp;f)</div><div class="ttdoc">Executa lmul: multiplica dois longs (wraparound 64 bits).</div><div class="ttdef"><b>Definição</b> <a href="Instructions__Math_8cpp_source.html#l00148">Instructions_Math.cpp:148</a></div></div>
+<div class="ttc" id="aclassInterpreter_html_af8c491154eda7793b1b8a150dc9ab566"><div class="ttname"><a href="classInterpreter.html#af8c491154eda7793b1b8a150dc9ab566">Interpreter::op_lsub</a></div><div class="ttdeci">void op_lsub(Frame &amp;f)</div><div class="ttdoc">Executa lsub: subtrai longs (wraparound 64 bits).</div><div class="ttdef"><b>Definição</b> <a href="Instructions__Math_8cpp_source.html#l00108">Instructions_Math.cpp:108</a></div></div>
+<div class="ttc" id="aclassInterpreter_html_af939977be6ce64c99c9f795052b4d47e"><div class="ttname"><a href="classInterpreter.html#af939977be6ce64c99c9f795052b4d47e">Interpreter::op_land</a></div><div class="ttdeci">void op_land(Frame &amp;f)</div><div class="ttdoc">Executa land: AND bit a bit de longs.</div><div class="ttdef"><b>Definição</b> <a href="Instructions__Math_8cpp_source.html#l00407">Instructions_Math.cpp:407</a></div></div>
+<div class="ttc" id="aclassInterpreter_html_afaf824794e485d6d3ac9d9d238a9fb84"><div class="ttname"><a href="classInterpreter.html#afaf824794e485d6d3ac9d9d238a9fb84">Interpreter::op_fneg</a></div><div class="ttdeci">void op_fneg(Frame &amp;f)</div><div class="ttdoc">Executa fneg: nega o float do topo (troca o bit de sinal).</div><div class="ttdef"><b>Definição</b> <a href="Instructions__Math_8cpp_source.html#l00312">Instructions_Math.cpp:312</a></div></div>
+<div class="ttc" id="astructFrame_html"><div class="ttname"><a href="structFrame.html">Frame</a></div><div class="ttdoc">Estado de execução de um método Java ativo.</div><div class="ttdef"><b>Definição</b> <a href="Frame_8hpp_source.html#l00034">Frame.hpp:34</a></div></div>
+<div class="ttc" id="astructFrame_html_a28254a984aca17b364838f3ff43e879b"><div class="ttname"><a href="structFrame.html#a28254a984aca17b364838f3ff43e879b">Frame::popInt</a></div><div class="ttdeci">int32_t popInt()</div><div class="ttdef"><b>Definição</b> <a href="Frame_8hpp_source.html#l00060">Frame.hpp:60</a></div></div>
+<div class="ttc" id="astructFrame_html_a3d2582af7cefcd86671ba28047685a1b"><div class="ttname"><a href="structFrame.html#a3d2582af7cefcd86671ba28047685a1b">Frame::popFloat</a></div><div class="ttdeci">float popFloat()</div><div class="ttdef"><b>Definição</b> <a href="Frame_8hpp_source.html#l00066">Frame.hpp:66</a></div></div>
+<div class="ttc" id="astructFrame_html_a4e9d433944d6b3fa6590ace264f424fe"><div class="ttname"><a href="structFrame.html#a4e9d433944d6b3fa6590ace264f424fe">Frame::pushDouble</a></div><div class="ttdeci">void pushDouble(double d)</div><div class="ttdef"><b>Definição</b> <a href="Frame_8hpp_source.html#l00090">Frame.hpp:90</a></div></div>
+<div class="ttc" id="astructFrame_html_a6053a2469c697ed7f8e366b858f1c848"><div class="ttname"><a href="structFrame.html#a6053a2469c697ed7f8e366b858f1c848">Frame::pushFloat</a></div><div class="ttdeci">void pushFloat(float f)</div><div class="ttdef"><b>Definição</b> <a href="Frame_8hpp_source.html#l00063">Frame.hpp:63</a></div></div>
+<div class="ttc" id="astructFrame_html_a956aeba18920550de89795950613f993"><div class="ttname"><a href="structFrame.html#a956aeba18920550de89795950613f993">Frame::popDouble</a></div><div class="ttdeci">double popDouble()</div><div class="ttdef"><b>Definição</b> <a href="Frame_8hpp_source.html#l00098">Frame.hpp:98</a></div></div>
+<div class="ttc" id="astructFrame_html_ab5a07d3ae27c716bd30f55034ca67d2f"><div class="ttname"><a href="structFrame.html#ab5a07d3ae27c716bd30f55034ca67d2f">Frame::pushInt</a></div><div class="ttdeci">void pushInt(int32_t v)</div><div class="ttdef"><b>Definição</b> <a href="Frame_8hpp_source.html#l00057">Frame.hpp:57</a></div></div>
+<div class="ttc" id="astructFrame_html_ad8d46d006e88803e2d2f2467ada74396"><div class="ttname"><a href="structFrame.html#ad8d46d006e88803e2d2f2467ada74396">Frame::pushLong</a></div><div class="ttdeci">void pushLong(int64_t v)</div><div class="ttdef"><b>Definição</b> <a href="Frame_8hpp_source.html#l00075">Frame.hpp:75</a></div></div>
+<div class="ttc" id="astructFrame_html_ae2880c0257b4f5b80ad33d659bdfcdfe"><div class="ttname"><a href="structFrame.html#ae2880c0257b4f5b80ad33d659bdfcdfe">Frame::popLong</a></div><div class="ttdeci">int64_t popLong()</div><div class="ttdef"><b>Definição</b> <a href="Frame_8hpp_source.html#l00083">Frame.hpp:83</a></div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a class="el" href="dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a class="el" href="dir_1189833f16a6ffde263c34d6d0834dfe.html">jvm</a></li><li class="navelem"><a class="el" href="Instructions__Math_8cpp.html">Instructions_Math.cpp</a></li>
+    <li class="footer">Gerado por <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.8 </li>
+  </ul>
+</div>
+</body>
+</html>

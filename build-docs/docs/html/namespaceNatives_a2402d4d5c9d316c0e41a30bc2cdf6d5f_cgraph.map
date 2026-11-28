@@ -1,0 +1,7 @@
+<map id="Natives::registerAll" name="Natives::registerAll">
+<area shape="rect" id="Node000001" title="Cria e registra todas as classes sintéticas na área de métodos." alt="" coords="5,31,152,56"/>
+<area shape="rect" id="Node000002" href="$classMethodArea.html#a73c30e16cf85d1303b2d7add49ed321c" title="Devolve uma classe já carregada, ou nullptr." alt="" coords="200,5,380,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="152,32,186,28,187,33,153,37"/>
+<area shape="rect" id="Node000003" href="$Value_8cpp.html#adaee66ef07c3bbc742ffc349f5140eea" title="Registra um objeto na tabela global e devolve a referência." alt="" coords="261,55,319,80"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="153,49,248,60,247,65,152,54"/>
+</map>

@@ -53,7 +53,6 @@ int64_t lmul64(int64_t a, int64_t b) {
  * @details Desempilha value2 e value1, soma via uint32_t (sem UB) e
  *          empilha o resultado.
  * @param[in,out] f  Frame corrente.
- * @return     Nada (resultado empilhado).
  * @see Interpreter::execute (chamadora via tabela de handlers)
  */
 void Interpreter::op_iadd(Frame &f) {
@@ -65,7 +64,6 @@ void Interpreter::op_iadd(Frame &f) {
 /**
  * @brief  Executa ladd: soma dois longs (wraparound 64 bits).
  * @param[in,out] f  Frame corrente.
- * @return     Nada.
  */
 void Interpreter::op_ladd(Frame &f) {
     const int64_t v2 = f.popLong();
@@ -76,7 +74,6 @@ void Interpreter::op_ladd(Frame &f) {
 /**
  * @brief  Executa fadd: soma dois floats.
  * @param[in,out] f  Frame corrente.
- * @return     Nada.
  */
 void Interpreter::op_fadd(Frame &f) {
     const float v2 = f.popFloat();
@@ -87,7 +84,6 @@ void Interpreter::op_fadd(Frame &f) {
 /**
  * @brief  Executa dadd: soma dois doubles.
  * @param[in,out] f  Frame corrente.
- * @return     Nada.
  */
 void Interpreter::op_dadd(Frame &f) {
     const double v2 = f.popDouble();
@@ -98,7 +94,6 @@ void Interpreter::op_dadd(Frame &f) {
 /**
  * @brief  Executa isub: subtrai int do topo do segundo (wraparound).
  * @param[in,out] f  Frame corrente.
- * @return     Nada.
  */
 void Interpreter::op_isub(Frame &f) {
     const int32_t v2 = f.popInt();
@@ -109,7 +104,6 @@ void Interpreter::op_isub(Frame &f) {
 /**
  * @brief  Executa lsub: subtrai longs (wraparound 64 bits).
  * @param[in,out] f  Frame corrente.
- * @return     Nada.
  */
 void Interpreter::op_lsub(Frame &f) {
     const int64_t v2 = f.popLong();
@@ -120,7 +114,6 @@ void Interpreter::op_lsub(Frame &f) {
 /**
  * @brief  Executa fsub: subtrai floats.
  * @param[in,out] f  Frame corrente.
- * @return     Nada.
  */
 void Interpreter::op_fsub(Frame &f) {
     const float v2 = f.popFloat();
@@ -131,7 +124,6 @@ void Interpreter::op_fsub(Frame &f) {
 /**
  * @brief  Executa dsub: subtrai doubles.
  * @param[in,out] f  Frame corrente.
- * @return     Nada.
  */
 void Interpreter::op_dsub(Frame &f) {
     const double v2 = f.popDouble();
@@ -142,7 +134,6 @@ void Interpreter::op_dsub(Frame &f) {
 /**
  * @brief  Executa imul: multiplica dois ints (wraparound 32 bits).
  * @param[in,out] f  Frame corrente.
- * @return     Nada.
  */
 void Interpreter::op_imul(Frame &f) {
     const int32_t v2 = f.popInt();
@@ -153,7 +144,6 @@ void Interpreter::op_imul(Frame &f) {
 /**
  * @brief  Executa lmul: multiplica dois longs (wraparound 64 bits).
  * @param[in,out] f  Frame corrente.
- * @return     Nada.
  */
 void Interpreter::op_lmul(Frame &f) {
     const int64_t v2 = f.popLong();
@@ -164,7 +154,6 @@ void Interpreter::op_lmul(Frame &f) {
 /**
  * @brief  Executa fmul: multiplica dois floats.
  * @param[in,out] f  Frame corrente.
- * @return     Nada.
  */
 void Interpreter::op_fmul(Frame &f) {
     const float v2 = f.popFloat();
@@ -175,7 +164,6 @@ void Interpreter::op_fmul(Frame &f) {
 /**
  * @brief  Executa dmul: multiplica dois doubles.
  * @param[in,out] f  Frame corrente.
- * @return     Nada.
  */
 void Interpreter::op_dmul(Frame &f) {
     const double v2 = f.popDouble();
@@ -188,7 +176,6 @@ void Interpreter::op_dmul(Frame &f) {
  * @details Divisor 0 → ArithmeticException "/ by zero";
  *          INT32_MIN / -1 = INT32_MIN (sem UB).
  * @param[in,out] f  Frame corrente.
- * @return     Nada.
  */
 void Interpreter::op_idiv(Frame &f) {
     const int32_t v2 = f.popInt();
@@ -207,7 +194,6 @@ void Interpreter::op_idiv(Frame &f) {
 /**
  * @brief  Executa ldiv: divisão long com exceção e caso MIN/-1.
  * @param[in,out] f  Frame corrente.
- * @return     Nada.
  */
 void Interpreter::op_ldiv(Frame &f) {
     const int64_t v2 = f.popLong();
@@ -226,7 +212,6 @@ void Interpreter::op_ldiv(Frame &f) {
 /**
  * @brief  Executa fdiv: divisão de floats (NÃO lança; dá Inf/NaN).
  * @param[in,out] f  Frame corrente.
- * @return     Nada.
  */
 void Interpreter::op_fdiv(Frame &f) {
     const float v2 = f.popFloat();
@@ -237,7 +222,6 @@ void Interpreter::op_fdiv(Frame &f) {
 /**
  * @brief  Executa ddiv: divisão de doubles (Inf/NaN, sem exceção).
  * @param[in,out] f  Frame corrente.
- * @return     Nada.
  */
 void Interpreter::op_ddiv(Frame &f) {
     const double v2 = f.popDouble();
@@ -250,7 +234,6 @@ void Interpreter::op_ddiv(Frame &f) {
  * @details Divisor 0 → ArithmeticException "/ by zero";
  *          INT32_MIN % -1 = 0.
  * @param[in,out] f  Frame corrente.
- * @return     Nada.
  */
 void Interpreter::op_irem(Frame &f) {
     const int32_t v2 = f.popInt();
@@ -269,7 +252,6 @@ void Interpreter::op_irem(Frame &f) {
 /**
  * @brief  Executa lrem: resto long com exceção e caso MIN/-1.
  * @param[in,out] f  Frame corrente.
- * @return     Nada.
  */
 void Interpreter::op_lrem(Frame &f) {
     const int64_t v2 = f.popLong();
@@ -288,7 +270,6 @@ void Interpreter::op_lrem(Frame &f) {
 /**
  * @brief  Executa frem: resto de floats (std::fmod; NaN, sem exceção).
  * @param[in,out] f  Frame corrente.
- * @return     Nada.
  */
 void Interpreter::op_frem(Frame &f) {
     const float v2 = f.popFloat();
@@ -299,7 +280,6 @@ void Interpreter::op_frem(Frame &f) {
 /**
  * @brief  Executa drem: resto de doubles (std::fmod).
  * @param[in,out] f  Frame corrente.
- * @return     Nada.
  */
 void Interpreter::op_drem(Frame &f) {
     const double v2 = f.popDouble();
@@ -310,7 +290,6 @@ void Interpreter::op_drem(Frame &f) {
 /**
  * @brief  Executa ineg: nega o int do topo (wraparound, sem UB).
  * @param[in,out] f  Frame corrente.
- * @return     Nada.
  */
 void Interpreter::op_ineg(Frame &f) {
     const int32_t v = f.popInt();
@@ -320,7 +299,6 @@ void Interpreter::op_ineg(Frame &f) {
 /**
  * @brief  Executa lneg: nega o long do topo (wraparound 64 bits).
  * @param[in,out] f  Frame corrente.
- * @return     Nada.
  */
 void Interpreter::op_lneg(Frame &f) {
     const int64_t v = f.popLong();
@@ -330,7 +308,6 @@ void Interpreter::op_lneg(Frame &f) {
 /**
  * @brief  Executa fneg: nega o float do topo (troca o bit de sinal).
  * @param[in,out] f  Frame corrente.
- * @return     Nada.
  */
 void Interpreter::op_fneg(Frame &f) {
     f.pushFloat(-f.popFloat());
@@ -339,7 +316,6 @@ void Interpreter::op_fneg(Frame &f) {
 /**
  * @brief  Executa dneg: nega o double do topo.
  * @param[in,out] f  Frame corrente.
- * @return     Nada.
  */
 void Interpreter::op_dneg(Frame &f) {
     f.pushDouble(-f.popDouble());
@@ -348,7 +324,6 @@ void Interpreter::op_dneg(Frame &f) {
 /**
  * @brief  Executa ishl: shift left de int com máscara de 5 bits.
  * @param[in,out] f  Frame corrente.
- * @return     Nada.
  */
 void Interpreter::op_ishl(Frame &f) {
     const int32_t s = f.popInt();
@@ -359,7 +334,6 @@ void Interpreter::op_ishl(Frame &f) {
 /**
  * @brief  Executa lshl: shift left de long com máscara de 6 bits.
  * @param[in,out] f  Frame corrente.
- * @return     Nada.
  */
 void Interpreter::op_lshl(Frame &f) {
     const int32_t s = f.popInt();
@@ -371,7 +345,6 @@ void Interpreter::op_lshl(Frame &f) {
  * @brief  Executa ishr: shift right aritmético de int (sem UB).
  * @details Implementado via complemento para evitar shift negativo.
  * @param[in,out] f  Frame corrente.
- * @return     Nada.
  */
 void Interpreter::op_ishr(Frame &f) {
     const int32_t s = f.popInt() & 31;
@@ -386,7 +359,6 @@ void Interpreter::op_ishr(Frame &f) {
 /**
  * @brief  Executa lshr: shift right aritmético de long.
  * @param[in,out] f  Frame corrente.
- * @return     Nada.
  */
 void Interpreter::op_lshr(Frame &f) {
     const int32_t s = f.popInt() & 63;
@@ -401,7 +373,6 @@ void Interpreter::op_lshr(Frame &f) {
 /**
  * @brief  Executa iushr: shift right lógico de int (sem sinal).
  * @param[in,out] f  Frame corrente.
- * @return     Nada.
  */
 void Interpreter::op_iushr(Frame &f) {
     const int32_t s = f.popInt();
@@ -412,7 +383,6 @@ void Interpreter::op_iushr(Frame &f) {
 /**
  * @brief  Executa lushr: shift right lógico de long.
  * @param[in,out] f  Frame corrente.
- * @return     Nada.
  */
 void Interpreter::op_lushr(Frame &f) {
     const int32_t s = f.popInt();
@@ -423,7 +393,6 @@ void Interpreter::op_lushr(Frame &f) {
 /**
  * @brief  Executa iand: AND bit a bit de ints.
  * @param[in,out] f  Frame corrente.
- * @return     Nada.
  */
 void Interpreter::op_iand(Frame &f) {
     const int32_t v2 = f.popInt();
@@ -434,7 +403,6 @@ void Interpreter::op_iand(Frame &f) {
 /**
  * @brief  Executa land: AND bit a bit de longs.
  * @param[in,out] f  Frame corrente.
- * @return     Nada.
  */
 void Interpreter::op_land(Frame &f) {
     const int64_t v2 = f.popLong();
@@ -445,7 +413,6 @@ void Interpreter::op_land(Frame &f) {
 /**
  * @brief  Executa ior: OR bit a bit de ints.
  * @param[in,out] f  Frame corrente.
- * @return     Nada.
  */
 void Interpreter::op_ior(Frame &f) {
     const int32_t v2 = f.popInt();
@@ -456,7 +423,6 @@ void Interpreter::op_ior(Frame &f) {
 /**
  * @brief  Executa lor: OR bit a bit de longs.
  * @param[in,out] f  Frame corrente.
- * @return     Nada.
  */
 void Interpreter::op_lor(Frame &f) {
     const int64_t v2 = f.popLong();
@@ -467,7 +433,6 @@ void Interpreter::op_lor(Frame &f) {
 /**
  * @brief  Executa ixor: XOR bit a bit de ints.
  * @param[in,out] f  Frame corrente.
- * @return     Nada.
  */
 void Interpreter::op_ixor(Frame &f) {
     const int32_t v2 = f.popInt();
@@ -478,7 +443,6 @@ void Interpreter::op_ixor(Frame &f) {
 /**
  * @brief  Executa lxor: XOR bit a bit de longs.
  * @param[in,out] f  Frame corrente.
- * @return     Nada.
  */
 void Interpreter::op_lxor(Frame &f) {
     const int64_t v2 = f.popLong();

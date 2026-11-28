@@ -16,8 +16,6 @@ std::map<std::string, Ref> g_interned;      ///< Tabela de interning de literais
  * @brief  Registra as ClassRuntime sintéticas usadas para criar Strings.
  * @details Guarda ponteiros globais para que internString/newString possam
  *          preencher o campo `cls` dos objetos criados.
- * @param[in] stringClass  ClassRuntime sintética de java/lang/String.
- * @param[in] sbClass       ClassRuntime sintética de java/lang/StringBuilder.
  */
 void runtimeSetStringClasses(ClassRuntime *stringClass, ClassRuntime *sbClass) {
     g_stringClass = stringClass;
@@ -29,7 +27,6 @@ void runtimeSetStringClasses(ClassRuntime *stringClass, ClassRuntime *sbClass) {
  * @details Consulta a tabela de interning; se o literal ainda não existe,
  *          cria uma JString e registra o Ref. Literais iguais compartilham
  *          o mesmo objeto, como no pool de strings da JVM real.
- * @param[in] value  Conteúdo do literal (UTF-8 do constant pool).
  * @return     Ref da JString internada.
  */
 Ref internString(const std::string &value) {
@@ -46,7 +43,6 @@ Ref internString(const std::string &value) {
  * @brief  Cria uma string sintética NÃO internada (runtime).
  * @details Usada por concat, valueOf, toString e afins: cada chamada
  *          devolve um objeto novo, como na JVM.
- * @param[in] value  Conteúdo inicial.
  * @return     Ref da nova JString.
  */
 Ref newString(const std::string &value) {
@@ -55,8 +51,6 @@ Ref newString(const std::string &value) {
 
 /**
  * @brief  Cria um StringBuilder/StringBuffer sintético com valor inicial.
- * @param[in] cls    Classe sintética do objeto (define o despacho).
- * @param[in] value  Conteúdo inicial (normalmente "").
  * @return     Ref da nova JStringBuilder.
  */
 Ref newStringBuilder(ClassRuntime *cls, const std::string &value) {
@@ -67,9 +61,6 @@ Ref newStringBuilder(ClassRuntime *cls, const std::string &value) {
  * @brief  Constrói o array com `data` zerado no tamanho adequado.
  * @details O vetor data é criado com length * arrayElemSize(elemType)
  *          bytes já zerados (std::vector<uint8_t> inicializa com 0).
- * @param[in] et   Tipo do elemento ('Z'..'[').
- * @param[in] ec   Nome/descritor do elemento para 'L'/'['.
- * @param[in] len  Número de elementos.
  */
 Array::Array(char et, const std::string &ec, int32_t len)
     : HeapObj(HK_ARRAY, nullptr), elemType(et), elemClass(ec), length(len),
@@ -85,7 +76,6 @@ Array::Array(char et, const std::string &ec, int32_t len)
  * @brief  Devolve o tamanho em bytes de um elemento do tipo dado.
  * @details boolean/byte = 1, char/short = 2, int/float/ref = 4,
  *          long/double = 8.
- * @param[in] elemType  'Z','B','C','S','I','F','J','D','L','['
  * @return     Tamanho em bytes do elemento.
  */
 std::size_t arrayElemSize(char elemType) {

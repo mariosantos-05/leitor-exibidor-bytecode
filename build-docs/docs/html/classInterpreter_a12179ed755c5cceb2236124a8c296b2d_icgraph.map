@@ -1,0 +1,9 @@
+<map id="Interpreter::op_wide" name="Interpreter::op_wide">
+<area shape="rect" id="Node000001" title="Executa wide: modifica a instrução seguinte com índice de 16 bits." alt="" coords="453,31,607,56"/>
+<area shape="rect" id="Node000002" href="$classInterpreter.html#afe7a28a4b895c2b7cbc78ec82f162665" title="Preenche a tabela estática de handlers (uma vez)." alt="" coords="251,31,405,56"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="440,46,405,46,405,41,440,41"/>
+<area shape="rect" id="Node000003" href="$classInterpreter.html#a7b6499b23063acd5ee73126637be895c" title="Cria o interpretador ligado a uma área de métodos." alt="" coords="20,5,188,31"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="237,36,188,30,188,25,237,30"/>
+<area shape="rect" id="Node000004" href="$classInterpreter.html#afa86fddae79bf6d74ab96a8eb63ec635" title="Informa se um opcode possui handler implementado." alt="" coords="5,55,203,80"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="237,56,203,59,202,54,237,50"/>
+</map>

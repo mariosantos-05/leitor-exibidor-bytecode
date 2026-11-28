@@ -43,7 +43,7 @@ public:
     /**
      * @brief  Executa o main(String[]) de uma classe e devolve o código de saída.
      *
-     * @details Carrega a classe, roda o <clinit> (utilização ativa do
+     * @details Carrega a classe, roda o `<clinit>` (utilização ativa do
      *          main), cria o array de Strings com os argumentos do
      *          programa e invoca o método via invokeMethod. Exceções não
      *          capturadas são impressas em stderr no formato da JVM e o
@@ -58,7 +58,7 @@ public:
     /**
      * @brief  Invoca um método Java empilhando um frame e executando até retornar.
      *
-     * @details Usado por <clinit> e por nativas que precisam chamar código
+     * @details Usado por `<clinit>` e por nativas que precisam chamar código
      *          Java (ex.: println(Object) chamando toString()). Os
      *          argumentos já vêm na ordem dos locals (this em args[0],
      *          quando houver). O valor de retorno termina na pilha do

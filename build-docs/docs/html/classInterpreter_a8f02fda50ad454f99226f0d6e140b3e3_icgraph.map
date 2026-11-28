@@ -1,0 +1,5 @@
+<map id="Interpreter::area" name="Interpreter::area">
+<area shape="rect" id="Node000001" title="Acesso à área de métodos (usado pelas nativas)." alt="" coords="221,5,349,31"/>
+<area shape="rect" id="Node000002" href="$classInterpreter.html#a7b6499b23063acd5ee73126637be895c" title="Cria o interpretador ligado a uma área de métodos." alt="" coords="5,5,173,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="208,21,174,21,174,15,208,15"/>
+</map>

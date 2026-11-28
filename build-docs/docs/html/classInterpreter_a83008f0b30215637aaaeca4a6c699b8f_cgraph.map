@@ -1,0 +1,13 @@
+<map id="Interpreter::op_i2l" name="Interpreter::op_i2l">
+<area shape="rect" id="Node000001" title="Executa i2l: converte int em long (extensão de sinal)." alt="" coords="5,31,144,56"/>
+<area shape="rect" id="Node000002" href="$structFrame.html#a28254a984aca17b364838f3ff43e879b" title=" " alt="" coords="203,5,315,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="144,31,189,25,190,30,144,36"/>
+<area shape="rect" id="Node000004" href="$structFrame.html#ad8d46d006e88803e2d2f2467ada74396" title=" " alt="" coords="192,55,325,80"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="144,50,179,54,178,60,144,55"/>
+<area shape="rect" id="Node000003" href="$structFrame.html#ac7edd0a3466edafa702fc1f3f086a525" title=" " alt="" coords="377,5,472,31"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="315,15,363,15,363,21,315,21"/>
+<area shape="rect" id="Node000005" href="$Value_8cpp.html#a5eaeddedd33227afcd5536648e32431b" title="Divide um long em dois slots (hi e lo)." alt="" coords="377,55,473,80"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="325,65,363,65,363,70,325,70"/>
+<area shape="rect" id="Node000006" href="$structFrame.html#ad28f45fa016c69c1522fae8b9fae772e" title=" " alt="" coords="373,104,476,129"/>
+<area shape="poly" id="edge5_Node000004_Node000006" title=" " alt="" coords="303,77,369,97,367,102,301,83"/>
+</map>

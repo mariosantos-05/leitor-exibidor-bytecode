@@ -1,0 +1,13 @@
+<map id="Interpreter::op_ifgt" name="Interpreter::op_ifgt">
+<area shape="rect" id="Node000001" title="Executa ifgt: desvia se o int do topo é maior que zero." alt="" coords="5,31,149,56"/>
+<area shape="rect" id="Node000002" href="$structFrame.html#a28254a984aca17b364838f3ff43e879b" title=" " alt="" coords="213,5,325,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="149,31,199,24,200,30,150,36"/>
+<area shape="rect" id="Node000004" href="$classInterpreter.html#ae3013bcbc2280ca8e5691ff2d3e43ba4" title="Lê 2 bytes big&#45;endian com sinal." alt="" coords="197,55,341,80"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="150,50,184,54,184,59,149,55"/>
+<area shape="rect" id="Node000003" href="$structFrame.html#ac7edd0a3466edafa702fc1f3f086a525" title=" " alt="" coords="415,5,510,31"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="326,15,402,15,402,21,326,21"/>
+<area shape="rect" id="Node000005" href="$classInterpreter.html#a300c63c3e7e61becf65f956417e7c49a" title="Lê 2 bytes big&#45;endian sem sinal." alt="" coords="389,55,536,80"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="342,65,375,65,375,70,342,70"/>
+<area shape="rect" id="Node000006" href="$classInterpreter.html#af85adc01348ad8242b34d301ab4d0d87" title="Lê 1 byte sem sinal." alt="" coords="584,55,731,80"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="536,65,570,65,570,70,536,70"/>
+</map>

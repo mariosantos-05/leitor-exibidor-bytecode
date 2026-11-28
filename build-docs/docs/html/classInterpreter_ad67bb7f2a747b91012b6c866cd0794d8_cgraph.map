@@ -1,0 +1,13 @@
+<map id="Interpreter::op_sipush" name="Interpreter::op_sipush">
+<area shape="rect" id="Node000001" title="Executa sipush: empilha short com sinal estendido." alt="" coords="5,31,169,56"/>
+<area shape="rect" id="Node000002" href="$structFrame.html#ab5a07d3ae27c716bd30f55034ca67d2f" title=" " alt="" coords="230,5,349,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="169,30,216,24,216,30,170,36"/>
+<area shape="rect" id="Node000004" href="$classInterpreter.html#ae3013bcbc2280ca8e5691ff2d3e43ba4" title="Lê 2 bytes big&#45;endian com sinal." alt="" coords="217,55,361,80"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="170,50,204,55,203,60,169,56"/>
+<area shape="rect" id="Node000003" href="$structFrame.html#ad28f45fa016c69c1522fae8b9fae772e" title=" " alt="" coords="431,5,534,31"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="349,15,418,15,418,21,349,21"/>
+<area shape="rect" id="Node000005" href="$classInterpreter.html#a300c63c3e7e61becf65f956417e7c49a" title="Lê 2 bytes big&#45;endian sem sinal." alt="" coords="409,55,556,80"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="362,65,395,65,395,70,362,70"/>
+<area shape="rect" id="Node000006" href="$classInterpreter.html#af85adc01348ad8242b34d301ab4d0d87" title="Lê 1 byte sem sinal." alt="" coords="604,55,751,80"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="556,65,590,65,590,70,556,70"/>
+</map>

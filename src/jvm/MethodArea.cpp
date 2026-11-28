@@ -10,7 +10,6 @@
  * @brief  Cria a área apontando para o diretório do classpath.
  * @details Apenas guarda o diretório; as classes são carregadas sob
  *          demanda por load().
- * @param[in] classpathDir  Diretório onde procurar os arquivos .class.
  */
 MethodArea::MethodArea(const std::string &classpathDir)
     : dir_(classpathDir) {}
@@ -29,7 +28,6 @@ ClassRuntime *MethodArea::findLoaded(const std::string &className) {
  * @brief  Registra uma classe sintética criada por Natives.cpp.
  * @details Insere na tabela interna, substituindo uma entrada anterior
  *          se houver (não ocorre na prática: o registro é feito uma vez).
- * @param[in] c  Classe sintética já configurada.
  * @return     O próprio ponteiro registrado.
  */
 ClassRuntime *MethodArea::registerSynthetic(ClassRuntime *c) {
@@ -48,7 +46,6 @@ ClassRuntime *MethodArea::registerSynthetic(ClassRuntime *c) {
  *          com ClassReader, carrega a superclasse primeiro (recursão),
  *          registra as interfaces e calcula o layout de campos.
  *
- * @param[in] className  Nome interno ("pkg/Nome").
  * @return     ClassRuntime da classe carregada.
  * @throws std::runtime_error se o arquivo não existir ou for inválido.
  */
@@ -107,9 +104,8 @@ ClassRuntime *MethodArea::load(const std::string &className) {
  *          vetor `statics`; campos de instância recebem slotIndex a
  *          partir de instanceSlotBase (total herdado). long/double
  *          consomem 2 slots. Por fim, aplica os atributos ConstantValue
- *          dos campos static (preparação, antes do <clinit>).
+ *          dos campos static (preparação, antes do `<clinit>`).
  *
- * @param[in,out] c  Classe cujo ClassFile já foi lido.
  */
 void MethodArea::layoutFields(ClassRuntime *c) {
     const ClassFile &cf = *c->cf;
@@ -197,15 +193,13 @@ void MethodArea::layoutFields(ClassRuntime *c) {
 }
 
 /**
- * @brief  Executa <clinit> da superclasse e depois da classe, uma vez.
+ * @brief  Executa `<clinit>` da superclasse e depois da classe, uma vez.
  *
  * @details Algoritmo: se já inicializada, retorna. Marca initialized
- *          ANTES de executar (evita loop em <clinit> recursivo).
- *          Inicializa a superclasse primeiro e então roda o <clinit>
+ *          ANTES de executar (evita loop em `<clinit>` recursivo).
+ *          Inicializa a superclasse primeiro e então roda o `<clinit>`
  *          ()V da própria classe, se existir, via Interpreter::invokeMethod.
  *
- * @param[in] c   Classe a inicializar.
- * @param[in] vm  Interpretador (para invocar o <clinit>).
  */
 void MethodArea::ensureInitialized(ClassRuntime *c, Interpreter &vm) {
     if (c == nullptr || c->initialized) {
@@ -237,9 +231,6 @@ void MethodArea::ensureInitialized(ClassRuntime *c, Interpreter &vm) {
  *          ocorrência encontrada (o método da subclasse sombreia o da
  *          superclasse — base do polimorfismo).
  *
- * @param[in] c     Classe onde começa a busca.
- * @param[in] name  Nome do método.
- * @param[in] desc  Descritor do método.
  * @return     Resolução; owner == nullptr significa não encontrado.
  */
 MethodRef MethodArea::resolveMethod(ClassRuntime *c, const std::string &name,
@@ -278,10 +269,6 @@ MethodRef MethodArea::resolveMethod(ClassRuntime *c, const std::string &name,
  *          ownFields por nome E descritor. O slotIndex devolvido é o
  *          absoluto definido pelo dono — campos herdados não são copiados.
  *
- * @param[in] c     Classe onde começa a busca.
- * @param[in] name  Nome do campo.
- * @param[in] desc  Descritor do campo.
- * @param[out] owner Recebe a classe que declara o campo.
  * @return     Descrição do campo, ou nullptr se não encontrado.
  */
 const FieldSlotInfo *MethodArea::findField(ClassRuntime *c, const std::string &name,
@@ -305,8 +292,6 @@ const FieldSlotInfo *MethodArea::findField(ClassRuntime *c, const std::string &n
  *          compara o nome da classe e consulta as interfaces declaradas
  *          (recursivamente) contra o alvo.
  *
- * @param[in] c           Classe candidata.
- * @param[in] targetName  Nome interno do alvo.
  * @return     true se c é do alvo, subclasse ou implementadora.
  */
 bool MethodArea::isSubclassOf(ClassRuntime *c, const std::string &targetName) {
@@ -328,8 +313,6 @@ bool MethodArea::isSubclassOf(ClassRuntime *c, const std::string &targetName) {
  *          devolve true; senão carrega a interface e desce na cadeia de
  *          interfaces dela (interface pode estender interface).
  *
- * @param[in] k           Classe cujas interfaces serão examinadas.
- * @param[in] targetName  Nome interno do alvo.
  * @return     true se alguma interface (ou ancestral dela) é o alvo.
  */
 bool MethodArea::implementsInterface(ClassRuntime *k, const std::string &targetName) {

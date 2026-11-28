@@ -1,0 +1,15 @@
+<map id="Interpreter::op_fcmpl" name="Interpreter::op_fcmpl">
+<area shape="rect" id="Node000001" title="Executa fcmpl: compara floats; NaN → &#45;1." alt="" coords="5,80,164,105"/>
+<area shape="rect" id="Node000002" href="$Instructions__Compare_8cpp.html#a5fe0e39529d73ae8fa4d6f9b0e1db2c3" title="Compara dois floats com a política de NaN dada." alt="" coords="212,80,323,105"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="164,90,198,90,198,95,164,95"/>
+<area shape="rect" id="Node000003" href="$structFrame.html#a3d2582af7cefcd86671ba28047685a1b" title=" " alt="" coords="371,55,499,80"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="323,82,357,76,357,82,323,87"/>
+<area shape="rect" id="Node000006" href="$structFrame.html#ab5a07d3ae27c716bd30f55034ca67d2f" title=" " alt="" coords="375,104,494,129"/>
+<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="323,98,362,104,361,109,323,103"/>
+<area shape="rect" id="Node000004" href="$structFrame.html#ac7edd0a3466edafa702fc1f3f086a525" title=" " alt="" coords="551,5,645,31"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="477,52,541,32,543,37,478,57"/>
+<area shape="rect" id="Node000005" href="$Value_8cpp.html#a7d36c536ac06534cd221ee984b6253ab" title="Converte os bits de um slot de volta para float." alt="" coords="551,55,645,80"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="499,65,538,65,538,70,499,70"/>
+<area shape="rect" id="Node000007" href="$structFrame.html#ad28f45fa016c69c1522fae8b9fae772e" title=" " alt="" coords="547,104,649,129"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="494,114,533,114,533,119,494,119"/>
+</map>

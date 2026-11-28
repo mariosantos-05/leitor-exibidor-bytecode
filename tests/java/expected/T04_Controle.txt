@@ -1,0 +1,26 @@
+conceito: C
+while soma 0..4: 10
+do-while iteracoes: 3
+for aninhado total: 36
+break rotulado achado: 23
+continue/break rotulado soma: 16
+switch denso -1: fora
+switch denso 0: zero
+switch denso 1: um
+switch denso 2: dois
+switch denso 3: tres
+switch denso 4: quatro
+switch denso 5: cinco
+switch denso 6: seis
+switch denso 7: sete
+switch denso 8: oito
+switch denso 9: nove
+switch denso 10: fora
+switch esparso -5: menos cinco
+switch esparso 3: tres
+switch esparso 100: cem
+switch esparso 1000: mil
+switch esparso 0: default
+switch esparso -1: default
+ternario paridade: impar
+ternario maior: 15

@@ -64,7 +64,7 @@ struct ClassRuntime {
     ClassFile *cf;                 ///< Estrutura lida do .class; nullptr p/ sintéticas.
     ClassRuntime *super;           ///< Superclasse; nullptr só para java/lang/Object.
     bool synthetic;                ///< true para classes simuladas em C++.
-    bool initialized;              ///< <clinit> já executado?
+    bool initialized;              ///< `<clinit>` já executado?
     std::vector<Slot> statics;     ///< Valores dos campos static DESTA classe.
     std::vector<FieldSlotInfo> ownFields;    ///< Campos declarados AQUI.
     int instanceSlotBase;          ///< Total de slots de instância da superclasse.
@@ -122,7 +122,7 @@ public:
     /**
      * @brief  Carrega (ou recupera) uma classe pelo nome interno.
      *
-     * @details Carrega a superclasse primeiro. Não executa <clinit>
+     * @details Carrega a superclasse primeiro. Não executa `<clinit>`
      *          (isso é feito por ensureInitialized na primeira
      *          utilização ativa). Nomes "java/..." não registrados viram
      *          sintéticas vazias.
@@ -133,13 +133,13 @@ public:
     ClassRuntime *load(const std::string &className);
 
     /**
-     * @brief  Executa <clinit> da superclasse e depois da classe, uma vez.
+     * @brief  Executa `<clinit>` da superclasse e depois da classe, uma vez.
      *
      * @details Marca initialized ANTES de executar (guarda contra
-     *          <clinit> recursivo). Classes sintéticas já nascem
+     *          `<clinit>` recursivo). Classes sintéticas já nascem
      *          inicializadas.
      * @param[in] c   Classe a inicializar.
-     * @param[in] vm  Interpretador (para invocar o <clinit>).
+     * @param[in] vm  Interpretador (para invocar o `<clinit>`).
      */
     void ensureInitialized(ClassRuntime *c, Interpreter &vm);
 

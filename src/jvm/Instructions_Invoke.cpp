@@ -26,11 +26,6 @@
  *          push_back a referência f do chamador fica inválida (o vector
  *          pode realocar) — nada pode tocá-la.
  *
- * @param[in,out] f            Frame do chamador.
- * @param[in] resolveClass  Classe onde começa a resolução.
- * @param[in] name         Nome do método.
- * @param[in] desc         Descritor do método.
- * @param[in] hasThis      true se leva `this` (virtual/special/interface).
  */
 void Interpreter::dispatchInvoke(Frame &f, ClassRuntime *resolveClass,
                                 const std::string &name, const std::string &desc,
@@ -109,7 +104,6 @@ RefNames resolveRefNames(const ConstantPool &cp, u2 index) {
  *          e reescrita.
  *
  * @param[in,out] f  Frame corrente.
- * @return     Nada (empilha frame da chamada ou executa nativa).
  * @see Interpreter::dispatchInvoke
  */
 void Interpreter::op_invokevirtual(Frame &f) {
@@ -135,12 +129,11 @@ void Interpreter::op_invokevirtual(Frame &f) {
  * @brief  Executa invokespecial: resolução estática na classe indicada.
  *
  * @details Algoritmo: lê o Methodref e resolve nome+descritor a partir
- *          da classe indicada no CP (construtores <init>, métodos
+ *          da classe indicada no CP (construtores `<init>`, métodos
  *          private e super.metodo() — o javac emite a superclasse como
  *          classe indicada), sem olhar a classe real do objeto.
  *
  * @param[in,out] f  Frame corrente.
- * @return     Nada (empilha frame da chamada ou executa nativa).
  * @see Interpreter::dispatchInvoke
  */
 void Interpreter::op_invokespecial(Frame &f) {
@@ -151,22 +144,22 @@ void Interpreter::op_invokespecial(Frame &f) {
 }
 
 /**
- * @brief  Executa invokestatic: método de classe, com <clinit>.
+ * @brief  Executa invokestatic: método de classe, com `<clinit>`.
  *
  * @details Algoritmo: lê o Methodref, carrega e INICIALIZA a classe
- *          indicada (primeira utilização ativa roda o <clinit>) e
+ *          indicada (primeira utilização ativa roda o `<clinit>`) e
  *          resolve estaticamente. Não leva `this`.
  *
  * @param[in,out] f  Frame corrente.
- * @return     Nada (empilha frame da chamada ou executa nativa).
  * @see Interpreter::dispatchInvoke
  */
 void Interpreter::op_invokestatic(Frame &f) {
     const u2 index = readU2(f);
     const RefNames names = resolveRefNames(*f.cp, index);
     ClassRuntime *start = area_.load(names.cls);
+    // Utilização ativa: roda <clinit> (pode realocar frames_ — re-adquire).
     area_.ensureInitialized(start, *this);
-    dispatchInvoke(f, start, names.name, names.desc, false);
+    dispatchInvoke(frames_.back(), start, names.name, names.desc, false);
 }
 
 /**
@@ -178,7 +171,6 @@ void Interpreter::op_invokestatic(Frame &f) {
  *          de interface são despachados como virtuais.
  *
  * @param[in,out] f  Frame corrente.
- * @return     Nada (empilha frame da chamada ou executa nativa).
  * @see Interpreter::dispatchInvoke
  */
 void Interpreter::op_invokeinterface(Frame &f) {

@@ -15,14 +15,12 @@
 /**
  * @brief  Executa nop: não faz nada (o laço já avançou o pc).
  * @param[in,out] f  Frame corrente (não alterado).
- * @return     Nada.
  */
 void Interpreter::op_nop(Frame &) {}
 
 /**
  * @brief  Executa aconst_null: empilha null.
  * @param[in,out] f  Frame corrente.
- * @return     Nada (ref 0 empilhada).
  */
 void Interpreter::op_aconst_null(Frame &f) {
     f.pushRef(0);
@@ -31,7 +29,6 @@ void Interpreter::op_aconst_null(Frame &f) {
 /**
  * @brief  Executa iconst_m1: empilha o int -1.
  * @param[in,out] f  Frame corrente.
- * @return     Nada.
  */
 void Interpreter::op_iconst_m1(Frame &f) {
     f.pushInt(-1);
@@ -40,7 +37,6 @@ void Interpreter::op_iconst_m1(Frame &f) {
 /**
  * @brief  Executa iconst_0: empilha o int 0.
  * @param[in,out] f  Frame corrente.
- * @return     Nada.
  */
 void Interpreter::op_iconst_0(Frame &f) {
     f.pushInt(0);
@@ -49,7 +45,6 @@ void Interpreter::op_iconst_0(Frame &f) {
 /**
  * @brief  Executa iconst_1: empilha o int 1.
  * @param[in,out] f  Frame corrente.
- * @return     Nada.
  */
 void Interpreter::op_iconst_1(Frame &f) {
     f.pushInt(1);
@@ -58,7 +53,6 @@ void Interpreter::op_iconst_1(Frame &f) {
 /**
  * @brief  Executa iconst_2: empilha o int 2.
  * @param[in,out] f  Frame corrente.
- * @return     Nada.
  */
 void Interpreter::op_iconst_2(Frame &f) {
     f.pushInt(2);
@@ -67,7 +61,6 @@ void Interpreter::op_iconst_2(Frame &f) {
 /**
  * @brief  Executa iconst_3: empilha o int 3.
  * @param[in,out] f  Frame corrente.
- * @return     Nada.
  */
 void Interpreter::op_iconst_3(Frame &f) {
     f.pushInt(3);
@@ -76,7 +69,6 @@ void Interpreter::op_iconst_3(Frame &f) {
 /**
  * @brief  Executa iconst_4: empilha o int 4.
  * @param[in,out] f  Frame corrente.
- * @return     Nada.
  */
 void Interpreter::op_iconst_4(Frame &f) {
     f.pushInt(4);
@@ -85,7 +77,6 @@ void Interpreter::op_iconst_4(Frame &f) {
 /**
  * @brief  Executa iconst_5: empilha o int 5.
  * @param[in,out] f  Frame corrente.
- * @return     Nada.
  */
 void Interpreter::op_iconst_5(Frame &f) {
     f.pushInt(5);
@@ -94,7 +85,6 @@ void Interpreter::op_iconst_5(Frame &f) {
 /**
  * @brief  Executa lconst_0: empilha o long 0 (2 slots).
  * @param[in,out] f  Frame corrente.
- * @return     Nada.
  */
 void Interpreter::op_lconst_0(Frame &f) {
     f.pushLong(0);
@@ -103,7 +93,6 @@ void Interpreter::op_lconst_0(Frame &f) {
 /**
  * @brief  Executa lconst_1: empilha o long 1 (2 slots).
  * @param[in,out] f  Frame corrente.
- * @return     Nada.
  */
 void Interpreter::op_lconst_1(Frame &f) {
     f.pushLong(1);
@@ -112,7 +101,6 @@ void Interpreter::op_lconst_1(Frame &f) {
 /**
  * @brief  Executa fconst_0: empilha o float 0.0f.
  * @param[in,out] f  Frame corrente.
- * @return     Nada.
  */
 void Interpreter::op_fconst_0(Frame &f) {
     f.pushFloat(0.0f);
@@ -121,7 +109,6 @@ void Interpreter::op_fconst_0(Frame &f) {
 /**
  * @brief  Executa fconst_1: empilha o float 1.0f.
  * @param[in,out] f  Frame corrente.
- * @return     Nada.
  */
 void Interpreter::op_fconst_1(Frame &f) {
     f.pushFloat(1.0f);
@@ -130,7 +117,6 @@ void Interpreter::op_fconst_1(Frame &f) {
 /**
  * @brief  Executa fconst_2: empilha o float 2.0f.
  * @param[in,out] f  Frame corrente.
- * @return     Nada.
  */
 void Interpreter::op_fconst_2(Frame &f) {
     f.pushFloat(2.0f);
@@ -139,7 +125,6 @@ void Interpreter::op_fconst_2(Frame &f) {
 /**
  * @brief  Executa dconst_0: empilha o double 0.0 (2 slots).
  * @param[in,out] f  Frame corrente.
- * @return     Nada.
  */
 void Interpreter::op_dconst_0(Frame &f) {
     f.pushDouble(0.0);
@@ -148,7 +133,6 @@ void Interpreter::op_dconst_0(Frame &f) {
 /**
  * @brief  Executa dconst_1: empilha o double 1.0 (2 slots).
  * @param[in,out] f  Frame corrente.
- * @return     Nada.
  */
 void Interpreter::op_dconst_1(Frame &f) {
     f.pushDouble(1.0);
@@ -158,7 +142,6 @@ void Interpreter::op_dconst_1(Frame &f) {
  * @brief  Executa bipush: empilha byte com sinal estendido.
  * @details Lê 1 byte de operando e empilha como int.
  * @param[in,out] f  Frame corrente.
- * @return     Nada.
  */
 void Interpreter::op_bipush(Frame &f) {
     f.pushInt(static_cast<int32_t>(readS1(f)));
@@ -168,7 +151,6 @@ void Interpreter::op_bipush(Frame &f) {
  * @brief  Executa sipush: empilha short com sinal estendido.
  * @details Lê 2 bytes big-endian e empilha como int.
  * @param[in,out] f  Frame corrente.
- * @return     Nada.
  */
 void Interpreter::op_sipush(Frame &f) {
     f.pushInt(static_cast<int32_t>(readS2(f)));
@@ -182,8 +164,6 @@ void Interpreter::op_sipush(Frame &f) {
  *          (mesmo conteúdo → mesmo Ref, para `==` de literais) e Class
  *          empilha um objeto sintético com o nome da classe.
  *
- * @param[in,out] f      Frame corrente.
- * @param[in] index  Índice 1-based no constant pool.
  */
 void Interpreter::loadConstant(Frame &f, u2 index) {
     const CpInfo &entry = f.cp->at(index);
@@ -213,7 +193,6 @@ void Interpreter::loadConstant(Frame &f, u2 index) {
 /**
  * @brief  Executa ldc: carrega constante com índice de 1 byte.
  * @param[in,out] f  Frame corrente.
- * @return     Nada.
  * @see Interpreter::loadConstant
  */
 void Interpreter::op_ldc(Frame &f) {
@@ -223,7 +202,6 @@ void Interpreter::op_ldc(Frame &f) {
 /**
  * @brief  Executa ldc_w: carrega constante com índice de 2 bytes.
  * @param[in,out] f  Frame corrente.
- * @return     Nada.
  * @see Interpreter::loadConstant
  */
 void Interpreter::op_ldc_w(Frame &f) {
@@ -235,7 +213,6 @@ void Interpreter::op_ldc_w(Frame &f) {
  * @details Lê o índice de 2 bytes e empilha o valor de 8 bytes em dois
  *          slots (hi primeiro).
  * @param[in,out] f  Frame corrente.
- * @return     Nada.
  */
 void Interpreter::op_ldc2_w(Frame &f) {
     const u2 index = readU2(f);

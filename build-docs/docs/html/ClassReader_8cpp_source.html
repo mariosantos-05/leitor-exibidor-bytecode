@@ -1,0 +1,422 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pt-BR">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>JVM - Software Básico UnB 2026/2: Código-Fonte de /root/unb/leitor-exibidor-bytecode/src/bytecode_viewer/ClassReader.cpp</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="resize.js"></script>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">JVM - Software Básico UnB 2026/2<span id="projectnumber">&#160;0.1.0</span>
+   </div>
+   <div id="projectbrief">Leitor-exibidor de bytecode e interpretador JVM (C++11)</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Gerado por Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function() {
+  initMenu('',true,false,'search.php','Busca');
+  $(document).ready(function() { init_search(); });
+});
+/* @license-end */
+</script>
+<div id="main-nav"></div>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(document).ready(function() { init_codefold(0); });
+/* @license-end */
+</script>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(document).ready(function(){initNavTree('ClassReader_8cpp_source.html',''); initResizable(); });
+/* @license-end */
+</script>
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Carregando...</div>
+<div class="SRStatus" id="Searching">Procurando...</div>
+<div class="SRStatus" id="NoMatches">Nenhuma entrada encontrado</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">ClassReader.cpp</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="ClassReader_8cpp.html">Ir para a documentação desse arquivo.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="preprocessor">#include &quot;<a class="code" href="ClassReader_8hpp.html">bytecode_viewer/ClassReader.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span> </div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="preprocessor">#include &lt;fstream&gt;</span></div>
+<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="preprocessor">#include &lt;sstream&gt;</span></div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="preprocessor">#include &lt;stdexcept&gt;</span></div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span> </div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span><span class="keyword">namespace </span>{</div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span> </div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="comment">// Lê uma entrada individual da constant pool seguindo a ordem definida pela JVM.</span></div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><a class="code hl_struct" href="structCpInfo.html">CpInfo</a> parseNextConstantPoolEntry(std::istream &amp;input) {</div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span>    <a class="code hl_struct" href="structCpInfo.html">CpInfo</a> entry;</div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span>    entry.<a class="code hl_variable" href="structCpInfo.html#aa3157ac49fcbcdf83f56a09b638007a9">tag</a> = <a class="code hl_function" href="Common_8hpp.html#a9556c015ce439895e17d1295d7672c4a">readU1</a>(input);</div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span> </div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span>    <span class="keywordflow">switch</span> (entry.<a class="code hl_variable" href="structCpInfo.html#aa3157ac49fcbcdf83f56a09b638007a9">tag</a>) {</div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span>        <span class="keywordflow">case</span> 1: { <span class="comment">// CONSTANT_Utf8</span></div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span>            <span class="keyword">const</span> <a class="code hl_typedef" href="Common_8hpp.html#afea45f27dec1707a71156b28cc246398">u2</a> utf8_length = <a class="code hl_function" href="Common_8hpp.html#a3715476ca781d7973215d490a9cc8089">readU2</a>(input);</div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span>            <span class="keyword">const</span> std::vector&lt;u1&gt; bytes = <a class="code hl_function" href="Common_8hpp.html#a092e0c94d31f75f00c8a9475fedab397">readBytes</a>(input, utf8_length);</div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span>            entry.<a class="code hl_variable" href="structCpInfo.html#ae2e031c150bb697189726b9ab7df625b">utf8_value</a> = std::string(bytes.begin(), bytes.end());</div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span>            <span class="keywordflow">break</span>;</div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span>        }</div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span>        <span class="keywordflow">case</span> 7:   <span class="comment">// CONSTANT_Class</span></div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span>        <span class="keywordflow">case</span> 8:   <span class="comment">// CONSTANT_String</span></div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span>        <span class="keywordflow">case</span> 16:  <span class="comment">// CONSTANT_MethodType</span></div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span>            entry.<a class="code hl_variable" href="structCpInfo.html#a7c66bfba720bc97a08e4d809688dbfbd">index1</a> = <a class="code hl_function" href="Common_8hpp.html#a3715476ca781d7973215d490a9cc8089">readU2</a>(input);</div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span>            <span class="keywordflow">break</span>;</div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span>        <span class="keywordflow">case</span> 3:   <span class="comment">// CONSTANT_Integer</span></div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span>        <span class="keywordflow">case</span> 4:   <span class="comment">// CONSTANT_Float</span></div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span>            entry.<a class="code hl_variable" href="structCpInfo.html#a89af12a388a845bd77a804db98489597">bytes</a> = <a class="code hl_function" href="Common_8hpp.html#a092e0c94d31f75f00c8a9475fedab397">readBytes</a>(input, 4);</div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span>            <span class="keywordflow">break</span>;</div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span>        <span class="keywordflow">case</span> 5:   <span class="comment">// CONSTANT_Long</span></div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span>        <span class="keywordflow">case</span> 6:   <span class="comment">// CONSTANT_Double</span></div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span>            entry.<a class="code hl_variable" href="structCpInfo.html#a89af12a388a845bd77a804db98489597">bytes</a> = <a class="code hl_function" href="Common_8hpp.html#a092e0c94d31f75f00c8a9475fedab397">readBytes</a>(input, 8);</div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span>            <span class="keywordflow">break</span>;</div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span>        <span class="keywordflow">case</span> 9:   <span class="comment">// CONSTANT_Fieldref</span></div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>        <span class="keywordflow">case</span> 10:  <span class="comment">// CONSTANT_Methodref</span></div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span>        <span class="keywordflow">case</span> 11:  <span class="comment">// CONSTANT_InterfaceMethodref</span></div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>        <span class="keywordflow">case</span> 12:  <span class="comment">// CONSTANT_NameAndType</span></div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>        <span class="keywordflow">case</span> 18:  <span class="comment">// CONSTANT_InvokeDynamic</span></div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>            entry.<a class="code hl_variable" href="structCpInfo.html#a7c66bfba720bc97a08e4d809688dbfbd">index1</a> = <a class="code hl_function" href="Common_8hpp.html#a3715476ca781d7973215d490a9cc8089">readU2</a>(input);</div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>            entry.<a class="code hl_variable" href="structCpInfo.html#a8c765218d8d57da8874c5cdbfa5d68ea">index2</a> = <a class="code hl_function" href="Common_8hpp.html#a3715476ca781d7973215d490a9cc8089">readU2</a>(input);</div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>            <span class="keywordflow">break</span>;</div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>        <span class="keywordflow">case</span> 15:  <span class="comment">// CONSTANT_MethodHandle</span></div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>            entry.<a class="code hl_variable" href="structCpInfo.html#a7c66bfba720bc97a08e4d809688dbfbd">index1</a> = <a class="code hl_function" href="Common_8hpp.html#a9556c015ce439895e17d1295d7672c4a">readU1</a>(input);</div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>            entry.<a class="code hl_variable" href="structCpInfo.html#a8c765218d8d57da8874c5cdbfa5d68ea">index2</a> = <a class="code hl_function" href="Common_8hpp.html#a3715476ca781d7973215d490a9cc8089">readU2</a>(input);</div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>            <span class="keywordflow">break</span>;</div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>        <span class="keywordflow">default</span>:</div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>            <span class="keywordflow">throw</span> std::runtime_error(<span class="stringliteral">&quot;Unknown Constant Pool tag: &quot;</span> + std::to_string(<span class="keyword">static_cast&lt;</span><span class="keywordtype">int</span><span class="keyword">&gt;</span>(entry.<a class="code hl_variable" href="structCpInfo.html#aa3157ac49fcbcdf83f56a09b638007a9">tag</a>)));</div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>    }</div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span> </div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>    <span class="keywordflow">return</span> entry;</div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>}</div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span> </div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>} <span class="comment">// namespace</span></div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span> </div>
+<div class="foldopen" id="foldopen00055" data-start="{" data-end="}">
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno"><a class="line" href="classClassReader.html#a44de096439b90cdf5413a6885bf26e1c">   55</a></span><a class="code hl_struct" href="structAttributeInfo.html">AttributeInfo</a> <a class="code hl_function" href="classClassReader.html#a44de096439b90cdf5413a6885bf26e1c">ClassReader::readAttribute</a>(std::istream &amp;input) {</div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>    <a class="code hl_struct" href="structAttributeInfo.html">AttributeInfo</a> attribute;</div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>    attribute.<a class="code hl_variable" href="structAttributeInfo.html#abed663c64b06c81bcfdc064d47ba44df">name_index</a> = <a class="code hl_function" href="Common_8hpp.html#a3715476ca781d7973215d490a9cc8089">readU2</a>(input);</div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>    <span class="keyword">const</span> <a class="code hl_typedef" href="Common_8hpp.html#a833a4cbac5a1dc57bb21af7ad806da26">u4</a> attribute_length = <a class="code hl_function" href="Common_8hpp.html#aaa74e08a67d1e83de376e15139234dce">readU4</a>(input);</div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>    attribute.<a class="code hl_variable" href="structAttributeInfo.html#a57baa4bf25f6b596a515c5facae4ee07">info</a> = <a class="code hl_function" href="Common_8hpp.html#a092e0c94d31f75f00c8a9475fedab397">readBytes</a>(input, attribute_length);</div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>    <span class="keywordflow">return</span> attribute;</div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>}</div>
+</div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span> </div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span><span class="comment">// O fluxo deve estar posicionado logo após o campo attribute_length,</span></div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span><span class="comment">// apontando para o início do payload do atributo Code.</span></div>
+<div class="foldopen" id="foldopen00065" data-start="{" data-end="}">
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno"><a class="line" href="classClassReader.html#aa86150b803a62b027dc4edb38ede7d87">   65</a></span><a class="code hl_struct" href="structCodeAttribute.html">CodeAttribute</a> <a class="code hl_function" href="classClassReader.html#aa86150b803a62b027dc4edb38ede7d87">ClassReader::readCodeAttribute</a>(std::istream &amp;input) {</div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>    <a class="code hl_struct" href="structCodeAttribute.html">CodeAttribute</a> code_attribute;</div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span> </div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>    code_attribute.<a class="code hl_variable" href="structCodeAttribute.html#a61e8f2685ef2bb170d72e402a0e72ca2">max_stack</a> = <a class="code hl_function" href="Common_8hpp.html#a3715476ca781d7973215d490a9cc8089">readU2</a>(input);</div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>    code_attribute.<a class="code hl_variable" href="structCodeAttribute.html#a1407b9bddee5eca9e0b0b20fbf1a8f1f">max_locals</a> = <a class="code hl_function" href="Common_8hpp.html#a3715476ca781d7973215d490a9cc8089">readU2</a>(input);</div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span> </div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>    <span class="keyword">const</span> <a class="code hl_typedef" href="Common_8hpp.html#a833a4cbac5a1dc57bb21af7ad806da26">u4</a> code_length = <a class="code hl_function" href="Common_8hpp.html#aaa74e08a67d1e83de376e15139234dce">readU4</a>(input);</div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>    code_attribute.<a class="code hl_variable" href="structCodeAttribute.html#a6a6e0483444ca1f4be9a2297cad358de">code</a> = <a class="code hl_function" href="Common_8hpp.html#a092e0c94d31f75f00c8a9475fedab397">readBytes</a>(input, code_length);</div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span> </div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>    <span class="keyword">const</span> <a class="code hl_typedef" href="Common_8hpp.html#afea45f27dec1707a71156b28cc246398">u2</a> exception_table_length = <a class="code hl_function" href="Common_8hpp.html#a3715476ca781d7973215d490a9cc8089">readU2</a>(input);</div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>    code_attribute.<a class="code hl_variable" href="structCodeAttribute.html#a05956d5a34d1cd87cc37aa290ff7a5ef">exception_table</a>.reserve(exception_table_length);</div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>    <span class="keywordflow">for</span> (<a class="code hl_typedef" href="Common_8hpp.html#afea45f27dec1707a71156b28cc246398">u2</a> index = 0; index &lt; exception_table_length; ++index) {</div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span>        <a class="code hl_struct" href="structExceptionTableEntry.html">ExceptionTableEntry</a> entry;</div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span>        entry.<a class="code hl_variable" href="structExceptionTableEntry.html#ad939950860008ba13bf54ed144fdfa32">start_pc</a> = <a class="code hl_function" href="Common_8hpp.html#a3715476ca781d7973215d490a9cc8089">readU2</a>(input);</div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span>        entry.<a class="code hl_variable" href="structExceptionTableEntry.html#a57b422fdcc34de08254925b5919c4fe8">end_pc</a> = <a class="code hl_function" href="Common_8hpp.html#a3715476ca781d7973215d490a9cc8089">readU2</a>(input);</div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span>        entry.<a class="code hl_variable" href="structExceptionTableEntry.html#af4e72a74dcb39975681a6128a253d894">handler_pc</a> = <a class="code hl_function" href="Common_8hpp.html#a3715476ca781d7973215d490a9cc8089">readU2</a>(input);</div>
+<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>        entry.<a class="code hl_variable" href="structExceptionTableEntry.html#ad66def4d4f40c5812130aa12aa83a10f">catch_type</a> = <a class="code hl_function" href="Common_8hpp.html#a3715476ca781d7973215d490a9cc8089">readU2</a>(input);</div>
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span>        code_attribute.<a class="code hl_variable" href="structCodeAttribute.html#a05956d5a34d1cd87cc37aa290ff7a5ef">exception_table</a>.push_back(entry);</div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span>    }</div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span> </div>
+<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span>    <span class="keyword">const</span> <a class="code hl_typedef" href="Common_8hpp.html#afea45f27dec1707a71156b28cc246398">u2</a> nested_attribute_count = <a class="code hl_function" href="Common_8hpp.html#a3715476ca781d7973215d490a9cc8089">readU2</a>(input);</div>
+<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span>    code_attribute.<a class="code hl_variable" href="structCodeAttribute.html#a65147e72dc7f3b6c9f7ec44cdc2f8656">attributes</a>.reserve(nested_attribute_count);</div>
+<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span>    <span class="keywordflow">for</span> (<a class="code hl_typedef" href="Common_8hpp.html#afea45f27dec1707a71156b28cc246398">u2</a> index = 0; index &lt; nested_attribute_count; ++index) {</div>
+<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span>        code_attribute.<a class="code hl_variable" href="structCodeAttribute.html#a65147e72dc7f3b6c9f7ec44cdc2f8656">attributes</a>.push_back(<a class="code hl_function" href="classClassReader.html#a44de096439b90cdf5413a6885bf26e1c">readAttribute</a>(input));</div>
+<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span>    }</div>
+<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span> </div>
+<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span>    <span class="keywordflow">return</span> code_attribute;</div>
+<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span>}</div>
+</div>
+<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span> </div>
+<div class="foldopen" id="foldopen00094" data-start="{" data-end="}">
+<div class="line"><a id="l00094" name="l00094"></a><span class="lineno"><a class="line" href="classClassReader.html#a6a89d6a3500ca17dd46d1b91883dc67c">   94</a></span><a class="code hl_struct" href="structClassFile.html">ClassFile</a> <a class="code hl_function" href="classClassReader.html#a6a89d6a3500ca17dd46d1b91883dc67c">ClassReader::read</a>(std::istream &amp;input)<span class="keyword"> const </span>{</div>
+<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span>    <a class="code hl_struct" href="structClassFile.html">ClassFile</a> class_file;</div>
+<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span> </div>
+<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span>    class_file.<a class="code hl_variable" href="structClassFile.html#a09085e9db513dae2f46da6e0a26c1b59">magic</a> = <a class="code hl_function" href="Common_8hpp.html#aaa74e08a67d1e83de376e15139234dce">readU4</a>(input);</div>
+<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span>    <span class="keywordflow">if</span> (class_file.<a class="code hl_variable" href="structClassFile.html#a09085e9db513dae2f46da6e0a26c1b59">magic</a> != 0xCAFEBABE) {</div>
+<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span>        <span class="keywordflow">throw</span> std::runtime_error(<span class="stringliteral">&quot;Invalid class file: magic number 0xCAFEBABE not found.&quot;</span>);</div>
+<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span>    }</div>
+<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span> </div>
+<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span>    class_file.<a class="code hl_variable" href="structClassFile.html#af0db7b0ea01cb9cea2cee177ca81df09">minor_version</a> = <a class="code hl_function" href="Common_8hpp.html#a3715476ca781d7973215d490a9cc8089">readU2</a>(input);</div>
+<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span>    class_file.<a class="code hl_variable" href="structClassFile.html#abede9cb937e65072517d0ee6e26e2757">major_version</a> = <a class="code hl_function" href="Common_8hpp.html#a3715476ca781d7973215d490a9cc8089">readU2</a>(input);</div>
+<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span> </div>
+<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span>    <span class="keyword">const</span> <a class="code hl_typedef" href="Common_8hpp.html#afea45f27dec1707a71156b28cc246398">u2</a> constant_pool_count = <a class="code hl_function" href="Common_8hpp.html#a3715476ca781d7973215d490a9cc8089">readU2</a>(input);</div>
+<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span>    std::vector&lt;CpInfo&gt; constant_pool_entries;</div>
+<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span>    constant_pool_entries.push_back(<a class="code hl_struct" href="structCpInfo.html">CpInfo</a>());</div>
+<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span> </div>
+<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span>    <span class="keywordflow">for</span> (<a class="code hl_typedef" href="Common_8hpp.html#afea45f27dec1707a71156b28cc246398">u2</a> index = 1; index &lt; constant_pool_count; ++index) {</div>
+<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span>        <a class="code hl_struct" href="structCpInfo.html">CpInfo</a> entry = parseNextConstantPoolEntry(input);</div>
+<div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span>        constant_pool_entries.push_back(entry);</div>
+<div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span> </div>
+<div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span>        <span class="comment">// A JVM reserva dois slots consecutivos para CONSTANT_Long e CONSTANT_Double.</span></div>
+<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span>        <span class="keywordflow">if</span> (entry.<a class="code hl_variable" href="structCpInfo.html#aa3157ac49fcbcdf83f56a09b638007a9">tag</a> == 5 || entry.<a class="code hl_variable" href="structCpInfo.html#aa3157ac49fcbcdf83f56a09b638007a9">tag</a> == 6) {</div>
+<div class="line"><a id="l00115" name="l00115"></a><span class="lineno">  115</span>            constant_pool_entries.push_back(<a class="code hl_struct" href="structCpInfo.html">CpInfo</a>());</div>
+<div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span>            ++index;</div>
+<div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span>        }</div>
+<div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span>    }</div>
+<div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span>    class_file.<a class="code hl_variable" href="structClassFile.html#a86e88f1efc5c824f060b6d708496eb44">constant_pool</a> = <a class="code hl_class" href="classConstantPool.html">ConstantPool</a>(constant_pool_entries);</div>
+<div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span> </div>
+<div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span>    class_file.<a class="code hl_variable" href="structClassFile.html#ae88db578147f7ee0d6fc1aeacb341854">access_flags</a> = <a class="code hl_function" href="Common_8hpp.html#a3715476ca781d7973215d490a9cc8089">readU2</a>(input);</div>
+<div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span>    class_file.<a class="code hl_variable" href="structClassFile.html#a2d33db0a560a71b94bc572dd1e4ec03a">this_class</a> = <a class="code hl_function" href="Common_8hpp.html#a3715476ca781d7973215d490a9cc8089">readU2</a>(input);</div>
+<div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span>    class_file.<a class="code hl_variable" href="structClassFile.html#a5f6c11c0ccb02fd992b5c102725253ec">super_class</a> = <a class="code hl_function" href="Common_8hpp.html#a3715476ca781d7973215d490a9cc8089">readU2</a>(input);</div>
+<div class="line"><a id="l00124" name="l00124"></a><span class="lineno">  124</span> </div>
+<div class="line"><a id="l00125" name="l00125"></a><span class="lineno">  125</span>    <span class="keyword">const</span> <a class="code hl_typedef" href="Common_8hpp.html#afea45f27dec1707a71156b28cc246398">u2</a> interfaces_count = <a class="code hl_function" href="Common_8hpp.html#a3715476ca781d7973215d490a9cc8089">readU2</a>(input);</div>
+<div class="line"><a id="l00126" name="l00126"></a><span class="lineno">  126</span>    class_file.<a class="code hl_variable" href="structClassFile.html#a1009dcff6b691164e7b52db5fb7c0d8d">interfaces</a>.reserve(interfaces_count);</div>
+<div class="line"><a id="l00127" name="l00127"></a><span class="lineno">  127</span>    <span class="keywordflow">for</span> (<a class="code hl_typedef" href="Common_8hpp.html#afea45f27dec1707a71156b28cc246398">u2</a> index = 0; index &lt; interfaces_count; ++index) {</div>
+<div class="line"><a id="l00128" name="l00128"></a><span class="lineno">  128</span>        class_file.<a class="code hl_variable" href="structClassFile.html#a1009dcff6b691164e7b52db5fb7c0d8d">interfaces</a>.push_back(<a class="code hl_function" href="Common_8hpp.html#a3715476ca781d7973215d490a9cc8089">readU2</a>(input));</div>
+<div class="line"><a id="l00129" name="l00129"></a><span class="lineno">  129</span>    }</div>
+<div class="line"><a id="l00130" name="l00130"></a><span class="lineno">  130</span> </div>
+<div class="line"><a id="l00131" name="l00131"></a><span class="lineno">  131</span>    <span class="keyword">const</span> <a class="code hl_typedef" href="Common_8hpp.html#afea45f27dec1707a71156b28cc246398">u2</a> fields_count = <a class="code hl_function" href="Common_8hpp.html#a3715476ca781d7973215d490a9cc8089">readU2</a>(input);</div>
+<div class="line"><a id="l00132" name="l00132"></a><span class="lineno">  132</span>    class_file.<a class="code hl_variable" href="structClassFile.html#a0c24a1f13a2c2247ece0e922186610d1">fields</a>.reserve(fields_count);</div>
+<div class="line"><a id="l00133" name="l00133"></a><span class="lineno">  133</span>    <span class="keywordflow">for</span> (<a class="code hl_typedef" href="Common_8hpp.html#afea45f27dec1707a71156b28cc246398">u2</a> index = 0; index &lt; fields_count; ++index) {</div>
+<div class="line"><a id="l00134" name="l00134"></a><span class="lineno">  134</span>        <a class="code hl_struct" href="structFieldInfo.html">FieldInfo</a> field;</div>
+<div class="line"><a id="l00135" name="l00135"></a><span class="lineno">  135</span>        field.<a class="code hl_variable" href="structFieldInfo.html#a53a4aa52197cdf868920188c44341601">access_flags</a> = <a class="code hl_function" href="Common_8hpp.html#a3715476ca781d7973215d490a9cc8089">readU2</a>(input);</div>
+<div class="line"><a id="l00136" name="l00136"></a><span class="lineno">  136</span>        field.<a class="code hl_variable" href="structFieldInfo.html#aac883016304b17f133a938e695edebfc">name_index</a> = <a class="code hl_function" href="Common_8hpp.html#a3715476ca781d7973215d490a9cc8089">readU2</a>(input);</div>
+<div class="line"><a id="l00137" name="l00137"></a><span class="lineno">  137</span>        field.<a class="code hl_variable" href="structFieldInfo.html#a335317fb237ef111d23da1b3a5c9a485">descriptor_index</a> = <a class="code hl_function" href="Common_8hpp.html#a3715476ca781d7973215d490a9cc8089">readU2</a>(input);</div>
+<div class="line"><a id="l00138" name="l00138"></a><span class="lineno">  138</span> </div>
+<div class="line"><a id="l00139" name="l00139"></a><span class="lineno">  139</span>        <span class="keyword">const</span> <a class="code hl_typedef" href="Common_8hpp.html#afea45f27dec1707a71156b28cc246398">u2</a> field_attribute_count = <a class="code hl_function" href="Common_8hpp.html#a3715476ca781d7973215d490a9cc8089">readU2</a>(input);</div>
+<div class="line"><a id="l00140" name="l00140"></a><span class="lineno">  140</span>        field.<a class="code hl_variable" href="structFieldInfo.html#a041badc88018a6a7abcd7156f4015737">attributes</a>.reserve(field_attribute_count);</div>
+<div class="line"><a id="l00141" name="l00141"></a><span class="lineno">  141</span>        <span class="keywordflow">for</span> (<a class="code hl_typedef" href="Common_8hpp.html#afea45f27dec1707a71156b28cc246398">u2</a> attribute_index = 0; attribute_index &lt; field_attribute_count; ++attribute_index) {</div>
+<div class="line"><a id="l00142" name="l00142"></a><span class="lineno">  142</span>            field.<a class="code hl_variable" href="structFieldInfo.html#a041badc88018a6a7abcd7156f4015737">attributes</a>.push_back(<a class="code hl_function" href="classClassReader.html#a44de096439b90cdf5413a6885bf26e1c">readAttribute</a>(input));</div>
+<div class="line"><a id="l00143" name="l00143"></a><span class="lineno">  143</span>        }</div>
+<div class="line"><a id="l00144" name="l00144"></a><span class="lineno">  144</span>        class_file.<a class="code hl_variable" href="structClassFile.html#a0c24a1f13a2c2247ece0e922186610d1">fields</a>.push_back(field);</div>
+<div class="line"><a id="l00145" name="l00145"></a><span class="lineno">  145</span>    }</div>
+<div class="line"><a id="l00146" name="l00146"></a><span class="lineno">  146</span> </div>
+<div class="line"><a id="l00147" name="l00147"></a><span class="lineno">  147</span>    <span class="keyword">const</span> <a class="code hl_typedef" href="Common_8hpp.html#afea45f27dec1707a71156b28cc246398">u2</a> methods_count = <a class="code hl_function" href="Common_8hpp.html#a3715476ca781d7973215d490a9cc8089">readU2</a>(input);</div>
+<div class="line"><a id="l00148" name="l00148"></a><span class="lineno">  148</span>    class_file.<a class="code hl_variable" href="structClassFile.html#a26c5b8c943590be5aab6fcd235e5d0f0">methods</a>.reserve(methods_count);</div>
+<div class="line"><a id="l00149" name="l00149"></a><span class="lineno">  149</span>    <span class="keywordflow">for</span> (<a class="code hl_typedef" href="Common_8hpp.html#afea45f27dec1707a71156b28cc246398">u2</a> index = 0; index &lt; methods_count; ++index) {</div>
+<div class="line"><a id="l00150" name="l00150"></a><span class="lineno">  150</span>        <a class="code hl_struct" href="structMethodInfo.html">MethodInfo</a> method;</div>
+<div class="line"><a id="l00151" name="l00151"></a><span class="lineno">  151</span>        method.<a class="code hl_variable" href="structMethodInfo.html#a68a112ac52f02a6b1ff15715143077fb">access_flags</a> = <a class="code hl_function" href="Common_8hpp.html#a3715476ca781d7973215d490a9cc8089">readU2</a>(input);</div>
+<div class="line"><a id="l00152" name="l00152"></a><span class="lineno">  152</span>        method.<a class="code hl_variable" href="structMethodInfo.html#a94746fe9807a020ab41d8dfd05e73d99">name_index</a> = <a class="code hl_function" href="Common_8hpp.html#a3715476ca781d7973215d490a9cc8089">readU2</a>(input);</div>
+<div class="line"><a id="l00153" name="l00153"></a><span class="lineno">  153</span>        method.<a class="code hl_variable" href="structMethodInfo.html#aee11633dad0ef0ac0f3ffee6c866a269">descriptor_index</a> = <a class="code hl_function" href="Common_8hpp.html#a3715476ca781d7973215d490a9cc8089">readU2</a>(input);</div>
+<div class="line"><a id="l00154" name="l00154"></a><span class="lineno">  154</span>        method.<a class="code hl_variable" href="structMethodInfo.html#ac90ce355076b03e54d9b93bf5a476f31">has_code</a> = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00155" name="l00155"></a><span class="lineno">  155</span> </div>
+<div class="line"><a id="l00156" name="l00156"></a><span class="lineno">  156</span>        <span class="keyword">const</span> <a class="code hl_typedef" href="Common_8hpp.html#afea45f27dec1707a71156b28cc246398">u2</a> method_attribute_count = <a class="code hl_function" href="Common_8hpp.html#a3715476ca781d7973215d490a9cc8089">readU2</a>(input);</div>
+<div class="line"><a id="l00157" name="l00157"></a><span class="lineno">  157</span>        method.<a class="code hl_variable" href="structMethodInfo.html#a434d5939352e76485112b4c8ab2c38d6">attributes</a>.reserve(method_attribute_count);</div>
+<div class="line"><a id="l00158" name="l00158"></a><span class="lineno">  158</span>        <span class="keywordflow">for</span> (<a class="code hl_typedef" href="Common_8hpp.html#afea45f27dec1707a71156b28cc246398">u2</a> attribute_index = 0; attribute_index &lt; method_attribute_count; ++attribute_index) {</div>
+<div class="line"><a id="l00159" name="l00159"></a><span class="lineno">  159</span>            <a class="code hl_struct" href="structAttributeInfo.html">AttributeInfo</a> attribute = <a class="code hl_function" href="classClassReader.html#a44de096439b90cdf5413a6885bf26e1c">readAttribute</a>(input);</div>
+<div class="line"><a id="l00160" name="l00160"></a><span class="lineno">  160</span>            <span class="keyword">const</span> std::string attribute_name = class_file.<a class="code hl_variable" href="structClassFile.html#a86e88f1efc5c824f060b6d708496eb44">constant_pool</a>.<a class="code hl_function" href="classConstantPool.html#ab2ab1d99a43ba1bd5b71aa541e820821">utf8</a>(attribute.<a class="code hl_variable" href="structAttributeInfo.html#abed663c64b06c81bcfdc064d47ba44df">name_index</a>);</div>
+<div class="line"><a id="l00161" name="l00161"></a><span class="lineno">  161</span> </div>
+<div class="line"><a id="l00162" name="l00162"></a><span class="lineno">  162</span>            <span class="keywordflow">if</span> (attribute_name == <span class="stringliteral">&quot;Code&quot;</span>) {</div>
+<div class="line"><a id="l00163" name="l00163"></a><span class="lineno">  163</span>                std::string raw_data(attribute.<a class="code hl_variable" href="structAttributeInfo.html#a57baa4bf25f6b596a515c5facae4ee07">info</a>.begin(), attribute.<a class="code hl_variable" href="structAttributeInfo.html#a57baa4bf25f6b596a515c5facae4ee07">info</a>.end());</div>
+<div class="line"><a id="l00164" name="l00164"></a><span class="lineno">  164</span>                std::istringstream code_input(raw_data);</div>
+<div class="line"><a id="l00165" name="l00165"></a><span class="lineno">  165</span>                method.<a class="code hl_variable" href="structMethodInfo.html#a22591fbefc58829d8bcb905c63499e6e">code</a> = <a class="code hl_function" href="classClassReader.html#aa86150b803a62b027dc4edb38ede7d87">readCodeAttribute</a>(code_input);</div>
+<div class="line"><a id="l00166" name="l00166"></a><span class="lineno">  166</span>                method.<a class="code hl_variable" href="structMethodInfo.html#ac90ce355076b03e54d9b93bf5a476f31">has_code</a> = <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00167" name="l00167"></a><span class="lineno">  167</span>            } <span class="keywordflow">else</span> {</div>
+<div class="line"><a id="l00168" name="l00168"></a><span class="lineno">  168</span>                method.<a class="code hl_variable" href="structMethodInfo.html#a434d5939352e76485112b4c8ab2c38d6">attributes</a>.push_back(attribute);</div>
+<div class="line"><a id="l00169" name="l00169"></a><span class="lineno">  169</span>            }</div>
+<div class="line"><a id="l00170" name="l00170"></a><span class="lineno">  170</span>        }</div>
+<div class="line"><a id="l00171" name="l00171"></a><span class="lineno">  171</span>        class_file.<a class="code hl_variable" href="structClassFile.html#a26c5b8c943590be5aab6fcd235e5d0f0">methods</a>.push_back(method);</div>
+<div class="line"><a id="l00172" name="l00172"></a><span class="lineno">  172</span>    }</div>
+<div class="line"><a id="l00173" name="l00173"></a><span class="lineno">  173</span> </div>
+<div class="line"><a id="l00174" name="l00174"></a><span class="lineno">  174</span>    <span class="keyword">const</span> <a class="code hl_typedef" href="Common_8hpp.html#afea45f27dec1707a71156b28cc246398">u2</a> class_attribute_count = <a class="code hl_function" href="Common_8hpp.html#a3715476ca781d7973215d490a9cc8089">readU2</a>(input);</div>
+<div class="line"><a id="l00175" name="l00175"></a><span class="lineno">  175</span>    class_file.<a class="code hl_variable" href="structClassFile.html#a0911fbe348c36c4200718a5702de01f3">attributes</a>.reserve(class_attribute_count);</div>
+<div class="line"><a id="l00176" name="l00176"></a><span class="lineno">  176</span>    <span class="keywordflow">for</span> (<a class="code hl_typedef" href="Common_8hpp.html#afea45f27dec1707a71156b28cc246398">u2</a> index = 0; index &lt; class_attribute_count; ++index) {</div>
+<div class="line"><a id="l00177" name="l00177"></a><span class="lineno">  177</span>        class_file.<a class="code hl_variable" href="structClassFile.html#a0911fbe348c36c4200718a5702de01f3">attributes</a>.push_back(<a class="code hl_function" href="classClassReader.html#a44de096439b90cdf5413a6885bf26e1c">readAttribute</a>(input));</div>
+<div class="line"><a id="l00178" name="l00178"></a><span class="lineno">  178</span>    }</div>
+<div class="line"><a id="l00179" name="l00179"></a><span class="lineno">  179</span> </div>
+<div class="line"><a id="l00180" name="l00180"></a><span class="lineno">  180</span>    <span class="keywordflow">return</span> class_file;</div>
+<div class="line"><a id="l00181" name="l00181"></a><span class="lineno">  181</span>}</div>
+</div>
+<div class="line"><a id="l00182" name="l00182"></a><span class="lineno">  182</span> </div>
+<div class="foldopen" id="foldopen00183" data-start="{" data-end="}">
+<div class="line"><a id="l00183" name="l00183"></a><span class="lineno"><a class="line" href="classClassReader.html#a41a9b8c552315265fcf1e478e01fe6b4">  183</a></span><a class="code hl_struct" href="structClassFile.html">ClassFile</a> <a class="code hl_function" href="classClassReader.html#a41a9b8c552315265fcf1e478e01fe6b4">ClassReader::readFile</a>(<span class="keyword">const</span> std::string &amp;path)<span class="keyword"> const </span>{</div>
+<div class="line"><a id="l00184" name="l00184"></a><span class="lineno">  184</span>    std::ifstream input(path.c_str(), std::ios::binary);</div>
+<div class="line"><a id="l00185" name="l00185"></a><span class="lineno">  185</span>    <span class="keywordflow">if</span> (!input) {</div>
+<div class="line"><a id="l00186" name="l00186"></a><span class="lineno">  186</span>        <span class="keywordflow">throw</span> std::runtime_error(<span class="stringliteral">&quot;unable to open class file: &quot;</span> + path);</div>
+<div class="line"><a id="l00187" name="l00187"></a><span class="lineno">  187</span>    }</div>
+<div class="line"><a id="l00188" name="l00188"></a><span class="lineno">  188</span>    <a class="code hl_struct" href="structClassFile.html">ClassFile</a> cf = <a class="code hl_function" href="classClassReader.html#a6a89d6a3500ca17dd46d1b91883dc67c">read</a>(input);</div>
+<div class="line"><a id="l00189" name="l00189"></a><span class="lineno">  189</span>    <a class="code hl_function" href="classClassReader.html#aa869f17dc088809373069e3cb6103fe8">validateFileName</a>(path, cf);</div>
+<div class="line"><a id="l00190" name="l00190"></a><span class="lineno">  190</span>    <span class="keywordflow">return</span> cf;</div>
+<div class="line"><a id="l00191" name="l00191"></a><span class="lineno">  191</span>}</div>
+</div>
+<div class="line"><a id="l00192" name="l00192"></a><span class="lineno">  192</span> </div>
+<div class="line"><a id="l00193" name="l00193"></a><span class="lineno">  193</span><span class="comment">// Verifica se o nome do arquivo corresponde à classe declarada em this_class.</span></div>
+<div class="line"><a id="l00194" name="l00194"></a><span class="lineno">  194</span><span class="comment">// Ex: &quot;exemplos/Somar.class&quot; deve conter a classe &quot;Somar&quot; (ou &quot;pacote/Somar&quot;).</span></div>
+<div class="line"><a id="l00195" name="l00195"></a><span class="lineno">  195</span><span class="comment">// Classes aninhadas usam o nome binário completo (ex: &quot;Externa$Interna.class&quot;).</span></div>
+<div class="foldopen" id="foldopen00196" data-start="{" data-end="}">
+<div class="line"><a id="l00196" name="l00196"></a><span class="lineno"><a class="line" href="classClassReader.html#aa869f17dc088809373069e3cb6103fe8">  196</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="classClassReader.html#aa869f17dc088809373069e3cb6103fe8">ClassReader::validateFileName</a>(<span class="keyword">const</span> std::string &amp;path, <span class="keyword">const</span> <a class="code hl_struct" href="structClassFile.html">ClassFile</a> &amp;cf) {</div>
+<div class="line"><a id="l00197" name="l00197"></a><span class="lineno">  197</span>    <span class="comment">// Remove o diretório (aceita &#39;/&#39; e &#39;\\&#39; para funcionar no Windows)</span></div>
+<div class="line"><a id="l00198" name="l00198"></a><span class="lineno">  198</span>    std::string file_name = path;</div>
+<div class="line"><a id="l00199" name="l00199"></a><span class="lineno">  199</span>    std::size_t slash_pos = file_name.find_last_of(<span class="stringliteral">&quot;/\\&quot;</span>);</div>
+<div class="line"><a id="l00200" name="l00200"></a><span class="lineno">  200</span>    <span class="keywordflow">if</span> (slash_pos != std::string::npos) {</div>
+<div class="line"><a id="l00201" name="l00201"></a><span class="lineno">  201</span>        file_name = file_name.substr(slash_pos + 1);</div>
+<div class="line"><a id="l00202" name="l00202"></a><span class="lineno">  202</span>    }</div>
+<div class="line"><a id="l00203" name="l00203"></a><span class="lineno">  203</span> </div>
+<div class="line"><a id="l00204" name="l00204"></a><span class="lineno">  204</span>    <span class="comment">// Remove a extensão &quot;.class&quot;</span></div>
+<div class="line"><a id="l00205" name="l00205"></a><span class="lineno">  205</span>    <span class="keyword">const</span> std::string extension = <span class="stringliteral">&quot;.class&quot;</span>;</div>
+<div class="line"><a id="l00206" name="l00206"></a><span class="lineno">  206</span>    <span class="keywordflow">if</span> (file_name.size() &gt;= extension.size() &amp;&amp;</div>
+<div class="line"><a id="l00207" name="l00207"></a><span class="lineno">  207</span>        file_name.compare(file_name.size() - extension.size(), extension.size(), extension) == 0) {</div>
+<div class="line"><a id="l00208" name="l00208"></a><span class="lineno">  208</span>        file_name = file_name.substr(0, file_name.size() - extension.size());</div>
+<div class="line"><a id="l00209" name="l00209"></a><span class="lineno">  209</span>    }</div>
+<div class="line"><a id="l00210" name="l00210"></a><span class="lineno">  210</span> </div>
+<div class="line"><a id="l00211" name="l00211"></a><span class="lineno">  211</span>    <span class="comment">// O nome interno usa &#39;/&#39; como separador de pacote (ex: &quot;java/lang/Object&quot;)</span></div>
+<div class="line"><a id="l00212" name="l00212"></a><span class="lineno">  212</span>    std::string class_name = cf.<a class="code hl_function" href="structClassFile.html#a851c713d0119f08ca30f8b24e24688c9">thisClassName</a>();</div>
+<div class="line"><a id="l00213" name="l00213"></a><span class="lineno">  213</span>    std::size_t package_pos = class_name.find_last_of(<span class="charliteral">&#39;/&#39;</span>);</div>
+<div class="line"><a id="l00214" name="l00214"></a><span class="lineno">  214</span>    <span class="keywordflow">if</span> (package_pos != std::string::npos) {</div>
+<div class="line"><a id="l00215" name="l00215"></a><span class="lineno">  215</span>        class_name = class_name.substr(package_pos + 1);</div>
+<div class="line"><a id="l00216" name="l00216"></a><span class="lineno">  216</span>    }</div>
+<div class="line"><a id="l00217" name="l00217"></a><span class="lineno">  217</span> </div>
+<div class="line"><a id="l00218" name="l00218"></a><span class="lineno">  218</span>    <span class="keywordflow">if</span> (file_name != class_name) {</div>
+<div class="line"><a id="l00219" name="l00219"></a><span class="lineno">  219</span>        <span class="keywordflow">throw</span> std::runtime_error(<span class="stringliteral">&quot;class file name &#39;&quot;</span> + file_name +</div>
+<div class="line"><a id="l00220" name="l00220"></a><span class="lineno">  220</span>                                 <span class="stringliteral">&quot;.class&#39; does not match class name &#39;&quot;</span> + cf.<a class="code hl_function" href="structClassFile.html#a851c713d0119f08ca30f8b24e24688c9">thisClassName</a>() + <span class="stringliteral">&quot;&#39;&quot;</span>);</div>
+<div class="line"><a id="l00221" name="l00221"></a><span class="lineno">  221</span>    }</div>
+<div class="line"><a id="l00222" name="l00222"></a><span class="lineno">  222</span>}</div>
+</div>
+<div class="line"><a id="l00223" name="l00223"></a><span class="lineno">  223</span> </div>
+<div class="foldopen" id="foldopen00224" data-start="{" data-end="}">
+<div class="line"><a id="l00224" name="l00224"></a><span class="lineno"><a class="line" href="structClassFile.html#a851c713d0119f08ca30f8b24e24688c9">  224</a></span>std::string <a class="code hl_function" href="structClassFile.html#a851c713d0119f08ca30f8b24e24688c9">ClassFile::thisClassName</a>()<span class="keyword"> const </span>{</div>
+<div class="line"><a id="l00225" name="l00225"></a><span class="lineno">  225</span>    <span class="keywordflow">if</span> (<a class="code hl_variable" href="structClassFile.html#a2d33db0a560a71b94bc572dd1e4ec03a">this_class</a> == 0) {</div>
+<div class="line"><a id="l00226" name="l00226"></a><span class="lineno">  226</span>        <span class="keywordflow">return</span> std::string();</div>
+<div class="line"><a id="l00227" name="l00227"></a><span class="lineno">  227</span>    }</div>
+<div class="line"><a id="l00228" name="l00228"></a><span class="lineno">  228</span>    <span class="keywordflow">return</span> <a class="code hl_variable" href="structClassFile.html#a86e88f1efc5c824f060b6d708496eb44">constant_pool</a>.<a class="code hl_function" href="classConstantPool.html#ab39ecde8901d9754b9fcc033d870544d">className</a>(<a class="code hl_variable" href="structClassFile.html#a2d33db0a560a71b94bc572dd1e4ec03a">this_class</a>);</div>
+<div class="line"><a id="l00229" name="l00229"></a><span class="lineno">  229</span>}</div>
+</div>
+<div class="line"><a id="l00230" name="l00230"></a><span class="lineno">  230</span> </div>
+<div class="foldopen" id="foldopen00231" data-start="{" data-end="}">
+<div class="line"><a id="l00231" name="l00231"></a><span class="lineno"><a class="line" href="structClassFile.html#a3267ce81204b3dd353866c7fb77e24eb">  231</a></span>std::string <a class="code hl_function" href="structClassFile.html#a3267ce81204b3dd353866c7fb77e24eb">ClassFile::superClassName</a>()<span class="keyword"> const </span>{</div>
+<div class="line"><a id="l00232" name="l00232"></a><span class="lineno">  232</span>    <span class="keywordflow">if</span> (<a class="code hl_variable" href="structClassFile.html#a5f6c11c0ccb02fd992b5c102725253ec">super_class</a> == 0) {</div>
+<div class="line"><a id="l00233" name="l00233"></a><span class="lineno">  233</span>        <span class="keywordflow">return</span> std::string();</div>
+<div class="line"><a id="l00234" name="l00234"></a><span class="lineno">  234</span>    }</div>
+<div class="line"><a id="l00235" name="l00235"></a><span class="lineno">  235</span>    <span class="keywordflow">return</span> <a class="code hl_variable" href="structClassFile.html#a86e88f1efc5c824f060b6d708496eb44">constant_pool</a>.<a class="code hl_function" href="classConstantPool.html#ab39ecde8901d9754b9fcc033d870544d">className</a>(<a class="code hl_variable" href="structClassFile.html#a5f6c11c0ccb02fd992b5c102725253ec">super_class</a>);</div>
+<div class="line"><a id="l00236" name="l00236"></a><span class="lineno">  236</span>}</div>
+</div>
+<div class="ttc" id="aClassReader_8hpp_html"><div class="ttname"><a href="ClassReader_8hpp.html">ClassReader.hpp</a></div></div>
+<div class="ttc" id="aCommon_8hpp_html_a092e0c94d31f75f00c8a9475fedab397"><div class="ttname"><a href="Common_8hpp.html#a092e0c94d31f75f00c8a9475fedab397">readBytes</a></div><div class="ttdeci">std::vector&lt; u1 &gt; readBytes(std::istream &amp;input, std::size_t count)</div><div class="ttdef"><b>Definição</b> <a href="Common_8hpp_source.html#l00051">Common.hpp:51</a></div></div>
+<div class="ttc" id="aCommon_8hpp_html_a3715476ca781d7973215d490a9cc8089"><div class="ttname"><a href="Common_8hpp.html#a3715476ca781d7973215d490a9cc8089">readU2</a></div><div class="ttdeci">u2 readU2(std::istream &amp;input)</div><div class="ttdef"><b>Definição</b> <a href="Common_8hpp_source.html#l00039">Common.hpp:39</a></div></div>
+<div class="ttc" id="aCommon_8hpp_html_a833a4cbac5a1dc57bb21af7ad806da26"><div class="ttname"><a href="Common_8hpp.html#a833a4cbac5a1dc57bb21af7ad806da26">u4</a></div><div class="ttdeci">std::uint32_t u4</div><div class="ttdef"><b>Definição</b> <a href="Common_8hpp_source.html#l00026">Common.hpp:26</a></div></div>
+<div class="ttc" id="aCommon_8hpp_html_a9556c015ce439895e17d1295d7672c4a"><div class="ttname"><a href="Common_8hpp.html#a9556c015ce439895e17d1295d7672c4a">readU1</a></div><div class="ttdeci">u1 readU1(std::istream &amp;input)</div><div class="ttdef"><b>Definição</b> <a href="Common_8hpp_source.html#l00030">Common.hpp:30</a></div></div>
+<div class="ttc" id="aCommon_8hpp_html_aaa74e08a67d1e83de376e15139234dce"><div class="ttname"><a href="Common_8hpp.html#aaa74e08a67d1e83de376e15139234dce">readU4</a></div><div class="ttdeci">u4 readU4(std::istream &amp;input)</div><div class="ttdef"><b>Definição</b> <a href="Common_8hpp_source.html#l00045">Common.hpp:45</a></div></div>
+<div class="ttc" id="aCommon_8hpp_html_afea45f27dec1707a71156b28cc246398"><div class="ttname"><a href="Common_8hpp.html#afea45f27dec1707a71156b28cc246398">u2</a></div><div class="ttdeci">std::uint16_t u2</div><div class="ttdef"><b>Definição</b> <a href="Common_8hpp_source.html#l00025">Common.hpp:25</a></div></div>
+<div class="ttc" id="aclassClassReader_html_a41a9b8c552315265fcf1e478e01fe6b4"><div class="ttname"><a href="classClassReader.html#a41a9b8c552315265fcf1e478e01fe6b4">ClassReader::readFile</a></div><div class="ttdeci">ClassFile readFile(const std::string &amp;path) const</div><div class="ttdef"><b>Definição</b> <a href="ClassReader_8cpp_source.html#l00183">ClassReader.cpp:183</a></div></div>
+<div class="ttc" id="aclassClassReader_html_a44de096439b90cdf5413a6885bf26e1c"><div class="ttname"><a href="classClassReader.html#a44de096439b90cdf5413a6885bf26e1c">ClassReader::readAttribute</a></div><div class="ttdeci">static AttributeInfo readAttribute(std::istream &amp;input)</div><div class="ttdef"><b>Definição</b> <a href="ClassReader_8cpp_source.html#l00055">ClassReader.cpp:55</a></div></div>
+<div class="ttc" id="aclassClassReader_html_a6a89d6a3500ca17dd46d1b91883dc67c"><div class="ttname"><a href="classClassReader.html#a6a89d6a3500ca17dd46d1b91883dc67c">ClassReader::read</a></div><div class="ttdeci">ClassFile read(std::istream &amp;input) const</div><div class="ttdef"><b>Definição</b> <a href="ClassReader_8cpp_source.html#l00094">ClassReader.cpp:94</a></div></div>
+<div class="ttc" id="aclassClassReader_html_aa86150b803a62b027dc4edb38ede7d87"><div class="ttname"><a href="classClassReader.html#aa86150b803a62b027dc4edb38ede7d87">ClassReader::readCodeAttribute</a></div><div class="ttdeci">static CodeAttribute readCodeAttribute(std::istream &amp;input)</div><div class="ttdef"><b>Definição</b> <a href="ClassReader_8cpp_source.html#l00065">ClassReader.cpp:65</a></div></div>
+<div class="ttc" id="aclassClassReader_html_aa869f17dc088809373069e3cb6103fe8"><div class="ttname"><a href="classClassReader.html#aa869f17dc088809373069e3cb6103fe8">ClassReader::validateFileName</a></div><div class="ttdeci">static void validateFileName(const std::string &amp;path, const ClassFile &amp;cf)</div><div class="ttdef"><b>Definição</b> <a href="ClassReader_8cpp_source.html#l00196">ClassReader.cpp:196</a></div></div>
+<div class="ttc" id="aclassConstantPool_html"><div class="ttname"><a href="classConstantPool.html">ConstantPool</a></div><div class="ttdef"><b>Definição</b> <a href="ConstantPool_8hpp_source.html#l00035">ConstantPool.hpp:35</a></div></div>
+<div class="ttc" id="aclassConstantPool_html_ab2ab1d99a43ba1bd5b71aa541e820821"><div class="ttname"><a href="classConstantPool.html#ab2ab1d99a43ba1bd5b71aa541e820821">ConstantPool::utf8</a></div><div class="ttdeci">std::string utf8(u2 index) const</div><div class="ttdef"><b>Definição</b> <a href="ConstantPool_8cpp_source.html#l00143">ConstantPool.cpp:143</a></div></div>
+<div class="ttc" id="aclassConstantPool_html_ab39ecde8901d9754b9fcc033d870544d"><div class="ttname"><a href="classConstantPool.html#ab39ecde8901d9754b9fcc033d870544d">ConstantPool::className</a></div><div class="ttdeci">std::string className(u2 index) const</div><div class="ttdef"><b>Definição</b> <a href="ConstantPool_8cpp_source.html#l00152">ConstantPool.cpp:152</a></div></div>
+<div class="ttc" id="astructAttributeInfo_html"><div class="ttname"><a href="structAttributeInfo.html">AttributeInfo</a></div><div class="ttdef"><b>Definição</b> <a href="ClassStructures_8hpp_source.html#l00020">ClassStructures.hpp:20</a></div></div>
+<div class="ttc" id="astructAttributeInfo_html_a57baa4bf25f6b596a515c5facae4ee07"><div class="ttname"><a href="structAttributeInfo.html#a57baa4bf25f6b596a515c5facae4ee07">AttributeInfo::info</a></div><div class="ttdeci">std::vector&lt; u1 &gt; info</div><div class="ttdef"><b>Definição</b> <a href="ClassStructures_8hpp_source.html#l00022">ClassStructures.hpp:22</a></div></div>
+<div class="ttc" id="astructAttributeInfo_html_abed663c64b06c81bcfdc064d47ba44df"><div class="ttname"><a href="structAttributeInfo.html#abed663c64b06c81bcfdc064d47ba44df">AttributeInfo::name_index</a></div><div class="ttdeci">u2 name_index</div><div class="ttdef"><b>Definição</b> <a href="ClassStructures_8hpp_source.html#l00021">ClassStructures.hpp:21</a></div></div>
+<div class="ttc" id="astructClassFile_html"><div class="ttname"><a href="structClassFile.html">ClassFile</a></div><div class="ttdef"><b>Definição</b> <a href="ClassReader_8hpp_source.html#l00021">ClassReader.hpp:21</a></div></div>
+<div class="ttc" id="astructClassFile_html_a09085e9db513dae2f46da6e0a26c1b59"><div class="ttname"><a href="structClassFile.html#a09085e9db513dae2f46da6e0a26c1b59">ClassFile::magic</a></div><div class="ttdeci">u4 magic</div><div class="ttdef"><b>Definição</b> <a href="ClassReader_8hpp_source.html#l00022">ClassReader.hpp:22</a></div></div>
+<div class="ttc" id="astructClassFile_html_a0911fbe348c36c4200718a5702de01f3"><div class="ttname"><a href="structClassFile.html#a0911fbe348c36c4200718a5702de01f3">ClassFile::attributes</a></div><div class="ttdeci">std::vector&lt; AttributeInfo &gt; attributes</div><div class="ttdef"><b>Definição</b> <a href="ClassReader_8hpp_source.html#l00032">ClassReader.hpp:32</a></div></div>
+<div class="ttc" id="astructClassFile_html_a0c24a1f13a2c2247ece0e922186610d1"><div class="ttname"><a href="structClassFile.html#a0c24a1f13a2c2247ece0e922186610d1">ClassFile::fields</a></div><div class="ttdeci">std::vector&lt; FieldInfo &gt; fields</div><div class="ttdef"><b>Definição</b> <a href="ClassReader_8hpp_source.html#l00030">ClassReader.hpp:30</a></div></div>
+<div class="ttc" id="astructClassFile_html_a1009dcff6b691164e7b52db5fb7c0d8d"><div class="ttname"><a href="structClassFile.html#a1009dcff6b691164e7b52db5fb7c0d8d">ClassFile::interfaces</a></div><div class="ttdeci">std::vector&lt; u2 &gt; interfaces</div><div class="ttdef"><b>Definição</b> <a href="ClassReader_8hpp_source.html#l00029">ClassReader.hpp:29</a></div></div>
+<div class="ttc" id="astructClassFile_html_a26c5b8c943590be5aab6fcd235e5d0f0"><div class="ttname"><a href="structClassFile.html#a26c5b8c943590be5aab6fcd235e5d0f0">ClassFile::methods</a></div><div class="ttdeci">std::vector&lt; MethodInfo &gt; methods</div><div class="ttdef"><b>Definição</b> <a href="ClassReader_8hpp_source.html#l00031">ClassReader.hpp:31</a></div></div>
+<div class="ttc" id="astructClassFile_html_a2d33db0a560a71b94bc572dd1e4ec03a"><div class="ttname"><a href="structClassFile.html#a2d33db0a560a71b94bc572dd1e4ec03a">ClassFile::this_class</a></div><div class="ttdeci">u2 this_class</div><div class="ttdef"><b>Definição</b> <a href="ClassReader_8hpp_source.html#l00027">ClassReader.hpp:27</a></div></div>
+<div class="ttc" id="astructClassFile_html_a3267ce81204b3dd353866c7fb77e24eb"><div class="ttname"><a href="structClassFile.html#a3267ce81204b3dd353866c7fb77e24eb">ClassFile::superClassName</a></div><div class="ttdeci">std::string superClassName() const</div><div class="ttdef"><b>Definição</b> <a href="ClassReader_8cpp_source.html#l00231">ClassReader.cpp:231</a></div></div>
+<div class="ttc" id="astructClassFile_html_a5f6c11c0ccb02fd992b5c102725253ec"><div class="ttname"><a href="structClassFile.html#a5f6c11c0ccb02fd992b5c102725253ec">ClassFile::super_class</a></div><div class="ttdeci">u2 super_class</div><div class="ttdef"><b>Definição</b> <a href="ClassReader_8hpp_source.html#l00028">ClassReader.hpp:28</a></div></div>
+<div class="ttc" id="astructClassFile_html_a851c713d0119f08ca30f8b24e24688c9"><div class="ttname"><a href="structClassFile.html#a851c713d0119f08ca30f8b24e24688c9">ClassFile::thisClassName</a></div><div class="ttdeci">std::string thisClassName() const</div><div class="ttdef"><b>Definição</b> <a href="ClassReader_8cpp_source.html#l00224">ClassReader.cpp:224</a></div></div>
+<div class="ttc" id="astructClassFile_html_a86e88f1efc5c824f060b6d708496eb44"><div class="ttname"><a href="structClassFile.html#a86e88f1efc5c824f060b6d708496eb44">ClassFile::constant_pool</a></div><div class="ttdeci">ConstantPool constant_pool</div><div class="ttdef"><b>Definição</b> <a href="ClassReader_8hpp_source.html#l00025">ClassReader.hpp:25</a></div></div>
+<div class="ttc" id="astructClassFile_html_abede9cb937e65072517d0ee6e26e2757"><div class="ttname"><a href="structClassFile.html#abede9cb937e65072517d0ee6e26e2757">ClassFile::major_version</a></div><div class="ttdeci">u2 major_version</div><div class="ttdef"><b>Definição</b> <a href="ClassReader_8hpp_source.html#l00024">ClassReader.hpp:24</a></div></div>
+<div class="ttc" id="astructClassFile_html_ae88db578147f7ee0d6fc1aeacb341854"><div class="ttname"><a href="structClassFile.html#ae88db578147f7ee0d6fc1aeacb341854">ClassFile::access_flags</a></div><div class="ttdeci">u2 access_flags</div><div class="ttdef"><b>Definição</b> <a href="ClassReader_8hpp_source.html#l00026">ClassReader.hpp:26</a></div></div>
+<div class="ttc" id="astructClassFile_html_af0db7b0ea01cb9cea2cee177ca81df09"><div class="ttname"><a href="structClassFile.html#af0db7b0ea01cb9cea2cee177ca81df09">ClassFile::minor_version</a></div><div class="ttdeci">u2 minor_version</div><div class="ttdef"><b>Definição</b> <a href="ClassReader_8hpp_source.html#l00023">ClassReader.hpp:23</a></div></div>
+<div class="ttc" id="astructCodeAttribute_html"><div class="ttname"><a href="structCodeAttribute.html">CodeAttribute</a></div><div class="ttdef"><b>Definição</b> <a href="ClassStructures_8hpp_source.html#l00042">ClassStructures.hpp:42</a></div></div>
+<div class="ttc" id="astructCodeAttribute_html_a05956d5a34d1cd87cc37aa290ff7a5ef"><div class="ttname"><a href="structCodeAttribute.html#a05956d5a34d1cd87cc37aa290ff7a5ef">CodeAttribute::exception_table</a></div><div class="ttdeci">std::vector&lt; ExceptionTableEntry &gt; exception_table</div><div class="ttdef"><b>Definição</b> <a href="ClassStructures_8hpp_source.html#l00046">ClassStructures.hpp:46</a></div></div>
+<div class="ttc" id="astructCodeAttribute_html_a1407b9bddee5eca9e0b0b20fbf1a8f1f"><div class="ttname"><a href="structCodeAttribute.html#a1407b9bddee5eca9e0b0b20fbf1a8f1f">CodeAttribute::max_locals</a></div><div class="ttdeci">u2 max_locals</div><div class="ttdef"><b>Definição</b> <a href="ClassStructures_8hpp_source.html#l00044">ClassStructures.hpp:44</a></div></div>
+<div class="ttc" id="astructCodeAttribute_html_a61e8f2685ef2bb170d72e402a0e72ca2"><div class="ttname"><a href="structCodeAttribute.html#a61e8f2685ef2bb170d72e402a0e72ca2">CodeAttribute::max_stack</a></div><div class="ttdeci">u2 max_stack</div><div class="ttdef"><b>Definição</b> <a href="ClassStructures_8hpp_source.html#l00043">ClassStructures.hpp:43</a></div></div>
+<div class="ttc" id="astructCodeAttribute_html_a65147e72dc7f3b6c9f7ec44cdc2f8656"><div class="ttname"><a href="structCodeAttribute.html#a65147e72dc7f3b6c9f7ec44cdc2f8656">CodeAttribute::attributes</a></div><div class="ttdeci">std::vector&lt; AttributeInfo &gt; attributes</div><div class="ttdef"><b>Definição</b> <a href="ClassStructures_8hpp_source.html#l00047">ClassStructures.hpp:47</a></div></div>
+<div class="ttc" id="astructCodeAttribute_html_a6a6e0483444ca1f4be9a2297cad358de"><div class="ttname"><a href="structCodeAttribute.html#a6a6e0483444ca1f4be9a2297cad358de">CodeAttribute::code</a></div><div class="ttdeci">std::vector&lt; u1 &gt; code</div><div class="ttdef"><b>Definição</b> <a href="ClassStructures_8hpp_source.html#l00045">ClassStructures.hpp:45</a></div></div>
+<div class="ttc" id="astructCpInfo_html"><div class="ttname"><a href="structCpInfo.html">CpInfo</a></div><div class="ttdef"><b>Definição</b> <a href="ConstantPool_8hpp_source.html#l00021">ConstantPool.hpp:21</a></div></div>
+<div class="ttc" id="astructCpInfo_html_a7c66bfba720bc97a08e4d809688dbfbd"><div class="ttname"><a href="structCpInfo.html#a7c66bfba720bc97a08e4d809688dbfbd">CpInfo::index1</a></div><div class="ttdeci">u2 index1</div><div class="ttdef"><b>Definição</b> <a href="ConstantPool_8hpp_source.html#l00024">ConstantPool.hpp:24</a></div></div>
+<div class="ttc" id="astructCpInfo_html_a89af12a388a845bd77a804db98489597"><div class="ttname"><a href="structCpInfo.html#a89af12a388a845bd77a804db98489597">CpInfo::bytes</a></div><div class="ttdeci">std::vector&lt; u1 &gt; bytes</div><div class="ttdef"><b>Definição</b> <a href="ConstantPool_8hpp_source.html#l00026">ConstantPool.hpp:26</a></div></div>
+<div class="ttc" id="astructCpInfo_html_a8c765218d8d57da8874c5cdbfa5d68ea"><div class="ttname"><a href="structCpInfo.html#a8c765218d8d57da8874c5cdbfa5d68ea">CpInfo::index2</a></div><div class="ttdeci">u2 index2</div><div class="ttdef"><b>Definição</b> <a href="ConstantPool_8hpp_source.html#l00025">ConstantPool.hpp:25</a></div></div>
+<div class="ttc" id="astructCpInfo_html_aa3157ac49fcbcdf83f56a09b638007a9"><div class="ttname"><a href="structCpInfo.html#aa3157ac49fcbcdf83f56a09b638007a9">CpInfo::tag</a></div><div class="ttdeci">u1 tag</div><div class="ttdef"><b>Definição</b> <a href="ConstantPool_8hpp_source.html#l00022">ConstantPool.hpp:22</a></div></div>
+<div class="ttc" id="astructCpInfo_html_ae2e031c150bb697189726b9ab7df625b"><div class="ttname"><a href="structCpInfo.html#ae2e031c150bb697189726b9ab7df625b">CpInfo::utf8_value</a></div><div class="ttdeci">std::string utf8_value</div><div class="ttdef"><b>Definição</b> <a href="ConstantPool_8hpp_source.html#l00023">ConstantPool.hpp:23</a></div></div>
+<div class="ttc" id="astructExceptionTableEntry_html"><div class="ttname"><a href="structExceptionTableEntry.html">ExceptionTableEntry</a></div><div class="ttdef"><b>Definição</b> <a href="ClassStructures_8hpp_source.html#l00030">ClassStructures.hpp:30</a></div></div>
+<div class="ttc" id="astructExceptionTableEntry_html_a57b422fdcc34de08254925b5919c4fe8"><div class="ttname"><a href="structExceptionTableEntry.html#a57b422fdcc34de08254925b5919c4fe8">ExceptionTableEntry::end_pc</a></div><div class="ttdeci">u2 end_pc</div><div class="ttdef"><b>Definição</b> <a href="ClassStructures_8hpp_source.html#l00032">ClassStructures.hpp:32</a></div></div>
+<div class="ttc" id="astructExceptionTableEntry_html_ad66def4d4f40c5812130aa12aa83a10f"><div class="ttname"><a href="structExceptionTableEntry.html#ad66def4d4f40c5812130aa12aa83a10f">ExceptionTableEntry::catch_type</a></div><div class="ttdeci">u2 catch_type</div><div class="ttdef"><b>Definição</b> <a href="ClassStructures_8hpp_source.html#l00034">ClassStructures.hpp:34</a></div></div>
+<div class="ttc" id="astructExceptionTableEntry_html_ad939950860008ba13bf54ed144fdfa32"><div class="ttname"><a href="structExceptionTableEntry.html#ad939950860008ba13bf54ed144fdfa32">ExceptionTableEntry::start_pc</a></div><div class="ttdeci">u2 start_pc</div><div class="ttdef"><b>Definição</b> <a href="ClassStructures_8hpp_source.html#l00031">ClassStructures.hpp:31</a></div></div>
+<div class="ttc" id="astructExceptionTableEntry_html_af4e72a74dcb39975681a6128a253d894"><div class="ttname"><a href="structExceptionTableEntry.html#af4e72a74dcb39975681a6128a253d894">ExceptionTableEntry::handler_pc</a></div><div class="ttdeci">u2 handler_pc</div><div class="ttdef"><b>Definição</b> <a href="ClassStructures_8hpp_source.html#l00033">ClassStructures.hpp:33</a></div></div>
+<div class="ttc" id="astructFieldInfo_html"><div class="ttname"><a href="structFieldInfo.html">FieldInfo</a></div><div class="ttdef"><b>Definição</b> <a href="ClassStructures_8hpp_source.html#l00054">ClassStructures.hpp:54</a></div></div>
+<div class="ttc" id="astructFieldInfo_html_a041badc88018a6a7abcd7156f4015737"><div class="ttname"><a href="structFieldInfo.html#a041badc88018a6a7abcd7156f4015737">FieldInfo::attributes</a></div><div class="ttdeci">std::vector&lt; AttributeInfo &gt; attributes</div><div class="ttdef"><b>Definição</b> <a href="ClassStructures_8hpp_source.html#l00058">ClassStructures.hpp:58</a></div></div>
+<div class="ttc" id="astructFieldInfo_html_a335317fb237ef111d23da1b3a5c9a485"><div class="ttname"><a href="structFieldInfo.html#a335317fb237ef111d23da1b3a5c9a485">FieldInfo::descriptor_index</a></div><div class="ttdeci">u2 descriptor_index</div><div class="ttdef"><b>Definição</b> <a href="ClassStructures_8hpp_source.html#l00057">ClassStructures.hpp:57</a></div></div>
+<div class="ttc" id="astructFieldInfo_html_a53a4aa52197cdf868920188c44341601"><div class="ttname"><a href="structFieldInfo.html#a53a4aa52197cdf868920188c44341601">FieldInfo::access_flags</a></div><div class="ttdeci">u2 access_flags</div><div class="ttdef"><b>Definição</b> <a href="ClassStructures_8hpp_source.html#l00055">ClassStructures.hpp:55</a></div></div>
+<div class="ttc" id="astructFieldInfo_html_aac883016304b17f133a938e695edebfc"><div class="ttname"><a href="structFieldInfo.html#aac883016304b17f133a938e695edebfc">FieldInfo::name_index</a></div><div class="ttdeci">u2 name_index</div><div class="ttdef"><b>Definição</b> <a href="ClassStructures_8hpp_source.html#l00056">ClassStructures.hpp:56</a></div></div>
+<div class="ttc" id="astructMethodInfo_html"><div class="ttname"><a href="structMethodInfo.html">MethodInfo</a></div><div class="ttdef"><b>Definição</b> <a href="ClassStructures_8hpp_source.html#l00066">ClassStructures.hpp:66</a></div></div>
+<div class="ttc" id="astructMethodInfo_html_a22591fbefc58829d8bcb905c63499e6e"><div class="ttname"><a href="structMethodInfo.html#a22591fbefc58829d8bcb905c63499e6e">MethodInfo::code</a></div><div class="ttdeci">CodeAttribute code</div><div class="ttdef"><b>Definição</b> <a href="ClassStructures_8hpp_source.html#l00071">ClassStructures.hpp:71</a></div></div>
+<div class="ttc" id="astructMethodInfo_html_a434d5939352e76485112b4c8ab2c38d6"><div class="ttname"><a href="structMethodInfo.html#a434d5939352e76485112b4c8ab2c38d6">MethodInfo::attributes</a></div><div class="ttdeci">std::vector&lt; AttributeInfo &gt; attributes</div><div class="ttdef"><b>Definição</b> <a href="ClassStructures_8hpp_source.html#l00072">ClassStructures.hpp:72</a></div></div>
+<div class="ttc" id="astructMethodInfo_html_a68a112ac52f02a6b1ff15715143077fb"><div class="ttname"><a href="structMethodInfo.html#a68a112ac52f02a6b1ff15715143077fb">MethodInfo::access_flags</a></div><div class="ttdeci">u2 access_flags</div><div class="ttdef"><b>Definição</b> <a href="ClassStructures_8hpp_source.html#l00067">ClassStructures.hpp:67</a></div></div>
+<div class="ttc" id="astructMethodInfo_html_a94746fe9807a020ab41d8dfd05e73d99"><div class="ttname"><a href="structMethodInfo.html#a94746fe9807a020ab41d8dfd05e73d99">MethodInfo::name_index</a></div><div class="ttdeci">u2 name_index</div><div class="ttdef"><b>Definição</b> <a href="ClassStructures_8hpp_source.html#l00068">ClassStructures.hpp:68</a></div></div>
+<div class="ttc" id="astructMethodInfo_html_ac90ce355076b03e54d9b93bf5a476f31"><div class="ttname"><a href="structMethodInfo.html#ac90ce355076b03e54d9b93bf5a476f31">MethodInfo::has_code</a></div><div class="ttdeci">bool has_code</div><div class="ttdef"><b>Definição</b> <a href="ClassStructures_8hpp_source.html#l00070">ClassStructures.hpp:70</a></div></div>
+<div class="ttc" id="astructMethodInfo_html_aee11633dad0ef0ac0f3ffee6c866a269"><div class="ttname"><a href="structMethodInfo.html#aee11633dad0ef0ac0f3ffee6c866a269">MethodInfo::descriptor_index</a></div><div class="ttdeci">u2 descriptor_index</div><div class="ttdef"><b>Definição</b> <a href="ClassStructures_8hpp_source.html#l00069">ClassStructures.hpp:69</a></div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a class="el" href="dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a class="el" href="dir_a2b286d8b9f1947e7fa1dab3df4af713.html">bytecode_viewer</a></li><li class="navelem"><a class="el" href="ClassReader_8cpp.html">ClassReader.cpp</a></li>
+    <li class="footer">Gerado por <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.8 </li>
+  </ul>
+</div>
+</body>
+</html>

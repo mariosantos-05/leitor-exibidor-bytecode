@@ -1,0 +1,117 @@
+<map id="Interpreter::op_anewarray" name="Interpreter::op_anewarray">
+<area shape="rect" id="Node000001" title="Executa anewarray: aloca array de referências." alt="" coords="5,131,196,156"/>
+<area shape="rect" id="Node000002" href="$classConstantPool.html#ab39ecde8901d9754b9fcc033d870544d" title=" " alt="" coords="2958,612,3146,637"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="196,149,367,160,563,166,1511,166,1730,170,1917,183,2080,207,2231,241,2379,289,2534,350,2706,426,2907,518,2974,559,3028,601,3025,605,2971,563,2904,523,2704,431,2532,355,2377,294,2230,246,2079,212,1916,189,1730,175,1511,171,563,171,367,166,196,154"/>
+<area shape="rect" id="Node000005" href="$structFrame.html#a28254a984aca17b364838f3ff43e879b" title=" " alt="" coords="270,5,382,31"/>
+<area shape="poly" id="edge5_Node000001_Node000005" title=" " alt="" coords="115,128,169,86,243,41,261,33,264,38,245,46,172,91,118,133"/>
+<area shape="rect" id="Node000007" href="$structFrame.html#a980e33cc1a4ff427692764c8e00c594b" title=" " alt="" coords="755,661,879,687"/>
+<area shape="poly" id="edge7_Node000001_Node000007" title=" " alt="" coords="111,155,161,237,200,289,246,337,313,394,386,446,461,494,535,537,671,607,772,653,770,658,669,612,532,542,458,499,383,450,310,398,242,341,196,293,157,240,107,158"/>
+<area shape="rect" id="Node000009" href="$classInterpreter.html#a300c63c3e7e61becf65f956417e7c49a" title="Lê 2 bytes big&#45;endian sem sinal." alt="" coords="253,55,399,80"/>
+<area shape="poly" id="edge9_Node000001_Node000009" title=" " alt="" coords="138,128,274,82,275,87,140,133"/>
+<area shape="rect" id="Node000011" href="$classInterpreter.html#a8ef12531e25dbe016fe647e0f5d0f10c" title="Cria e lança uma exceção Java (usado pela JVM e pelas nativas)." alt="" coords="244,301,408,327"/>
+<area shape="poly" id="edge11_Node000001_Node000011" title=" " alt="" coords="120,154,299,291,295,295,117,158"/>
+<area shape="rect" id="Node000029" href="$Value_8cpp.html#adaee66ef07c3bbc742ffc349f5140eea" title="Registra um objeto na tabela global e devolve a referência." alt="" coords="3465,181,3523,207"/>
+<area shape="poly" id="edge71_Node000001_Node000029" title=" " alt="" coords="196,132,367,121,563,115,3053,115,3147,117,3219,124,3382,157,3453,177,3451,182,3381,162,3218,130,3146,123,3053,121,563,121,367,126,196,138"/>
+<area shape="rect" id="Node000003" href="$classConstantPool.html#a47eb57ea295dfad960e057e0766bdff6" title=" " alt="" coords="3429,604,3559,629"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="3066,636,3119,689,3157,718,3200,740,3250,755,3291,762,3332,757,3380,740,3412,720,3439,694,3477,640,3482,643,3443,697,3415,724,3383,744,3333,762,3291,767,3248,761,3198,744,3154,723,3115,693,3062,639"/>
+<area shape="rect" id="Node000004" href="$classConstantPool.html#ab2ab1d99a43ba1bd5b71aa541e820821" title=" " alt="" coords="3219,704,3361,729"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="3079,635,3133,662,3200,690,3223,698,3221,703,3198,695,3131,667,3076,640"/>
+<area shape="poly" id="edge4_Node000004_Node000003" title=" " alt="" coords="3350,701,3380,690,3426,664,3465,636,3468,640,3429,669,3382,695,3351,706"/>
+<area shape="rect" id="Node000006" href="$structFrame.html#ac7edd0a3466edafa702fc1f3f086a525" title=" " alt="" coords="517,5,612,31"/>
+<area shape="poly" id="edge6_Node000005_Node000006" title=" " alt="" coords="382,15,503,15,503,21,382,21"/>
+<area shape="rect" id="Node000008" href="$structFrame.html#ad28f45fa016c69c1522fae8b9fae772e" title=" " alt="" coords="1458,661,1561,687"/>
+<area shape="poly" id="edge8_Node000007_Node000008" title=" " alt="" coords="879,671,1444,671,1444,677,879,677"/>
+<area shape="rect" id="Node000010" href="$classInterpreter.html#af85adc01348ad8242b34d301ab4d0d87" title="Lê 1 byte sem sinal." alt="" coords="491,55,638,80"/>
+<area shape="poly" id="edge10_Node000009_Node000010" title=" " alt="" coords="399,65,478,65,478,70,399,70"/>
+<area shape="rect" id="Node000012" href="$classMethodArea.html#a9b8743f8c6992a4eb29caefd4e126cf4" title="Executa &lt;clinit&gt; da superclasse e depois da classe, uma vez." alt="" coords="456,345,673,371"/>
+<area shape="poly" id="edge12_Node000011_Node000012" title=" " alt="" coords="396,324,483,340,482,345,395,329"/>
+<area shape="rect" id="Node000019" href="$classMethodArea.html#a36919fb402fa811f84c25e9e4f320226" title="Carrega (ou recupera) uma classe pelo nome interno." alt="" coords="1947,511,2084,536"/>
+<area shape="poly" id="edge67_Node000011_Node000019" title=" " alt="" coords="336,325,392,417,438,481,496,550,563,615,600,644,640,670,681,691,724,708,769,718,815,722,1511,722,1583,716,1655,701,1725,679,1791,651,1905,592,1984,542,1987,546,1908,596,1793,656,1727,684,1656,706,1584,722,1511,727,815,727,768,724,723,713,679,696,637,675,597,649,560,619,492,554,434,485,387,420,332,328"/>
+<area shape="poly" id="edge70_Node000011_Node000029" title=" " alt="" coords="408,300,594,279,705,271,815,267,1777,267,1889,265,1984,259,2144,242,2305,225,2400,219,2512,217,3053,217,3278,209,3451,195,3452,201,3278,214,3053,222,2512,222,2400,224,2305,230,2145,247,1984,265,1890,270,1777,273,815,273,705,276,594,284,409,305"/>
+<area shape="rect" id="Node000043" href="$classMethodArea.html#a1c48bef9617acfb0eb82abc707eec2c2" title="Resolve um campo por nome e descritor subindo a hierarquia." alt="" coords="483,395,647,420"/>
+<area shape="poly" id="edge66_Node000011_Node000043" title=" " alt="" coords="348,325,397,353,457,381,481,389,479,394,455,386,394,358,346,329"/>
+<area shape="rect" id="Node000044" href="$Runtime_8cpp.html#aaf1a6d1e8818f34ea8afa41d09c4dc1e" title="Cria uma string sintética NÃO internada (runtime)." alt="" coords="992,207,1079,232"/>
+<area shape="poly" id="edge68_Node000011_Node000044" title=" " alt="" coords="346,299,394,272,455,249,527,233,601,222,747,210,878,209,978,213,978,218,878,214,748,215,602,227,528,238,457,254,397,277,349,303"/>
+<area shape="poly" id="edge65_Node000012_Node000004" title=" " alt="" coords="674,361,843,367,1034,370,2017,370,2154,372,2270,378,2372,389,2467,405,2561,425,2660,451,2906,518,2979,533,3037,542,3065,548,3092,559,3121,575,3153,599,3170,622,3177,646,3183,669,3200,691,3208,696,3205,700,3197,695,3179,672,3172,648,3166,625,3149,603,3118,579,3090,564,3063,553,3036,547,2978,538,2905,523,2659,456,2559,430,2466,410,2372,394,2270,384,2154,377,2017,375,1034,375,843,372,674,366"/>
+<area shape="poly" id="edge13_Node000012_Node000012" title=" " alt="" coords="526,347,518,337,522,327,538,321,565,319,598,323,611,332,607,336,596,327,565,324,539,326,526,331,523,336,530,343"/>
+<area shape="rect" id="Node000013" href="$classInterpreter.html#a776dd354879ccc46ae05efab6052eaff" title="Invoca um método Java empilhando um frame e executando até retornar." alt="" coords="721,485,912,511"/>
+<area shape="poly" id="edge14_Node000012_Node000013" title=" " alt="" coords="641,368,674,381,710,402,744,426,796,473,792,477,740,430,707,406,672,386,639,373"/>
+<area shape="rect" id="Node000014" href="$classInterpreter.html#ac369cb386ee623e7261f34967a237004" title="Laço principal: despacha handlers até baixar ao nível base." alt="" coords="960,523,1111,548"/>
+<area shape="poly" id="edge15_Node000013_Node000014" title=" " alt="" coords="892,508,948,518,947,523,891,513"/>
+<area shape="rect" id="Node000015" href="$classInterpreter.html#ad9207fccccba11bb352b2d06a754b1af" title="Procura handler de exceção na exception_table, subindo frames." alt="" coords="1159,560,1365,585"/>
+<area shape="poly" id="edge16_Node000014_Node000015" title=" " alt="" coords="1112,545,1171,555,1171,560,1111,550"/>
+<area shape="poly" id="edge17_Node000015_Node000002" title=" " alt="" coords="1331,583,1414,595,1832,645,2001,662,2159,673,2316,677,2486,674,2678,665,2905,647,2978,637,2979,642,2906,653,2679,670,2486,680,2316,682,2158,678,2000,667,1831,650,1413,601,1330,588"/>
+<area shape="poly" id="edge64_Node000015_Node000008" title=" " alt="" coords="1290,583,1414,640,1455,654,1453,659,1412,644,1288,588"/>
+<area shape="rect" id="Node000016" href="$Value_8cpp.html#adb0f5a4085494f3b3b1eed172b249b59" title="Recupera o objeto apontado por uma referência." alt="" coords="1472,560,1547,585"/>
+<area shape="poly" id="edge18_Node000015_Node000016" title=" " alt="" coords="1366,570,1458,570,1458,575,1366,575"/>
+<area shape="rect" id="Node000017" href="$classMethodArea.html#a9a342c8592271669274c1cb0497fb557" title="Verifica se a classe é subclasse (ou implementadora) do alvo." alt="" coords="1413,511,1605,536"/>
+<area shape="poly" id="edge19_Node000015_Node000017" title=" " alt="" coords="1326,557,1431,536,1432,541,1327,563"/>
+<area shape="rect" id="Node000018" href="$classMethodArea.html#a6c526d8fcc01ea7f3c130c7c32e88ef7" title="Confere se a classe implementa o alvo (direta ou indiretamente)." alt="" coords="1653,511,1899,536"/>
+<area shape="poly" id="edge20_Node000017_Node000018" title=" " alt="" coords="1606,521,1640,521,1640,526,1606,526"/>
+<area shape="poly" id="edge21_Node000018_Node000018" title=" " alt="" coords="1737,512,1729,502,1733,492,1749,486,1776,484,1809,488,1822,497,1819,502,1807,493,1776,489,1751,491,1737,496,1734,502,1741,509"/>
+<area shape="poly" id="edge22_Node000018_Node000019" title=" " alt="" coords="1899,521,1933,521,1933,526,1899,526"/>
+<area shape="poly" id="edge23_Node000019_Node000002" title=" " alt="" coords="2084,525,2436,551,2669,572,2906,598,2967,607,2967,612,2905,603,2669,577,2436,556,2084,530"/>
+<area shape="poly" id="edge41_Node000019_Node000019" title=" " alt="" coords="1978,512,1970,502,1975,492,1990,486,2015,484,2047,488,2059,497,2056,501,2045,493,2015,489,1991,491,1978,496,1976,502,1982,509"/>
+<area shape="rect" id="Node000020" href="$classMethodArea.html#a73c30e16cf85d1303b2d7add49ed321c" title="Devolve uma classe já carregada, ou nullptr." alt="" coords="2152,411,2332,436"/>
+<area shape="poly" id="edge24_Node000019_Node000020" title=" " alt="" coords="2031,508,2074,477,2131,446,2156,437,2158,442,2133,451,2077,482,2034,513"/>
+<area shape="rect" id="Node000021" href="$classMethodArea.html#a4f63b1ce63e1df17e01db59f017d6c5b" title="Calcula o layout de campos de uma classe lida do disco." alt="" coords="2958,381,3146,407"/>
+<area shape="poly" id="edge25_Node000019_Node000021" title=" " alt="" coords="2022,509,2038,483,2062,452,2093,421,2131,397,2188,375,2247,357,2369,333,2493,323,2614,324,2729,332,2832,345,2989,376,2988,381,2831,351,2728,337,2614,329,2493,329,2370,339,2249,362,2190,380,2133,402,2097,425,2066,455,2042,486,2026,512"/>
+<area shape="rect" id="Node000031" href="$classClassReader.html#a41a9b8c552315265fcf1e478e01fe6b4" title=" " alt="" coords="2161,612,2323,637"/>
+<area shape="poly" id="edge42_Node000019_Node000031" title=" " alt="" coords="2036,534,2079,562,2133,590,2175,606,2173,611,2131,595,2077,566,2033,538"/>
+<area shape="rect" id="Node000041" href="$classMethodArea.html#a506be9b6fb4ba1c616ad92687020e2a8" title="Registra uma classe sintética criada por Natives.cpp." alt="" coords="2132,460,2352,485"/>
+<area shape="poly" id="edge61_Node000019_Node000041" title=" " alt="" coords="2073,508,2171,486,2172,491,2074,513"/>
+<area shape="rect" id="Node000042" href="$structClassFile.html#a3267ce81204b3dd353866c7fb77e24eb" title=" " alt="" coords="2414,511,2613,536"/>
+<area shape="poly" id="edge62_Node000019_Node000042" title=" " alt="" coords="2085,521,2400,521,2400,526,2085,526"/>
+<area shape="poly" id="edge26_Node000021_Node000003" title=" " alt="" coords="3123,405,3153,424,3168,446,3175,468,3175,511,3174,532,3176,552,3184,571,3200,589,3225,606,3251,618,3309,631,3367,633,3420,629,3421,634,3367,639,3308,636,3249,623,3222,610,3197,593,3180,574,3171,553,3169,532,3170,511,3170,469,3163,448,3149,428,3120,409"/>
+<area shape="poly" id="edge40_Node000021_Node000004" title=" " alt="" coords="3125,404,3140,413,3153,424,3175,459,3183,493,3182,527,3176,561,3171,594,3171,626,3179,658,3201,691,3208,698,3205,702,3197,694,3174,661,3165,627,3166,593,3171,560,3176,527,3177,494,3170,461,3149,428,3137,417,3122,409"/>
+<area shape="rect" id="Node000022" href="$Value_8cpp.html#a0655728dab759d096a5455b3cf47561d" title="Divide um double em dois slots (hi e lo)." alt="" coords="3234,504,3346,529"/>
+<area shape="poly" id="edge27_Node000021_Node000022" title=" " alt="" coords="3114,404,3152,424,3169,441,3177,458,3185,475,3200,491,3222,502,3219,506,3197,495,3180,478,3172,461,3164,444,3149,428,3111,409"/>
+<area shape="rect" id="Node000023" href="$Value_8cpp.html#a0c40d54c25ed42182ec145fdb449071a" title="Converte um float nos bits do slot de 32 bits." alt="" coords="3245,553,3335,579"/>
+<area shape="poly" id="edge28_Node000021_Node000023" title=" " alt="" coords="3120,404,3152,424,3165,439,3172,454,3177,484,3182,513,3188,527,3200,540,3215,550,3232,557,3230,562,3213,555,3197,544,3184,530,3177,515,3172,485,3167,456,3161,442,3149,428,3117,409"/>
+<area shape="rect" id="Node000024" href="$classConstantPool.html#afc7bc9f4ba72eded8d2916af2223a259" title=" " alt="" coords="3199,307,3381,332"/>
+<area shape="poly" id="edge29_Node000021_Node000024" title=" " alt="" coords="3088,379,3198,342,3228,333,3230,338,3199,347,3090,384"/>
+<area shape="rect" id="Node000025" href="$classConstantPool.html#af0646f3e209eb9d5d5cdca427fa46131" title=" " alt="" coords="3205,356,3375,381"/>
+<area shape="poly" id="edge31_Node000021_Node000025" title=" " alt="" coords="3146,381,3191,377,3191,382,3146,387"/>
+<area shape="rect" id="Node000026" href="$classConstantPool.html#a97f9240ce1e66af1fb7075d445547c64" title=" " alt="" coords="3213,455,3367,480"/>
+<area shape="poly" id="edge33_Node000021_Node000026" title=" " alt="" coords="3094,404,3152,423,3199,441,3226,449,3224,454,3198,446,3150,429,3092,409"/>
+<area shape="rect" id="Node000027" href="$classConstantPool.html#aa0ea39964d290377c97f1915f450c1db" title=" " alt="" coords="3206,655,3374,680"/>
+<area shape="poly" id="edge35_Node000021_Node000027" title=" " alt="" coords="3124,405,3153,424,3171,451,3179,478,3180,505,3178,531,3175,556,3176,582,3183,608,3201,634,3216,646,3213,650,3197,637,3179,610,3171,583,3170,556,3172,530,3175,504,3174,479,3166,453,3149,428,3121,409"/>
+<area shape="rect" id="Node000028" href="$Runtime_8cpp.html#a26c451a25bb1bb64c52c728e23127911" title="Cria (ou recupera) a string internada correspondente ao literal." alt="" coords="3241,257,3339,283"/>
+<area shape="poly" id="edge37_Node000021_Node000028" title=" " alt="" coords="3067,379,3122,337,3159,314,3198,293,3226,282,3228,287,3200,298,3162,318,3125,342,3070,383"/>
+<area shape="rect" id="Node000030" href="$Value_8cpp.html#a5eaeddedd33227afcd5536648e32431b" title="Divide um long em dois slots (hi e lo)." alt="" coords="3242,405,3338,431"/>
+<area shape="poly" id="edge39_Node000021_Node000030" title=" " alt="" coords="3146,401,3228,409,3228,414,3146,406"/>
+<area shape="poly" id="edge30_Node000024_Node000003" title=" " alt="" coords="3363,330,3383,343,3409,370,3431,402,3463,471,3482,538,3492,590,3487,591,3477,539,3458,473,3426,405,3405,374,3380,347,3360,334"/>
+<area shape="poly" id="edge32_Node000025_Node000003" title=" " alt="" coords="3362,379,3383,392,3406,414,3425,439,3456,493,3477,547,3490,590,3484,591,3472,548,3451,496,3421,442,3402,417,3380,396,3359,384"/>
+<area shape="poly" id="edge34_Node000026_Node000003" title=" " alt="" coords="3355,478,3383,490,3413,513,3440,540,3480,591,3475,594,3436,544,3410,517,3380,495,3353,483"/>
+<area shape="poly" id="edge36_Node000027_Node000003" title=" " alt="" coords="3341,652,3429,630,3430,635,3343,657"/>
+<area shape="poly" id="edge38_Node000028_Node000029" title=" " alt="" coords="3327,255,3380,236,3452,208,3454,213,3382,240,3329,260"/>
+<area shape="rect" id="Node000032" href="$classClassReader.html#a6a89d6a3500ca17dd46d1b91883dc67c" title=" " alt="" coords="2443,815,2583,840"/>
+<area shape="poly" id="edge43_Node000031_Node000032" title=" " alt="" coords="2262,635,2486,804,2483,809,2259,639"/>
+<area shape="rect" id="Node000039" href="$classClassReader.html#aa869f17dc088809373069e3cb6103fe8" title=" " alt="" coords="2400,612,2627,637"/>
+<area shape="poly" id="edge58_Node000031_Node000039" title=" " alt="" coords="2324,622,2386,622,2386,627,2324,627"/>
+<area shape="poly" id="edge57_Node000032_Node000004" title=" " alt="" coords="2583,815,3205,726,3205,731,2584,820"/>
+<area shape="rect" id="Node000033" href="$classClassReader.html#a44de096439b90cdf5413a6885bf26e1c" title=" " alt="" coords="2953,916,3151,941"/>
+<area shape="poly" id="edge44_Node000032_Node000033" title=" " alt="" coords="2536,838,2597,871,2635,888,2675,901,2743,915,2812,923,2940,929,2940,935,2811,929,2742,920,2674,906,2634,893,2595,876,2534,842"/>
+<area shape="rect" id="Node000035" href="$Common_8hpp.html#a3715476ca781d7973215d490a9cc8089" title=" " alt="" coords="3459,941,3529,967"/>
+<area shape="poly" id="edge55_Node000032_Node000035" title=" " alt="" coords="2531,838,2591,885,2632,911,2676,933,2777,970,2865,994,2945,1009,3021,1014,3097,1012,3180,1005,3381,979,3445,966,3447,971,3382,985,3181,1010,3098,1017,3021,1019,2944,1014,2864,1000,2775,975,2674,938,2629,916,2588,890,2527,842"/>
+<area shape="rect" id="Node000037" href="$Common_8hpp.html#aaa74e08a67d1e83de376e15139234dce" title=" " alt="" coords="3255,815,3325,840"/>
+<area shape="poly" id="edge56_Node000032_Node000037" title=" " alt="" coords="2583,825,3242,825,3242,830,2583,830"/>
+<area shape="rect" id="Node000038" href="$classClassReader.html#aa86150b803a62b027dc4edb38ede7d87" title=" " alt="" coords="2675,865,2905,891"/>
+<area shape="poly" id="edge50_Node000032_Node000038" title=" " alt="" coords="2584,837,2707,860,2706,865,2583,843"/>
+<area shape="rect" id="Node000034" href="$Common_8hpp.html#a092e0c94d31f75f00c8a9475fedab397" title=" " alt="" coords="3246,865,3334,891"/>
+<area shape="poly" id="edge45_Node000033_Node000034" title=" " alt="" coords="3112,913,3232,888,3233,893,3113,918"/>
+<area shape="poly" id="edge46_Node000033_Node000035" title=" " alt="" coords="3151,932,3446,949,3445,954,3151,937"/>
+<area shape="poly" id="edge48_Node000033_Node000037" title=" " alt="" coords="3074,914,3129,883,3198,852,3241,837,3243,842,3200,856,3131,888,3076,918"/>
+<area shape="rect" id="Node000036" href="$Common_8hpp.html#a9556c015ce439895e17d1295d7672c4a" title=" " alt="" coords="3607,941,3676,967"/>
+<area shape="poly" id="edge47_Node000035_Node000036" title=" " alt="" coords="3529,951,3593,951,3593,957,3529,957"/>
+<area shape="poly" id="edge49_Node000037_Node000035" title=" " alt="" coords="3326,831,3354,839,3383,852,3435,890,3475,929,3471,933,3431,894,3380,856,3352,844,3324,836"/>
+<area shape="poly" id="edge51_Node000038_Node000033" title=" " alt="" coords="2857,888,2973,911,2972,916,2856,893"/>
+<area shape="poly" id="edge52_Node000038_Node000034" title=" " alt="" coords="2905,875,3232,875,3232,881,2905,881"/>
+<area shape="poly" id="edge53_Node000038_Node000035" title=" " alt="" coords="2813,889,2874,922,2913,939,2954,951,3022,964,3092,971,3231,974,3354,968,3445,958,3446,963,3354,973,3231,980,3092,976,3021,969,2953,957,2911,944,2872,927,2810,893"/>
+<area shape="poly" id="edge54_Node000038_Node000037" title=" " alt="" coords="2899,863,2953,857,3242,829,3242,834,2954,862,2899,868"/>
+<area shape="rect" id="Node000040" href="$structClassFile.html#a851c713d0119f08ca30f8b24e24688c9" title=" " alt="" coords="2697,612,2883,637"/>
+<area shape="poly" id="edge59_Node000039_Node000040" title=" " alt="" coords="2627,622,2682,622,2682,627,2627,627"/>
+<area shape="poly" id="edge60_Node000040_Node000002" title=" " alt="" coords="2883,622,2944,622,2944,627,2883,627"/>
+<area shape="poly" id="edge63_Node000042_Node000002" title=" " alt="" coords="2613,519,2753,526,2830,536,2906,553,2967,576,3019,603,3017,607,2965,581,2905,558,2829,542,2752,532,2613,524"/>
+<area shape="poly" id="edge69_Node000044_Node000029" title=" " alt="" coords="1079,214,1547,186,1889,172,2241,166,3053,166,3278,174,3452,187,3451,193,3278,179,3053,171,2241,171,1889,177,1547,191,1079,219"/>
+</map>

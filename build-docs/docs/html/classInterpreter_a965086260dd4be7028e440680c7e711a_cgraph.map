@@ -1,0 +1,7 @@
+<map id="Interpreter::op_swap" name="Interpreter::op_swap">
+<area shape="rect" id="Node000001" title="Executa swap: troca os dois slots do topo." alt="" coords="5,31,161,56"/>
+<area shape="rect" id="Node000002" href="$structFrame.html#ac7edd0a3466edafa702fc1f3f086a525" title=" " alt="" coords="213,5,308,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="161,30,199,24,200,29,162,35"/>
+<area shape="rect" id="Node000003" href="$structFrame.html#ad28f45fa016c69c1522fae8b9fae772e" title=" " alt="" coords="209,55,312,80"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="162,51,196,56,196,61,161,57"/>
+</map>

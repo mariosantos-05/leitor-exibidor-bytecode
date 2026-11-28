@@ -23,7 +23,6 @@ bool g_tableReady = false;
  *          String, StringBuilder, System, PrintStream, Math, Integer e as
  *          exceções), configura o runtime de Strings e inicializa a
  *          tabela de handlers.
- * @param[in] area  Área de métodos com o classpath configurado.
  */
 Interpreter::Interpreter(MethodArea &area)
     : area_(area) {
@@ -265,7 +264,6 @@ bool Interpreter::isImplemented(u1 opcode) {
  * @details Imprime em stderr o opcode, o mnemônico, a classe/método e o
  *          pc, e termina o processo com código 2 (bytecode não
  *          implementado), conforme o contrato da CLI.
- * @param[in] f  Frame corrente (para classe/método/pc na mensagem).
  */
 void Interpreter::op_unimplemented(Frame &f) {
     const u1 op = f.code->code[f.opPc];
@@ -352,15 +350,13 @@ int32_t Interpreter::readS4(Frame &f) {
 /**
  * @brief  Executa o main(String[]) de uma classe e devolve o código de saída.
  *
- * @details Algoritmo: carrega a classe (load), roda o <clinit>
+ * @details Algoritmo: carrega a classe (load), roda o `<clinit>`
  *          (utilização ativa), resolve main([Ljava/lang/String;)V,
  *          monta o array de Strings com os argumentos do programa
  *          (elementos internados) e invoca via invokeMethod. Exceções
  *          não capturadas chegam aqui e viram a mensagem padrão em
  *          stderr + código 1.
  *
- * @param[in] mainClass    Nome interno da classe principal.
- * @param[in] programArgs  Argumentos repassados ao main (normalmente vazio).
  * @return     0 em execução normal; 1 se houve exceção não tratada.
  */
 int Interpreter::runMain(const std::string &mainClass, const std::vector<std::string> &programArgs) {
@@ -402,9 +398,6 @@ int Interpreter::runMain(const std::string &mainClass, const std::vector<std::st
  *          empilhado no frame chamador). Se uma exceção Java escapar,
  *          restaura a pilha ao tamanho original e re-lança.
  *
- * @param[in] c     Classe dona do método.
- * @param[in] m     Método a executar (precisa ter Code).
- * @param[in] args  Slots iniciais das variáveis locais, na ordem.
  */
 void Interpreter::invokeMethod(ClassRuntime *c, const MethodInfo *m, std::vector<Slot> &args) {
     const std::size_t base = frames_.size();
@@ -438,7 +431,6 @@ void Interpreter::invokeMethod(ClassRuntime *c, const MethodInfo *m, std::vector
  *          exception_table subindo os frames; se não achar, re-lança
  *          para o nível externo (runMain imprime a não capturada).
  *
- * @param[in] baseDepth  Profundidade em que o laço para.
  */
 void Interpreter::execute(size_t baseDepth) {
     while (frames_.size() > baseDepth) {
@@ -469,8 +461,6 @@ void Interpreter::execute(size_t baseDepth) {
  *          e desvia pc para handler_pc. Não achando: desempilha o frame
  *          e repete no chamador, até o piso.
  *
- * @param[in] ex     Referência da exceção Java.
- * @param[in] floor  Número mínimo de frames a preservar.
  * @return     true se encontrou handler; false se desempilhou até o piso.
  */
 bool Interpreter::handleException(Ref ex, size_t floor) {
@@ -511,7 +501,6 @@ bool Interpreter::handleException(Ref ex, size_t floor) {
  * @details Formato: `Exception in thread "main" nome.com.pontos: mensagem`
  *          (sem o ": mensagem" quando a mensagem é nula). Vai para stderr
  *          depois de esvaziar stdout, para não intercalar saídas.
- * @param[in] ex  Referência da exceção não capturada.
  */
 void Interpreter::printUncaught(Ref ex) {
     std::cout.flush();
@@ -551,8 +540,6 @@ void Interpreter::printUncaught(Ref ex) {
  *          sintética. Por fim lança JavaException, que o laço converte em
  *          desvio de handler ou em mensagem de não capturada.
  *
- * @param[in] exClass  Nome interno (ex. "java/lang/ArithmeticException").
- * @param[in] msg      Mensagem ("" significa mensagem nula).
  */
 void Interpreter::throwJava(const std::string &exClass, const std::string &msg) {
     ClassRuntime *c = area_.load(exClass);
@@ -572,8 +559,6 @@ void Interpreter::throwJava(const std::string &exClass, const std::string &msg) 
  * @brief  Verifica se uma referência é instância do tipo alvo.
  * @details null nunca é instância. Arrays casam por descritor (ou são
  *          Object). Objetos usam isSubclassOf (classes + interfaces).
- * @param[in] r           Referência a testar.
- * @param[in] targetName   Nome interno ou descritor de array do alvo.
  * @return     true se compatível (checkcast passaria).
  */
 bool Interpreter::isInstance(Ref r, const std::string &targetName) {
@@ -602,8 +587,6 @@ bool Interpreter::isInstance(Ref r, const std::string &targetName) {
  * @details Compara o descritor do elemento: primitivo direto; classes
  *          pelo nome interno; subarrays pelo descritor completo guardado
  *          em elemClass (ex. "[I").
- * @param[in] a        Array a testar.
- * @param[in] target   Descritor do alvo (ex. "[Ljava/lang/String;").
  * @return     true se o tipo dos elementos é compatível.
  */
 bool Interpreter::arrayMatches(const Array &a, const std::string &target) {

@@ -1,0 +1,407 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pt-BR">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>JVM - Software Básico UnB 2026/2: Código-Fonte de /root/unb/leitor-exibidor-bytecode/src/jvm/Instructions_Object.cpp</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="resize.js"></script>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">JVM - Software Básico UnB 2026/2<span id="projectnumber">&#160;0.1.0</span>
+   </div>
+   <div id="projectbrief">Leitor-exibidor de bytecode e interpretador JVM (C++11)</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Gerado por Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function() {
+  initMenu('',true,false,'search.php','Busca');
+  $(document).ready(function() { init_search(); });
+});
+/* @license-end */
+</script>
+<div id="main-nav"></div>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(document).ready(function() { init_codefold(0); });
+/* @license-end */
+</script>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(document).ready(function(){initNavTree('Instructions__Object_8cpp_source.html',''); initResizable(); });
+/* @license-end */
+</script>
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Carregando...</div>
+<div class="SRStatus" id="Searching">Procurando...</div>
+<div class="SRStatus" id="NoMatches">Nenhuma entrada encontrado</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Instructions_Object.cpp</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="Instructions__Object_8cpp.html">Ir para a documentação desse arquivo.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="preprocessor">#include &quot;<a class="code" href="Interpreter_8hpp.html">jvm/Interpreter.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span> </div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="preprocessor">#include &lt;cstdio&gt;</span></div>
+<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="preprocessor">#include &lt;cstdlib&gt;</span></div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="preprocessor">#include &lt;iostream&gt;</span></div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span> </div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span><span class="comment">/*</span></div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="comment"> * Instructions_Object.cpp</span></div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="comment"> * Campos, objetos, casts e exceções.</span></div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="comment"> *</span></div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="comment"> * getstatic/putstatic acessam o vetor statics do DONO do campo (que pode</span></div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="comment"> * ser uma superclasse); getfield/putfield usam o slotIndex absoluto no</span></div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="comment"> * vetor fields do objeto. new aloca o objeto zerado (sem rodar `&lt;init&gt;` —</span></div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="comment"> * o invokespecial seguinte cuida disso). checkcast/instanceof usam</span></div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span><span class="comment"> * isInstance (classes, interfaces e arrays).</span></div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span><span class="comment"> */</span></div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span> </div>
+<div class="foldopen" id="foldopen00030" data-start="{" data-end="}">
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno"><a class="line" href="classInterpreter.html#a05e9d25f1d30639443d2d2e623ef77f4">   30</a></span><span class="keyword">const</span> <a class="code hl_struct" href="structFieldSlotInfo.html">FieldSlotInfo</a> *<a class="code hl_function" href="classInterpreter.html#a05e9d25f1d30639443d2d2e623ef77f4">Interpreter::resolveField</a>(<a class="code hl_struct" href="structFrame.html">Frame</a> &amp;f, <a class="code hl_typedef" href="Common_8hpp.html#afea45f27dec1707a71156b28cc246398">u2</a> index, <a class="code hl_struct" href="structClassRuntime.html">ClassRuntime</a> **owner) {</div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span>    <span class="keyword">const</span> <a class="code hl_struct" href="structCpInfo.html">CpInfo</a> &amp;entry = f.<a class="code hl_variable" href="structFrame.html#a0b78961e7970ff7fcc7d44ace3782b9e">cp</a>-&gt;<a class="code hl_function" href="classConstantPool.html#a47eb57ea295dfad960e057e0766bdff6">at</a>(index);</div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span>    <span class="keyword">const</span> std::string clsName = f.<a class="code hl_variable" href="structFrame.html#a0b78961e7970ff7fcc7d44ace3782b9e">cp</a>-&gt;<a class="code hl_function" href="classConstantPool.html#ab39ecde8901d9754b9fcc033d870544d">className</a>(entry.<a class="code hl_variable" href="structCpInfo.html#a7c66bfba720bc97a08e4d809688dbfbd">index1</a>);</div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span>    <span class="keyword">const</span> <a class="code hl_struct" href="structCpInfo.html">CpInfo</a> &amp;nat = f.<a class="code hl_variable" href="structFrame.html#a0b78961e7970ff7fcc7d44ace3782b9e">cp</a>-&gt;<a class="code hl_function" href="classConstantPool.html#a47eb57ea295dfad960e057e0766bdff6">at</a>(entry.<a class="code hl_variable" href="structCpInfo.html#a8c765218d8d57da8874c5cdbfa5d68ea">index2</a>);</div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span>    <span class="keyword">const</span> std::string name = f.<a class="code hl_variable" href="structFrame.html#a0b78961e7970ff7fcc7d44ace3782b9e">cp</a>-&gt;<a class="code hl_function" href="classConstantPool.html#ab2ab1d99a43ba1bd5b71aa541e820821">utf8</a>(nat.<a class="code hl_variable" href="structCpInfo.html#a7c66bfba720bc97a08e4d809688dbfbd">index1</a>);</div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>    <span class="keyword">const</span> std::string desc = f.<a class="code hl_variable" href="structFrame.html#a0b78961e7970ff7fcc7d44ace3782b9e">cp</a>-&gt;<a class="code hl_function" href="classConstantPool.html#ab2ab1d99a43ba1bd5b71aa541e820821">utf8</a>(nat.<a class="code hl_variable" href="structCpInfo.html#a8c765218d8d57da8874c5cdbfa5d68ea">index2</a>);</div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span> </div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>    <a class="code hl_struct" href="structClassRuntime.html">ClassRuntime</a> *cls = <a class="code hl_variable" href="classInterpreter.html#a9a7fea5eea7c85509eb541cb3bcdd9a5">area_</a>.<a class="code hl_function" href="classMethodArea.html#a36919fb402fa811f84c25e9e4f320226">load</a>(clsName);</div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>    <span class="keyword">const</span> <a class="code hl_struct" href="structFieldSlotInfo.html">FieldSlotInfo</a> *fs = <a class="code hl_variable" href="classInterpreter.html#a9a7fea5eea7c85509eb541cb3bcdd9a5">area_</a>.<a class="code hl_function" href="classMethodArea.html#a1c48bef9617acfb0eb82abc707eec2c2">findField</a>(cls, name, desc, owner);</div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>    <span class="keywordflow">if</span> (fs == <span class="keyword">nullptr</span>) {</div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>        std::cout.flush();</div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>        std::fprintf(stderr, <span class="stringliteral">&quot;Erro: campo nao encontrado: %s.%s %s\n&quot;</span>,</div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>                     <a class="code hl_function" href="classInterpreter.html#a6400d05c55943ca307148f479cf132e3">dottedName</a>(clsName).c_str(), name.c_str(), desc.c_str());</div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>        std::exit(4);</div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>    }</div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>    <span class="keywordflow">return</span> fs;</div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>}</div>
+</div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span> </div>
+<div class="foldopen" id="foldopen00052" data-start="{" data-end="}">
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno"><a class="line" href="classInterpreter.html#a9fb50d1e47b3efc041645b48837ae9fa">   52</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="classInterpreter.html#a9fb50d1e47b3efc041645b48837ae9fa">Interpreter::pushFieldValue</a>(<a class="code hl_struct" href="structFrame.html">Frame</a> &amp;f, <span class="keyword">const</span> std::vector&lt;Slot&gt; &amp;vec,</div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>                                <span class="keyword">const</span> <a class="code hl_struct" href="structFieldSlotInfo.html">FieldSlotInfo</a> *fs) {</div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>    f.<a class="code hl_function" href="structFrame.html#ad28f45fa016c69c1522fae8b9fae772e">push</a>(vec[<span class="keyword">static_cast&lt;</span>std::size_t<span class="keyword">&gt;</span>(fs-&gt;<a class="code hl_variable" href="structFieldSlotInfo.html#a79be9cfe7586708cef9c5b8ac793b666">slotIndex</a>)]);</div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>    <span class="keywordflow">if</span> (fs-&gt;<a class="code hl_variable" href="structFieldSlotInfo.html#a599cea1594025533e9cc2e673d550249">descriptor</a> == <span class="stringliteral">&quot;J&quot;</span> || fs-&gt;<a class="code hl_variable" href="structFieldSlotInfo.html#a599cea1594025533e9cc2e673d550249">descriptor</a> == <span class="stringliteral">&quot;D&quot;</span>) {</div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>        f.<a class="code hl_function" href="structFrame.html#ad28f45fa016c69c1522fae8b9fae772e">push</a>(vec[<span class="keyword">static_cast&lt;</span>std::size_t<span class="keyword">&gt;</span>(fs-&gt;<a class="code hl_variable" href="structFieldSlotInfo.html#a79be9cfe7586708cef9c5b8ac793b666">slotIndex</a>) + 1]);</div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>    }</div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>}</div>
+</div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span> </div>
+<div class="foldopen" id="foldopen00064" data-start="{" data-end="}">
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno"><a class="line" href="classInterpreter.html#af65bd92d133e916610b9377aaed760fb">   64</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="classInterpreter.html#af65bd92d133e916610b9377aaed760fb">Interpreter::popFieldValue</a>(<a class="code hl_struct" href="structFrame.html">Frame</a> &amp;f, std::vector&lt;Slot&gt; &amp;vec, <span class="keyword">const</span> <a class="code hl_struct" href="structFieldSlotInfo.html">FieldSlotInfo</a> *fs) {</div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>    <span class="keywordflow">if</span> (fs-&gt;<a class="code hl_variable" href="structFieldSlotInfo.html#a599cea1594025533e9cc2e673d550249">descriptor</a> == <span class="stringliteral">&quot;J&quot;</span> || fs-&gt;<a class="code hl_variable" href="structFieldSlotInfo.html#a599cea1594025533e9cc2e673d550249">descriptor</a> == <span class="stringliteral">&quot;D&quot;</span>) {</div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>        <span class="keyword">const</span> <a class="code hl_typedef" href="Value_8hpp.html#a86d327ec8a0687565c3bfae1d0407b97">Slot</a> lo = f.<a class="code hl_function" href="structFrame.html#ac7edd0a3466edafa702fc1f3f086a525">pop</a>();</div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>        <span class="keyword">const</span> <a class="code hl_typedef" href="Value_8hpp.html#a86d327ec8a0687565c3bfae1d0407b97">Slot</a> hi = f.<a class="code hl_function" href="structFrame.html#ac7edd0a3466edafa702fc1f3f086a525">pop</a>();</div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>        vec[<span class="keyword">static_cast&lt;</span>std::size_t<span class="keyword">&gt;</span>(fs-&gt;<a class="code hl_variable" href="structFieldSlotInfo.html#a79be9cfe7586708cef9c5b8ac793b666">slotIndex</a>)] = hi;</div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>        vec[<span class="keyword">static_cast&lt;</span>std::size_t<span class="keyword">&gt;</span>(fs-&gt;<a class="code hl_variable" href="structFieldSlotInfo.html#a79be9cfe7586708cef9c5b8ac793b666">slotIndex</a>) + 1] = lo;</div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>    } <span class="keywordflow">else</span> {</div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>        vec[<span class="keyword">static_cast&lt;</span>std::size_t<span class="keyword">&gt;</span>(fs-&gt;<a class="code hl_variable" href="structFieldSlotInfo.html#a79be9cfe7586708cef9c5b8ac793b666">slotIndex</a>)] = f.<a class="code hl_function" href="structFrame.html#ac7edd0a3466edafa702fc1f3f086a525">pop</a>();</div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>    }</div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>}</div>
+</div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span> </div>
+<div class="foldopen" id="foldopen00085" data-start="{" data-end="}">
+<div class="line"><a id="l00085" name="l00085"></a><span class="lineno"><a class="line" href="classInterpreter.html#af081d02f2c7a87b6aab34300ba2f37ec">   85</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="classInterpreter.html#af081d02f2c7a87b6aab34300ba2f37ec">Interpreter::op_getstatic</a>(<a class="code hl_struct" href="structFrame.html">Frame</a> &amp;f) {</div>
+<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span>    <span class="keyword">const</span> <a class="code hl_typedef" href="Common_8hpp.html#afea45f27dec1707a71156b28cc246398">u2</a> index = <a class="code hl_function" href="classInterpreter.html#a300c63c3e7e61becf65f956417e7c49a">readU2</a>(f);</div>
+<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span>    <a class="code hl_struct" href="structClassRuntime.html">ClassRuntime</a> *owner = <span class="keyword">nullptr</span>;</div>
+<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span>    <span class="keyword">const</span> <a class="code hl_struct" href="structFieldSlotInfo.html">FieldSlotInfo</a> *fs = <a class="code hl_function" href="classInterpreter.html#a05e9d25f1d30639443d2d2e623ef77f4">resolveField</a>(f, index, &amp;owner);</div>
+<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span>    <span class="keywordflow">if</span> (!fs-&gt;<a class="code hl_variable" href="structFieldSlotInfo.html#a5912dd1df73ab38b193abd793bdd8d85">isStatic</a>) {</div>
+<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span>        std::cout.flush();</div>
+<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span>        std::fprintf(stderr, <span class="stringliteral">&quot;Erro: getstatic em campo nao estatico: %s.%s\n&quot;</span>,</div>
+<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span>                     <a class="code hl_function" href="classInterpreter.html#a6400d05c55943ca307148f479cf132e3">dottedName</a>(owner-&gt;<a class="code hl_variable" href="structClassRuntime.html#af99450027d2f52e0d6f2834801411b2a">name</a>).c_str(), fs-&gt;<a class="code hl_variable" href="structFieldSlotInfo.html#a12c2fea8580629c221b07f7b68dbf3ad">name</a>.c_str());</div>
+<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span>        std::exit(4);</div>
+<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span>    }</div>
+<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span>    <span class="comment">// Utilização ativa: roda &lt;clinit&gt; (pode realocar frames_ — re-adquire).</span></div>
+<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span>    <a class="code hl_variable" href="classInterpreter.html#a9a7fea5eea7c85509eb541cb3bcdd9a5">area_</a>.<a class="code hl_function" href="classMethodArea.html#a9b8743f8c6992a4eb29caefd4e126cf4">ensureInitialized</a>(owner, *<span class="keyword">this</span>);</div>
+<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span>    <a class="code hl_function" href="classInterpreter.html#a9fb50d1e47b3efc041645b48837ae9fa">pushFieldValue</a>(<a class="code hl_variable" href="classInterpreter.html#a618b33aaf63245c55edd8faadf2efd77">frames_</a>.back(), owner-&gt;<a class="code hl_variable" href="structClassRuntime.html#a8add5959f74d6fe7b79423e5115aab1d">statics</a>, fs);</div>
+<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span>}</div>
+</div>
+<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span> </div>
+<div class="foldopen" id="foldopen00110" data-start="{" data-end="}">
+<div class="line"><a id="l00110" name="l00110"></a><span class="lineno"><a class="line" href="classInterpreter.html#a0e5fd349d5d5feed04e35e67a4cab283">  110</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="classInterpreter.html#a0e5fd349d5d5feed04e35e67a4cab283">Interpreter::op_putstatic</a>(<a class="code hl_struct" href="structFrame.html">Frame</a> &amp;f) {</div>
+<div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span>    <span class="keyword">const</span> <a class="code hl_typedef" href="Common_8hpp.html#afea45f27dec1707a71156b28cc246398">u2</a> index = <a class="code hl_function" href="classInterpreter.html#a300c63c3e7e61becf65f956417e7c49a">readU2</a>(f);</div>
+<div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span>    <a class="code hl_struct" href="structClassRuntime.html">ClassRuntime</a> *owner = <span class="keyword">nullptr</span>;</div>
+<div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span>    <span class="keyword">const</span> <a class="code hl_struct" href="structFieldSlotInfo.html">FieldSlotInfo</a> *fs = <a class="code hl_function" href="classInterpreter.html#a05e9d25f1d30639443d2d2e623ef77f4">resolveField</a>(f, index, &amp;owner);</div>
+<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span>    <span class="keywordflow">if</span> (!fs-&gt;<a class="code hl_variable" href="structFieldSlotInfo.html#a5912dd1df73ab38b193abd793bdd8d85">isStatic</a>) {</div>
+<div class="line"><a id="l00115" name="l00115"></a><span class="lineno">  115</span>        std::cout.flush();</div>
+<div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span>        std::fprintf(stderr, <span class="stringliteral">&quot;Erro: putstatic em campo nao estatico: %s.%s\n&quot;</span>,</div>
+<div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span>                     <a class="code hl_function" href="classInterpreter.html#a6400d05c55943ca307148f479cf132e3">dottedName</a>(owner-&gt;<a class="code hl_variable" href="structClassRuntime.html#af99450027d2f52e0d6f2834801411b2a">name</a>).c_str(), fs-&gt;<a class="code hl_variable" href="structFieldSlotInfo.html#a12c2fea8580629c221b07f7b68dbf3ad">name</a>.c_str());</div>
+<div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span>        std::exit(4);</div>
+<div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span>    }</div>
+<div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span>    <span class="comment">// Desempilha o valor ANTES do &lt;clinit&gt; (que invalida o frame).</span></div>
+<div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span>    <span class="keyword">const</span> <span class="keywordtype">bool</span> wide = fs-&gt;<a class="code hl_variable" href="structFieldSlotInfo.html#a599cea1594025533e9cc2e673d550249">descriptor</a> == <span class="stringliteral">&quot;J&quot;</span> || fs-&gt;<a class="code hl_variable" href="structFieldSlotInfo.html#a599cea1594025533e9cc2e673d550249">descriptor</a> == <span class="stringliteral">&quot;D&quot;</span>;</div>
+<div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span>    <a class="code hl_typedef" href="Value_8hpp.html#a86d327ec8a0687565c3bfae1d0407b97">Slot</a> hi = 0, lo = 0;</div>
+<div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span>    <span class="keywordflow">if</span> (wide) {</div>
+<div class="line"><a id="l00124" name="l00124"></a><span class="lineno">  124</span>        lo = f.<a class="code hl_function" href="structFrame.html#ac7edd0a3466edafa702fc1f3f086a525">pop</a>();</div>
+<div class="line"><a id="l00125" name="l00125"></a><span class="lineno">  125</span>        hi = f.<a class="code hl_function" href="structFrame.html#ac7edd0a3466edafa702fc1f3f086a525">pop</a>();</div>
+<div class="line"><a id="l00126" name="l00126"></a><span class="lineno">  126</span>    } <span class="keywordflow">else</span> {</div>
+<div class="line"><a id="l00127" name="l00127"></a><span class="lineno">  127</span>        hi = f.<a class="code hl_function" href="structFrame.html#ac7edd0a3466edafa702fc1f3f086a525">pop</a>();</div>
+<div class="line"><a id="l00128" name="l00128"></a><span class="lineno">  128</span>    }</div>
+<div class="line"><a id="l00129" name="l00129"></a><span class="lineno">  129</span>    <a class="code hl_variable" href="classInterpreter.html#a9a7fea5eea7c85509eb541cb3bcdd9a5">area_</a>.<a class="code hl_function" href="classMethodArea.html#a9b8743f8c6992a4eb29caefd4e126cf4">ensureInitialized</a>(owner, *<span class="keyword">this</span>);</div>
+<div class="line"><a id="l00130" name="l00130"></a><span class="lineno">  130</span>    owner-&gt;<a class="code hl_variable" href="structClassRuntime.html#a8add5959f74d6fe7b79423e5115aab1d">statics</a>[<span class="keyword">static_cast&lt;</span>std::size_t<span class="keyword">&gt;</span>(fs-&gt;<a class="code hl_variable" href="structFieldSlotInfo.html#a79be9cfe7586708cef9c5b8ac793b666">slotIndex</a>)] = hi;</div>
+<div class="line"><a id="l00131" name="l00131"></a><span class="lineno">  131</span>    <span class="keywordflow">if</span> (wide) {</div>
+<div class="line"><a id="l00132" name="l00132"></a><span class="lineno">  132</span>        owner-&gt;<a class="code hl_variable" href="structClassRuntime.html#a8add5959f74d6fe7b79423e5115aab1d">statics</a>[<span class="keyword">static_cast&lt;</span>std::size_t<span class="keyword">&gt;</span>(fs-&gt;<a class="code hl_variable" href="structFieldSlotInfo.html#a79be9cfe7586708cef9c5b8ac793b666">slotIndex</a>) + 1] = lo;</div>
+<div class="line"><a id="l00133" name="l00133"></a><span class="lineno">  133</span>    }</div>
+<div class="line"><a id="l00134" name="l00134"></a><span class="lineno">  134</span>}</div>
+</div>
+<div class="line"><a id="l00135" name="l00135"></a><span class="lineno">  135</span> </div>
+<div class="foldopen" id="foldopen00146" data-start="{" data-end="}">
+<div class="line"><a id="l00146" name="l00146"></a><span class="lineno"><a class="line" href="classInterpreter.html#ae3fed4fd9fedb0e18cbe78846cfacbd1">  146</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="classInterpreter.html#ae3fed4fd9fedb0e18cbe78846cfacbd1">Interpreter::op_getfield</a>(<a class="code hl_struct" href="structFrame.html">Frame</a> &amp;f) {</div>
+<div class="line"><a id="l00147" name="l00147"></a><span class="lineno">  147</span>    <span class="keyword">const</span> <a class="code hl_typedef" href="Common_8hpp.html#afea45f27dec1707a71156b28cc246398">u2</a> index = <a class="code hl_function" href="classInterpreter.html#a300c63c3e7e61becf65f956417e7c49a">readU2</a>(f);</div>
+<div class="line"><a id="l00148" name="l00148"></a><span class="lineno">  148</span>    <a class="code hl_struct" href="structClassRuntime.html">ClassRuntime</a> *owner = <span class="keyword">nullptr</span>;</div>
+<div class="line"><a id="l00149" name="l00149"></a><span class="lineno">  149</span>    <span class="keyword">const</span> <a class="code hl_struct" href="structFieldSlotInfo.html">FieldSlotInfo</a> *fs = <a class="code hl_function" href="classInterpreter.html#a05e9d25f1d30639443d2d2e623ef77f4">resolveField</a>(f, index, &amp;owner);</div>
+<div class="line"><a id="l00150" name="l00150"></a><span class="lineno">  150</span>    <span class="keywordflow">if</span> (fs-&gt;<a class="code hl_variable" href="structFieldSlotInfo.html#a5912dd1df73ab38b193abd793bdd8d85">isStatic</a>) {</div>
+<div class="line"><a id="l00151" name="l00151"></a><span class="lineno">  151</span>        std::cout.flush();</div>
+<div class="line"><a id="l00152" name="l00152"></a><span class="lineno">  152</span>        std::fprintf(stderr, <span class="stringliteral">&quot;Erro: getfield em campo estatico: %s.%s\n&quot;</span>,</div>
+<div class="line"><a id="l00153" name="l00153"></a><span class="lineno">  153</span>                     <a class="code hl_function" href="classInterpreter.html#a6400d05c55943ca307148f479cf132e3">dottedName</a>(owner-&gt;<a class="code hl_variable" href="structClassRuntime.html#af99450027d2f52e0d6f2834801411b2a">name</a>).c_str(), fs-&gt;<a class="code hl_variable" href="structFieldSlotInfo.html#a12c2fea8580629c221b07f7b68dbf3ad">name</a>.c_str());</div>
+<div class="line"><a id="l00154" name="l00154"></a><span class="lineno">  154</span>        std::exit(4);</div>
+<div class="line"><a id="l00155" name="l00155"></a><span class="lineno">  155</span>    }</div>
+<div class="line"><a id="l00156" name="l00156"></a><span class="lineno">  156</span>    <span class="keyword">const</span> <a class="code hl_typedef" href="Value_8hpp.html#a41178db4fa93796e4ce5ca7e7e0016d1">Ref</a> r = f.<a class="code hl_function" href="structFrame.html#aaac9b6cfc285367d775a1877ef4d736f">popRef</a>();</div>
+<div class="line"><a id="l00157" name="l00157"></a><span class="lineno">  157</span>    <span class="keywordflow">if</span> (r == 0) {</div>
+<div class="line"><a id="l00158" name="l00158"></a><span class="lineno">  158</span>        <a class="code hl_function" href="classInterpreter.html#a8ef12531e25dbe016fe647e0f5d0f10c">throwJava</a>(<span class="stringliteral">&quot;java/lang/NullPointerException&quot;</span>, <span class="stringliteral">&quot;&quot;</span>);</div>
+<div class="line"><a id="l00159" name="l00159"></a><span class="lineno">  159</span>        <span class="keywordflow">return</span>;</div>
+<div class="line"><a id="l00160" name="l00160"></a><span class="lineno">  160</span>    }</div>
+<div class="line"><a id="l00161" name="l00161"></a><span class="lineno">  161</span>    <a class="code hl_struct" href="structObject.html">Object</a> *obj = <span class="keyword">static_cast&lt;</span><a class="code hl_struct" href="structObject.html">Object</a> *<span class="keyword">&gt;</span>(<a class="code hl_function" href="Value_8hpp.html#adb0f5a4085494f3b3b1eed172b249b59">fromRef</a>(r));</div>
+<div class="line"><a id="l00162" name="l00162"></a><span class="lineno">  162</span>    <a class="code hl_function" href="classInterpreter.html#a9fb50d1e47b3efc041645b48837ae9fa">pushFieldValue</a>(f, obj-&gt;<a class="code hl_variable" href="structObject.html#a7e05a822b0d0d1c59608b391e21b89f4">fields</a>, fs);</div>
+<div class="line"><a id="l00163" name="l00163"></a><span class="lineno">  163</span>}</div>
+</div>
+<div class="line"><a id="l00164" name="l00164"></a><span class="lineno">  164</span> </div>
+<div class="foldopen" id="foldopen00175" data-start="{" data-end="}">
+<div class="line"><a id="l00175" name="l00175"></a><span class="lineno"><a class="line" href="classInterpreter.html#a3824bb37ea1520f922101943d6c76ba6">  175</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="classInterpreter.html#a3824bb37ea1520f922101943d6c76ba6">Interpreter::op_putfield</a>(<a class="code hl_struct" href="structFrame.html">Frame</a> &amp;f) {</div>
+<div class="line"><a id="l00176" name="l00176"></a><span class="lineno">  176</span>    <span class="keyword">const</span> <a class="code hl_typedef" href="Common_8hpp.html#afea45f27dec1707a71156b28cc246398">u2</a> index = <a class="code hl_function" href="classInterpreter.html#a300c63c3e7e61becf65f956417e7c49a">readU2</a>(f);</div>
+<div class="line"><a id="l00177" name="l00177"></a><span class="lineno">  177</span>    <a class="code hl_struct" href="structClassRuntime.html">ClassRuntime</a> *owner = <span class="keyword">nullptr</span>;</div>
+<div class="line"><a id="l00178" name="l00178"></a><span class="lineno">  178</span>    <span class="keyword">const</span> <a class="code hl_struct" href="structFieldSlotInfo.html">FieldSlotInfo</a> *fs = <a class="code hl_function" href="classInterpreter.html#a05e9d25f1d30639443d2d2e623ef77f4">resolveField</a>(f, index, &amp;owner);</div>
+<div class="line"><a id="l00179" name="l00179"></a><span class="lineno">  179</span>    <span class="keywordflow">if</span> (fs-&gt;<a class="code hl_variable" href="structFieldSlotInfo.html#a5912dd1df73ab38b193abd793bdd8d85">isStatic</a>) {</div>
+<div class="line"><a id="l00180" name="l00180"></a><span class="lineno">  180</span>        std::cout.flush();</div>
+<div class="line"><a id="l00181" name="l00181"></a><span class="lineno">  181</span>        std::fprintf(stderr, <span class="stringliteral">&quot;Erro: putfield em campo estatico: %s.%s\n&quot;</span>,</div>
+<div class="line"><a id="l00182" name="l00182"></a><span class="lineno">  182</span>                     <a class="code hl_function" href="classInterpreter.html#a6400d05c55943ca307148f479cf132e3">dottedName</a>(owner-&gt;<a class="code hl_variable" href="structClassRuntime.html#af99450027d2f52e0d6f2834801411b2a">name</a>).c_str(), fs-&gt;<a class="code hl_variable" href="structFieldSlotInfo.html#a12c2fea8580629c221b07f7b68dbf3ad">name</a>.c_str());</div>
+<div class="line"><a id="l00183" name="l00183"></a><span class="lineno">  183</span>        std::exit(4);</div>
+<div class="line"><a id="l00184" name="l00184"></a><span class="lineno">  184</span>    }</div>
+<div class="line"><a id="l00185" name="l00185"></a><span class="lineno">  185</span>    <span class="comment">// O valor está no topo; a referência está logo abaixo.</span></div>
+<div class="line"><a id="l00186" name="l00186"></a><span class="lineno">  186</span>    <span class="keyword">const</span> <span class="keywordtype">bool</span> wide = fs-&gt;<a class="code hl_variable" href="structFieldSlotInfo.html#a599cea1594025533e9cc2e673d550249">descriptor</a> == <span class="stringliteral">&quot;J&quot;</span> || fs-&gt;<a class="code hl_variable" href="structFieldSlotInfo.html#a599cea1594025533e9cc2e673d550249">descriptor</a> == <span class="stringliteral">&quot;D&quot;</span>;</div>
+<div class="line"><a id="l00187" name="l00187"></a><span class="lineno">  187</span>    std::vector&lt;Slot&gt; value;</div>
+<div class="line"><a id="l00188" name="l00188"></a><span class="lineno">  188</span>    <span class="keywordflow">if</span> (wide) {</div>
+<div class="line"><a id="l00189" name="l00189"></a><span class="lineno">  189</span>        value.push_back(f.<a class="code hl_function" href="structFrame.html#ac7edd0a3466edafa702fc1f3f086a525">pop</a>()); <span class="comment">// lo</span></div>
+<div class="line"><a id="l00190" name="l00190"></a><span class="lineno">  190</span>        value.push_back(f.<a class="code hl_function" href="structFrame.html#ac7edd0a3466edafa702fc1f3f086a525">pop</a>()); <span class="comment">// hi</span></div>
+<div class="line"><a id="l00191" name="l00191"></a><span class="lineno">  191</span>    } <span class="keywordflow">else</span> {</div>
+<div class="line"><a id="l00192" name="l00192"></a><span class="lineno">  192</span>        value.push_back(f.<a class="code hl_function" href="structFrame.html#ac7edd0a3466edafa702fc1f3f086a525">pop</a>());</div>
+<div class="line"><a id="l00193" name="l00193"></a><span class="lineno">  193</span>    }</div>
+<div class="line"><a id="l00194" name="l00194"></a><span class="lineno">  194</span>    <span class="keyword">const</span> <a class="code hl_typedef" href="Value_8hpp.html#a41178db4fa93796e4ce5ca7e7e0016d1">Ref</a> r = f.<a class="code hl_function" href="structFrame.html#aaac9b6cfc285367d775a1877ef4d736f">popRef</a>();</div>
+<div class="line"><a id="l00195" name="l00195"></a><span class="lineno">  195</span>    <span class="keywordflow">if</span> (r == 0) {</div>
+<div class="line"><a id="l00196" name="l00196"></a><span class="lineno">  196</span>        <a class="code hl_function" href="classInterpreter.html#a8ef12531e25dbe016fe647e0f5d0f10c">throwJava</a>(<span class="stringliteral">&quot;java/lang/NullPointerException&quot;</span>, <span class="stringliteral">&quot;&quot;</span>);</div>
+<div class="line"><a id="l00197" name="l00197"></a><span class="lineno">  197</span>        <span class="keywordflow">return</span>;</div>
+<div class="line"><a id="l00198" name="l00198"></a><span class="lineno">  198</span>    }</div>
+<div class="line"><a id="l00199" name="l00199"></a><span class="lineno">  199</span>    <a class="code hl_struct" href="structObject.html">Object</a> *obj = <span class="keyword">static_cast&lt;</span><a class="code hl_struct" href="structObject.html">Object</a> *<span class="keyword">&gt;</span>(<a class="code hl_function" href="Value_8hpp.html#adb0f5a4085494f3b3b1eed172b249b59">fromRef</a>(r));</div>
+<div class="line"><a id="l00200" name="l00200"></a><span class="lineno">  200</span>    <span class="keywordflow">if</span> (wide) {</div>
+<div class="line"><a id="l00201" name="l00201"></a><span class="lineno">  201</span>        obj-&gt;<a class="code hl_variable" href="structObject.html#a7e05a822b0d0d1c59608b391e21b89f4">fields</a>[<span class="keyword">static_cast&lt;</span>std::size_t<span class="keyword">&gt;</span>(fs-&gt;<a class="code hl_variable" href="structFieldSlotInfo.html#a79be9cfe7586708cef9c5b8ac793b666">slotIndex</a>)] = value[1];</div>
+<div class="line"><a id="l00202" name="l00202"></a><span class="lineno">  202</span>        obj-&gt;<a class="code hl_variable" href="structObject.html#a7e05a822b0d0d1c59608b391e21b89f4">fields</a>[<span class="keyword">static_cast&lt;</span>std::size_t<span class="keyword">&gt;</span>(fs-&gt;<a class="code hl_variable" href="structFieldSlotInfo.html#a79be9cfe7586708cef9c5b8ac793b666">slotIndex</a>) + 1] = value[0];</div>
+<div class="line"><a id="l00203" name="l00203"></a><span class="lineno">  203</span>    } <span class="keywordflow">else</span> {</div>
+<div class="line"><a id="l00204" name="l00204"></a><span class="lineno">  204</span>        obj-&gt;<a class="code hl_variable" href="structObject.html#a7e05a822b0d0d1c59608b391e21b89f4">fields</a>[<span class="keyword">static_cast&lt;</span>std::size_t<span class="keyword">&gt;</span>(fs-&gt;<a class="code hl_variable" href="structFieldSlotInfo.html#a79be9cfe7586708cef9c5b8ac793b666">slotIndex</a>)] = value[0];</div>
+<div class="line"><a id="l00205" name="l00205"></a><span class="lineno">  205</span>    }</div>
+<div class="line"><a id="l00206" name="l00206"></a><span class="lineno">  206</span>}</div>
+</div>
+<div class="line"><a id="l00207" name="l00207"></a><span class="lineno">  207</span> </div>
+<div class="foldopen" id="foldopen00220" data-start="{" data-end="}">
+<div class="line"><a id="l00220" name="l00220"></a><span class="lineno"><a class="line" href="classInterpreter.html#a711f236b7c86548b59b136986c9f6bdb">  220</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="classInterpreter.html#a711f236b7c86548b59b136986c9f6bdb">Interpreter::op_new</a>(<a class="code hl_struct" href="structFrame.html">Frame</a> &amp;f) {</div>
+<div class="line"><a id="l00221" name="l00221"></a><span class="lineno">  221</span>    <span class="keyword">const</span> <a class="code hl_typedef" href="Common_8hpp.html#afea45f27dec1707a71156b28cc246398">u2</a> index = <a class="code hl_function" href="classInterpreter.html#a300c63c3e7e61becf65f956417e7c49a">readU2</a>(f);</div>
+<div class="line"><a id="l00222" name="l00222"></a><span class="lineno">  222</span>    <span class="keyword">const</span> std::string className = f.<a class="code hl_variable" href="structFrame.html#a0b78961e7970ff7fcc7d44ace3782b9e">cp</a>-&gt;<a class="code hl_function" href="classConstantPool.html#ab39ecde8901d9754b9fcc033d870544d">className</a>(index);</div>
+<div class="line"><a id="l00223" name="l00223"></a><span class="lineno">  223</span>    <a class="code hl_struct" href="structClassRuntime.html">ClassRuntime</a> *c = <a class="code hl_variable" href="classInterpreter.html#a9a7fea5eea7c85509eb541cb3bcdd9a5">area_</a>.<a class="code hl_function" href="classMethodArea.html#a36919fb402fa811f84c25e9e4f320226">load</a>(className);</div>
+<div class="line"><a id="l00224" name="l00224"></a><span class="lineno">  224</span>    <a class="code hl_variable" href="classInterpreter.html#a9a7fea5eea7c85509eb541cb3bcdd9a5">area_</a>.<a class="code hl_function" href="classMethodArea.html#a9b8743f8c6992a4eb29caefd4e126cf4">ensureInitialized</a>(c, *<span class="keyword">this</span>);</div>
+<div class="line"><a id="l00225" name="l00225"></a><span class="lineno">  225</span>    <a class="code hl_typedef" href="Value_8hpp.html#a41178db4fa93796e4ce5ca7e7e0016d1">Ref</a> r;</div>
+<div class="line"><a id="l00226" name="l00226"></a><span class="lineno">  226</span>    <span class="keywordflow">if</span> (className == <span class="stringliteral">&quot;java/lang/StringBuilder&quot;</span> || className == <span class="stringliteral">&quot;java/lang/StringBuffer&quot;</span>) {</div>
+<div class="line"><a id="l00227" name="l00227"></a><span class="lineno">  227</span>        r = <a class="code hl_function" href="Runtime_8hpp.html#aa3b6d8e055d90471ccc0483a85a2f27c">newStringBuilder</a>(c, <span class="stringliteral">&quot;&quot;</span>);</div>
+<div class="line"><a id="l00228" name="l00228"></a><span class="lineno">  228</span>    } <span class="keywordflow">else</span> <span class="keywordflow">if</span> (className == <span class="stringliteral">&quot;java/lang/String&quot;</span>) {</div>
+<div class="line"><a id="l00229" name="l00229"></a><span class="lineno">  229</span>        r = <a class="code hl_function" href="Runtime_8hpp.html#aaf1a6d1e8818f34ea8afa41d09c4dc1e">newString</a>(<span class="stringliteral">&quot;&quot;</span>);</div>
+<div class="line"><a id="l00230" name="l00230"></a><span class="lineno">  230</span>    } <span class="keywordflow">else</span> {</div>
+<div class="line"><a id="l00231" name="l00231"></a><span class="lineno">  231</span>        r = <a class="code hl_function" href="Value_8hpp.html#adaee66ef07c3bbc742ffc349f5140eea">toRef</a>(<span class="keyword">new</span> <a class="code hl_struct" href="structObject.html">Object</a>(c, c-&gt;<a class="code hl_variable" href="structClassRuntime.html#a9a160ddb55986165f29c2e90e4ff78ca">instanceSlotCount</a>));</div>
+<div class="line"><a id="l00232" name="l00232"></a><span class="lineno">  232</span>    }</div>
+<div class="line"><a id="l00233" name="l00233"></a><span class="lineno">  233</span>    <span class="comment">// ensureInitialized pode ter realocado frames_ — re-adquire o frame.</span></div>
+<div class="line"><a id="l00234" name="l00234"></a><span class="lineno">  234</span>    <a class="code hl_variable" href="classInterpreter.html#a618b33aaf63245c55edd8faadf2efd77">frames_</a>.back().pushRef(r);</div>
+<div class="line"><a id="l00235" name="l00235"></a><span class="lineno">  235</span>}</div>
+</div>
+<div class="line"><a id="l00236" name="l00236"></a><span class="lineno">  236</span> </div>
+<div class="foldopen" id="foldopen00247" data-start="{" data-end="}">
+<div class="line"><a id="l00247" name="l00247"></a><span class="lineno"><a class="line" href="classInterpreter.html#a2f1319939c1a0393476f87df09c567ca">  247</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="classInterpreter.html#a2f1319939c1a0393476f87df09c567ca">Interpreter::op_checkcast</a>(<a class="code hl_struct" href="structFrame.html">Frame</a> &amp;f) {</div>
+<div class="line"><a id="l00248" name="l00248"></a><span class="lineno">  248</span>    <span class="keyword">const</span> <a class="code hl_typedef" href="Common_8hpp.html#afea45f27dec1707a71156b28cc246398">u2</a> index = <a class="code hl_function" href="classInterpreter.html#a300c63c3e7e61becf65f956417e7c49a">readU2</a>(f);</div>
+<div class="line"><a id="l00249" name="l00249"></a><span class="lineno">  249</span>    <span class="keyword">const</span> std::string target = f.<a class="code hl_variable" href="structFrame.html#a0b78961e7970ff7fcc7d44ace3782b9e">cp</a>-&gt;<a class="code hl_function" href="classConstantPool.html#ab39ecde8901d9754b9fcc033d870544d">className</a>(index);</div>
+<div class="line"><a id="l00250" name="l00250"></a><span class="lineno">  250</span>    <span class="keyword">const</span> <a class="code hl_typedef" href="Value_8hpp.html#a41178db4fa93796e4ce5ca7e7e0016d1">Ref</a> r = f.<a class="code hl_variable" href="structFrame.html#a2cd0ab6eaccdc1835d31a0bd5b5db6e5">stack</a>.empty() ? 0 : f.<a class="code hl_variable" href="structFrame.html#a2cd0ab6eaccdc1835d31a0bd5b5db6e5">stack</a>.back();</div>
+<div class="line"><a id="l00251" name="l00251"></a><span class="lineno">  251</span>    <span class="keywordflow">if</span> (r == 0) {</div>
+<div class="line"><a id="l00252" name="l00252"></a><span class="lineno">  252</span>        <span class="keywordflow">return</span>; <span class="comment">// null passa em qualquer cast.</span></div>
+<div class="line"><a id="l00253" name="l00253"></a><span class="lineno">  253</span>    }</div>
+<div class="line"><a id="l00254" name="l00254"></a><span class="lineno">  254</span>    <span class="keywordflow">if</span> (!<a class="code hl_function" href="classInterpreter.html#a4b29feeb0a8c5c9db889eb4e88fad3c3">isInstance</a>(r, target)) {</div>
+<div class="line"><a id="l00255" name="l00255"></a><span class="lineno">  255</span>        <a class="code hl_struct" href="structHeapObj.html">HeapObj</a> *obj = <a class="code hl_function" href="Value_8hpp.html#adb0f5a4085494f3b3b1eed172b249b59">fromRef</a>(r);</div>
+<div class="line"><a id="l00256" name="l00256"></a><span class="lineno">  256</span>        std::string runtimeName = obj != <span class="keyword">nullptr</span> &amp;&amp; obj-&gt;<a class="code hl_variable" href="structHeapObj.html#a95774553c01fdcd3935a0b81b79e1a6d">cls</a> != <span class="keyword">nullptr</span></div>
+<div class="line"><a id="l00257" name="l00257"></a><span class="lineno">  257</span>                                      ? <a class="code hl_function" href="classInterpreter.html#a6400d05c55943ca307148f479cf132e3">dottedName</a>(obj-&gt;<a class="code hl_variable" href="structHeapObj.html#a95774553c01fdcd3935a0b81b79e1a6d">cls</a>-&gt;<a class="code hl_variable" href="structClassRuntime.html#af99450027d2f52e0d6f2834801411b2a">name</a>)</div>
+<div class="line"><a id="l00258" name="l00258"></a><span class="lineno">  258</span>                                      : <span class="stringliteral">&quot;?&quot;</span>;</div>
+<div class="line"><a id="l00259" name="l00259"></a><span class="lineno">  259</span>        <span class="keyword">const</span> std::string targetText = target[0] == <span class="charliteral">&#39;[&#39;</span> ? target : <a class="code hl_function" href="classInterpreter.html#a6400d05c55943ca307148f479cf132e3">dottedName</a>(target);</div>
+<div class="line"><a id="l00260" name="l00260"></a><span class="lineno">  260</span>        <a class="code hl_function" href="classInterpreter.html#a8ef12531e25dbe016fe647e0f5d0f10c">throwJava</a>(<span class="stringliteral">&quot;java/lang/ClassCastException&quot;</span>,</div>
+<div class="line"><a id="l00261" name="l00261"></a><span class="lineno">  261</span>                  <span class="stringliteral">&quot;class &quot;</span> + runtimeName + <span class="stringliteral">&quot; cannot be cast to class &quot;</span> + targetText +</div>
+<div class="line"><a id="l00262" name="l00262"></a><span class="lineno">  262</span>                      <span class="stringliteral">&quot; (&quot;</span> + runtimeName + <span class="stringliteral">&quot; and &quot;</span> + targetText +</div>
+<div class="line"><a id="l00263" name="l00263"></a><span class="lineno">  263</span>                      <span class="stringliteral">&quot; are in unnamed module of loader &#39;app&#39;)&quot;</span>);</div>
+<div class="line"><a id="l00264" name="l00264"></a><span class="lineno">  264</span>    }</div>
+<div class="line"><a id="l00265" name="l00265"></a><span class="lineno">  265</span>}</div>
+</div>
+<div class="line"><a id="l00266" name="l00266"></a><span class="lineno">  266</span> </div>
+<div class="foldopen" id="foldopen00276" data-start="{" data-end="}">
+<div class="line"><a id="l00276" name="l00276"></a><span class="lineno"><a class="line" href="classInterpreter.html#a8c66594bf3a1329fbfd418f75df9d963">  276</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="classInterpreter.html#a8c66594bf3a1329fbfd418f75df9d963">Interpreter::op_instanceof</a>(<a class="code hl_struct" href="structFrame.html">Frame</a> &amp;f) {</div>
+<div class="line"><a id="l00277" name="l00277"></a><span class="lineno">  277</span>    <span class="keyword">const</span> <a class="code hl_typedef" href="Common_8hpp.html#afea45f27dec1707a71156b28cc246398">u2</a> index = <a class="code hl_function" href="classInterpreter.html#a300c63c3e7e61becf65f956417e7c49a">readU2</a>(f);</div>
+<div class="line"><a id="l00278" name="l00278"></a><span class="lineno">  278</span>    <span class="keyword">const</span> std::string target = f.<a class="code hl_variable" href="structFrame.html#a0b78961e7970ff7fcc7d44ace3782b9e">cp</a>-&gt;<a class="code hl_function" href="classConstantPool.html#ab39ecde8901d9754b9fcc033d870544d">className</a>(index);</div>
+<div class="line"><a id="l00279" name="l00279"></a><span class="lineno">  279</span>    <span class="keyword">const</span> <a class="code hl_typedef" href="Value_8hpp.html#a41178db4fa93796e4ce5ca7e7e0016d1">Ref</a> r = f.<a class="code hl_function" href="structFrame.html#aaac9b6cfc285367d775a1877ef4d736f">popRef</a>();</div>
+<div class="line"><a id="l00280" name="l00280"></a><span class="lineno">  280</span>    f.<a class="code hl_function" href="structFrame.html#ab5a07d3ae27c716bd30f55034ca67d2f">pushInt</a>(<a class="code hl_function" href="classInterpreter.html#a4b29feeb0a8c5c9db889eb4e88fad3c3">isInstance</a>(r, target) ? 1 : 0);</div>
+<div class="line"><a id="l00281" name="l00281"></a><span class="lineno">  281</span>}</div>
+</div>
+<div class="line"><a id="l00282" name="l00282"></a><span class="lineno">  282</span> </div>
+<div class="foldopen" id="foldopen00293" data-start="{" data-end="}">
+<div class="line"><a id="l00293" name="l00293"></a><span class="lineno"><a class="line" href="classInterpreter.html#a53462c75fa4e424e5888e6c991519d93">  293</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="classInterpreter.html#a53462c75fa4e424e5888e6c991519d93">Interpreter::op_athrow</a>(<a class="code hl_struct" href="structFrame.html">Frame</a> &amp;f) {</div>
+<div class="line"><a id="l00294" name="l00294"></a><span class="lineno">  294</span>    <span class="keyword">const</span> <a class="code hl_typedef" href="Value_8hpp.html#a41178db4fa93796e4ce5ca7e7e0016d1">Ref</a> r = f.<a class="code hl_function" href="structFrame.html#aaac9b6cfc285367d775a1877ef4d736f">popRef</a>();</div>
+<div class="line"><a id="l00295" name="l00295"></a><span class="lineno">  295</span>    <span class="keywordflow">if</span> (r == 0) {</div>
+<div class="line"><a id="l00296" name="l00296"></a><span class="lineno">  296</span>        <a class="code hl_function" href="classInterpreter.html#a8ef12531e25dbe016fe647e0f5d0f10c">throwJava</a>(<span class="stringliteral">&quot;java/lang/NullPointerException&quot;</span>, <span class="stringliteral">&quot;&quot;</span>);</div>
+<div class="line"><a id="l00297" name="l00297"></a><span class="lineno">  297</span>        <span class="keywordflow">return</span>;</div>
+<div class="line"><a id="l00298" name="l00298"></a><span class="lineno">  298</span>    }</div>
+<div class="line"><a id="l00299" name="l00299"></a><span class="lineno">  299</span>    <span class="keywordflow">throw</span> <a class="code hl_struct" href="structJavaException.html">JavaException</a>(r);</div>
+<div class="line"><a id="l00300" name="l00300"></a><span class="lineno">  300</span>}</div>
+</div>
+<div class="line"><a id="l00301" name="l00301"></a><span class="lineno">  301</span> </div>
+<div class="foldopen" id="foldopen00308" data-start="{" data-end="}">
+<div class="line"><a id="l00308" name="l00308"></a><span class="lineno"><a class="line" href="classInterpreter.html#a7b1196221729e7e1366a003a76b50e90">  308</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="classInterpreter.html#a7b1196221729e7e1366a003a76b50e90">Interpreter::op_monitorenter</a>(<a class="code hl_struct" href="structFrame.html">Frame</a> &amp;f) {</div>
+<div class="line"><a id="l00309" name="l00309"></a><span class="lineno">  309</span>    <span class="keyword">const</span> <a class="code hl_typedef" href="Value_8hpp.html#a41178db4fa93796e4ce5ca7e7e0016d1">Ref</a> r = f.<a class="code hl_function" href="structFrame.html#aaac9b6cfc285367d775a1877ef4d736f">popRef</a>();</div>
+<div class="line"><a id="l00310" name="l00310"></a><span class="lineno">  310</span>    <span class="keywordflow">if</span> (r == 0) {</div>
+<div class="line"><a id="l00311" name="l00311"></a><span class="lineno">  311</span>        <a class="code hl_function" href="classInterpreter.html#a8ef12531e25dbe016fe647e0f5d0f10c">throwJava</a>(<span class="stringliteral">&quot;java/lang/NullPointerException&quot;</span>, <span class="stringliteral">&quot;&quot;</span>);</div>
+<div class="line"><a id="l00312" name="l00312"></a><span class="lineno">  312</span>    }</div>
+<div class="line"><a id="l00313" name="l00313"></a><span class="lineno">  313</span>}</div>
+</div>
+<div class="line"><a id="l00314" name="l00314"></a><span class="lineno">  314</span> </div>
+<div class="foldopen" id="foldopen00320" data-start="{" data-end="}">
+<div class="line"><a id="l00320" name="l00320"></a><span class="lineno"><a class="line" href="classInterpreter.html#a70d8636440585aab264884f7774dec17">  320</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="classInterpreter.html#a70d8636440585aab264884f7774dec17">Interpreter::op_monitorexit</a>(<a class="code hl_struct" href="structFrame.html">Frame</a> &amp;f) {</div>
+<div class="line"><a id="l00321" name="l00321"></a><span class="lineno">  321</span>    <span class="keyword">const</span> <a class="code hl_typedef" href="Value_8hpp.html#a41178db4fa93796e4ce5ca7e7e0016d1">Ref</a> r = f.<a class="code hl_function" href="structFrame.html#aaac9b6cfc285367d775a1877ef4d736f">popRef</a>();</div>
+<div class="line"><a id="l00322" name="l00322"></a><span class="lineno">  322</span>    <span class="keywordflow">if</span> (r == 0) {</div>
+<div class="line"><a id="l00323" name="l00323"></a><span class="lineno">  323</span>        <a class="code hl_function" href="classInterpreter.html#a8ef12531e25dbe016fe647e0f5d0f10c">throwJava</a>(<span class="stringliteral">&quot;java/lang/NullPointerException&quot;</span>, <span class="stringliteral">&quot;&quot;</span>);</div>
+<div class="line"><a id="l00324" name="l00324"></a><span class="lineno">  324</span>    }</div>
+<div class="line"><a id="l00325" name="l00325"></a><span class="lineno">  325</span>}</div>
+</div>
+<div class="ttc" id="aCommon_8hpp_html_afea45f27dec1707a71156b28cc246398"><div class="ttname"><a href="Common_8hpp.html#afea45f27dec1707a71156b28cc246398">u2</a></div><div class="ttdeci">std::uint16_t u2</div><div class="ttdef"><b>Definição</b> <a href="Common_8hpp_source.html#l00025">Common.hpp:25</a></div></div>
+<div class="ttc" id="aInterpreter_8hpp_html"><div class="ttname"><a href="Interpreter_8hpp.html">Interpreter.hpp</a></div></div>
+<div class="ttc" id="aRuntime_8hpp_html_aa3b6d8e055d90471ccc0483a85a2f27c"><div class="ttname"><a href="Runtime_8hpp.html#aa3b6d8e055d90471ccc0483a85a2f27c">newStringBuilder</a></div><div class="ttdeci">Ref newStringBuilder(ClassRuntime *cls, const std::string &amp;value)</div><div class="ttdoc">Cria um StringBuilder/StringBuffer sintético com valor inicial.</div><div class="ttdef"><b>Definição</b> <a href="Runtime_8cpp_source.html#l00056">Runtime.cpp:56</a></div></div>
+<div class="ttc" id="aRuntime_8hpp_html_aaf1a6d1e8818f34ea8afa41d09c4dc1e"><div class="ttname"><a href="Runtime_8hpp.html#aaf1a6d1e8818f34ea8afa41d09c4dc1e">newString</a></div><div class="ttdeci">Ref newString(const std::string &amp;value)</div><div class="ttdoc">Cria uma string sintética NÃO internada (runtime).</div><div class="ttdef"><b>Definição</b> <a href="Runtime_8cpp_source.html#l00048">Runtime.cpp:48</a></div></div>
+<div class="ttc" id="aValue_8hpp_html_a41178db4fa93796e4ce5ca7e7e0016d1"><div class="ttname"><a href="Value_8hpp.html#a41178db4fa93796e4ce5ca7e7e0016d1">Ref</a></div><div class="ttdeci">u4 Ref</div><div class="ttdef"><b>Definição</b> <a href="Value_8hpp_source.html#l00026">Value.hpp:26</a></div></div>
+<div class="ttc" id="aValue_8hpp_html_a86d327ec8a0687565c3bfae1d0407b97"><div class="ttname"><a href="Value_8hpp.html#a86d327ec8a0687565c3bfae1d0407b97">Slot</a></div><div class="ttdeci">u4 Slot</div><div class="ttdef"><b>Definição</b> <a href="Value_8hpp_source.html#l00023">Value.hpp:23</a></div></div>
+<div class="ttc" id="aValue_8hpp_html_adaee66ef07c3bbc742ffc349f5140eea"><div class="ttname"><a href="Value_8hpp.html#adaee66ef07c3bbc742ffc349f5140eea">toRef</a></div><div class="ttdeci">Ref toRef(HeapObj *p)</div><div class="ttdoc">Registra um objeto na tabela global e devolve a referência.</div><div class="ttdef"><b>Definição</b> <a href="Value_8cpp_source.html#l00090">Value.cpp:90</a></div></div>
+<div class="ttc" id="aValue_8hpp_html_adb0f5a4085494f3b3b1eed172b249b59"><div class="ttname"><a href="Value_8hpp.html#adb0f5a4085494f3b3b1eed172b249b59">fromRef</a></div><div class="ttdeci">HeapObj * fromRef(Ref r)</div><div class="ttdoc">Recupera o objeto apontado por uma referência.</div><div class="ttdef"><b>Definição</b> <a href="Value_8cpp_source.html#l00112">Value.cpp:112</a></div></div>
+<div class="ttc" id="aclassConstantPool_html_a47eb57ea295dfad960e057e0766bdff6"><div class="ttname"><a href="classConstantPool.html#a47eb57ea295dfad960e057e0766bdff6">ConstantPool::at</a></div><div class="ttdeci">const CpInfo &amp; at(u2 index) const</div><div class="ttdef"><b>Definição</b> <a href="ConstantPool_8cpp_source.html#l00135">ConstantPool.cpp:135</a></div></div>
+<div class="ttc" id="aclassConstantPool_html_ab2ab1d99a43ba1bd5b71aa541e820821"><div class="ttname"><a href="classConstantPool.html#ab2ab1d99a43ba1bd5b71aa541e820821">ConstantPool::utf8</a></div><div class="ttdeci">std::string utf8(u2 index) const</div><div class="ttdef"><b>Definição</b> <a href="ConstantPool_8cpp_source.html#l00143">ConstantPool.cpp:143</a></div></div>
+<div class="ttc" id="aclassConstantPool_html_ab39ecde8901d9754b9fcc033d870544d"><div class="ttname"><a href="classConstantPool.html#ab39ecde8901d9754b9fcc033d870544d">ConstantPool::className</a></div><div class="ttdeci">std::string className(u2 index) const</div><div class="ttdef"><b>Definição</b> <a href="ConstantPool_8cpp_source.html#l00152">ConstantPool.cpp:152</a></div></div>
+<div class="ttc" id="aclassInterpreter_html_a05e9d25f1d30639443d2d2e623ef77f4"><div class="ttname"><a href="classInterpreter.html#a05e9d25f1d30639443d2d2e623ef77f4">Interpreter::resolveField</a></div><div class="ttdeci">const FieldSlotInfo * resolveField(Frame &amp;f, u2 index, ClassRuntime **owner)</div><div class="ttdoc">Resolve um Fieldref do constant pool e inicializa a classe.</div><div class="ttdef"><b>Definição</b> <a href="Instructions__Object_8cpp_source.html#l00030">Instructions_Object.cpp:30</a></div></div>
+<div class="ttc" id="aclassInterpreter_html_a0e5fd349d5d5feed04e35e67a4cab283"><div class="ttname"><a href="classInterpreter.html#a0e5fd349d5d5feed04e35e67a4cab283">Interpreter::op_putstatic</a></div><div class="ttdeci">void op_putstatic(Frame &amp;f)</div><div class="ttdoc">Executa putstatic: grava um campo de classe.</div><div class="ttdef"><b>Definição</b> <a href="Instructions__Object_8cpp_source.html#l00110">Instructions_Object.cpp:110</a></div></div>
+<div class="ttc" id="aclassInterpreter_html_a2f1319939c1a0393476f87df09c567ca"><div class="ttname"><a href="classInterpreter.html#a2f1319939c1a0393476f87df09c567ca">Interpreter::op_checkcast</a></div><div class="ttdeci">void op_checkcast(Frame &amp;f)</div><div class="ttdoc">Executa checkcast: confere o tipo sem desempilhar.</div><div class="ttdef"><b>Definição</b> <a href="Instructions__Object_8cpp_source.html#l00247">Instructions_Object.cpp:247</a></div></div>
+<div class="ttc" id="aclassInterpreter_html_a300c63c3e7e61becf65f956417e7c49a"><div class="ttname"><a href="classInterpreter.html#a300c63c3e7e61becf65f956417e7c49a">Interpreter::readU2</a></div><div class="ttdeci">u2 readU2(Frame &amp;f)</div><div class="ttdoc">Lê 2 bytes big-endian sem sinal.</div><div class="ttdef"><b>Definição</b> <a href="Interpreter_8cpp_source.html#l00323">Interpreter.cpp:323</a></div></div>
+<div class="ttc" id="aclassInterpreter_html_a3824bb37ea1520f922101943d6c76ba6"><div class="ttname"><a href="classInterpreter.html#a3824bb37ea1520f922101943d6c76ba6">Interpreter::op_putfield</a></div><div class="ttdeci">void op_putfield(Frame &amp;f)</div><div class="ttdoc">Executa putfield: grava campo de instância.</div><div class="ttdef"><b>Definição</b> <a href="Instructions__Object_8cpp_source.html#l00175">Instructions_Object.cpp:175</a></div></div>
+<div class="ttc" id="aclassInterpreter_html_a4b29feeb0a8c5c9db889eb4e88fad3c3"><div class="ttname"><a href="classInterpreter.html#a4b29feeb0a8c5c9db889eb4e88fad3c3">Interpreter::isInstance</a></div><div class="ttdeci">bool isInstance(Ref r, const std::string &amp;targetName)</div><div class="ttdoc">Verifica se uma referência é instância do tipo alvo.</div><div class="ttdef"><b>Definição</b> <a href="Interpreter_8cpp_source.html#l00564">Interpreter.cpp:564</a></div></div>
+<div class="ttc" id="aclassInterpreter_html_a53462c75fa4e424e5888e6c991519d93"><div class="ttname"><a href="classInterpreter.html#a53462c75fa4e424e5888e6c991519d93">Interpreter::op_athrow</a></div><div class="ttdeci">void op_athrow(Frame &amp;f)</div><div class="ttdoc">Executa athrow: lança a exceção Java do topo da pilha.</div><div class="ttdef"><b>Definição</b> <a href="Instructions__Object_8cpp_source.html#l00293">Instructions_Object.cpp:293</a></div></div>
+<div class="ttc" id="aclassInterpreter_html_a618b33aaf63245c55edd8faadf2efd77"><div class="ttname"><a href="classInterpreter.html#a618b33aaf63245c55edd8faadf2efd77">Interpreter::frames_</a></div><div class="ttdeci">std::vector&lt; Frame &gt; frames_</div><div class="ttdoc">Pilha de frames (valor de retorno vai ao chamador).</div><div class="ttdef"><b>Definição</b> <a href="Interpreter_8hpp_source.html#l00248">Interpreter.hpp:248</a></div></div>
+<div class="ttc" id="aclassInterpreter_html_a6400d05c55943ca307148f479cf132e3"><div class="ttname"><a href="classInterpreter.html#a6400d05c55943ca307148f479cf132e3">Interpreter::dottedName</a></div><div class="ttdeci">static std::string dottedName(const std::string &amp;name)</div><div class="ttdoc">Converte nome interno em nome com pontos.</div><div class="ttdef"><b>Definição</b> <a href="Interpreter_8cpp_source.html#l00287">Interpreter.cpp:287</a></div></div>
+<div class="ttc" id="aclassInterpreter_html_a70d8636440585aab264884f7774dec17"><div class="ttname"><a href="classInterpreter.html#a70d8636440585aab264884f7774dec17">Interpreter::op_monitorexit</a></div><div class="ttdeci">void op_monitorexit(Frame &amp;f)</div><div class="ttdoc">Executa monitorexit: desempilha e não faz nada.</div><div class="ttdef"><b>Definição</b> <a href="Instructions__Object_8cpp_source.html#l00320">Instructions_Object.cpp:320</a></div></div>
+<div class="ttc" id="aclassInterpreter_html_a711f236b7c86548b59b136986c9f6bdb"><div class="ttname"><a href="classInterpreter.html#a711f236b7c86548b59b136986c9f6bdb">Interpreter::op_new</a></div><div class="ttdeci">void op_new(Frame &amp;f)</div><div class="ttdoc">Executa new: aloca objeto com campos zerados.</div><div class="ttdef"><b>Definição</b> <a href="Instructions__Object_8cpp_source.html#l00220">Instructions_Object.cpp:220</a></div></div>
+<div class="ttc" id="aclassInterpreter_html_a7b1196221729e7e1366a003a76b50e90"><div class="ttname"><a href="classInterpreter.html#a7b1196221729e7e1366a003a76b50e90">Interpreter::op_monitorenter</a></div><div class="ttdeci">void op_monitorenter(Frame &amp;f)</div><div class="ttdoc">Executa monitorenter: desempilha e não faz nada.</div><div class="ttdef"><b>Definição</b> <a href="Instructions__Object_8cpp_source.html#l00308">Instructions_Object.cpp:308</a></div></div>
+<div class="ttc" id="aclassInterpreter_html_a8c66594bf3a1329fbfd418f75df9d963"><div class="ttname"><a href="classInterpreter.html#a8c66594bf3a1329fbfd418f75df9d963">Interpreter::op_instanceof</a></div><div class="ttdeci">void op_instanceof(Frame &amp;f)</div><div class="ttdoc">Executa instanceof: empilha 1/0 conforme o tipo.</div><div class="ttdef"><b>Definição</b> <a href="Instructions__Object_8cpp_source.html#l00276">Instructions_Object.cpp:276</a></div></div>
+<div class="ttc" id="aclassInterpreter_html_a8ef12531e25dbe016fe647e0f5d0f10c"><div class="ttname"><a href="classInterpreter.html#a8ef12531e25dbe016fe647e0f5d0f10c">Interpreter::throwJava</a></div><div class="ttdeci">void throwJava(const std::string &amp;exClass, const std::string &amp;msg)</div><div class="ttdoc">Cria e lança uma exceção Java (usado pela JVM e pelas nativas).</div><div class="ttdef"><b>Definição</b> <a href="Interpreter_8cpp_source.html#l00544">Interpreter.cpp:544</a></div></div>
+<div class="ttc" id="aclassInterpreter_html_a9a7fea5eea7c85509eb541cb3bcdd9a5"><div class="ttname"><a href="classInterpreter.html#a9a7fea5eea7c85509eb541cb3bcdd9a5">Interpreter::area_</a></div><div class="ttdeci">MethodArea &amp; area_</div><div class="ttdoc">Área de métodos (classpath e classes).</div><div class="ttdef"><b>Definição</b> <a href="Interpreter_8hpp_source.html#l00247">Interpreter.hpp:247</a></div></div>
+<div class="ttc" id="aclassInterpreter_html_a9fb50d1e47b3efc041645b48837ae9fa"><div class="ttname"><a href="classInterpreter.html#a9fb50d1e47b3efc041645b48837ae9fa">Interpreter::pushFieldValue</a></div><div class="ttdeci">void pushFieldValue(Frame &amp;f, const std::vector&lt; Slot &gt; &amp;vec, const FieldSlotInfo *fs)</div><div class="ttdoc">Empilha o valor de um campo a partir de um vetor de slots.</div><div class="ttdef"><b>Definição</b> <a href="Instructions__Object_8cpp_source.html#l00052">Instructions_Object.cpp:52</a></div></div>
+<div class="ttc" id="aclassInterpreter_html_ae3fed4fd9fedb0e18cbe78846cfacbd1"><div class="ttname"><a href="classInterpreter.html#ae3fed4fd9fedb0e18cbe78846cfacbd1">Interpreter::op_getfield</a></div><div class="ttdeci">void op_getfield(Frame &amp;f)</div><div class="ttdoc">Executa getfield: empilha campo de instância.</div><div class="ttdef"><b>Definição</b> <a href="Instructions__Object_8cpp_source.html#l00146">Instructions_Object.cpp:146</a></div></div>
+<div class="ttc" id="aclassInterpreter_html_af081d02f2c7a87b6aab34300ba2f37ec"><div class="ttname"><a href="classInterpreter.html#af081d02f2c7a87b6aab34300ba2f37ec">Interpreter::op_getstatic</a></div><div class="ttdeci">void op_getstatic(Frame &amp;f)</div><div class="ttdoc">Executa getstatic: empilha o valor de um campo de classe.</div><div class="ttdef"><b>Definição</b> <a href="Instructions__Object_8cpp_source.html#l00085">Instructions_Object.cpp:85</a></div></div>
+<div class="ttc" id="aclassInterpreter_html_af65bd92d133e916610b9377aaed760fb"><div class="ttname"><a href="classInterpreter.html#af65bd92d133e916610b9377aaed760fb">Interpreter::popFieldValue</a></div><div class="ttdeci">void popFieldValue(Frame &amp;f, std::vector&lt; Slot &gt; &amp;vec, const FieldSlotInfo *fs)</div><div class="ttdoc">Desempilha o valor de um campo e grava no vetor de slots.</div><div class="ttdef"><b>Definição</b> <a href="Instructions__Object_8cpp_source.html#l00064">Instructions_Object.cpp:64</a></div></div>
+<div class="ttc" id="aclassMethodArea_html_a1c48bef9617acfb0eb82abc707eec2c2"><div class="ttname"><a href="classMethodArea.html#a1c48bef9617acfb0eb82abc707eec2c2">MethodArea::findField</a></div><div class="ttdeci">const FieldSlotInfo * findField(ClassRuntime *c, const std::string &amp;name, const std::string &amp;desc, ClassRuntime **owner)</div><div class="ttdoc">Resolve um campo por nome e descritor subindo a hierarquia.</div><div class="ttdef"><b>Definição</b> <a href="MethodArea_8cpp_source.html#l00274">MethodArea.cpp:274</a></div></div>
+<div class="ttc" id="aclassMethodArea_html_a36919fb402fa811f84c25e9e4f320226"><div class="ttname"><a href="classMethodArea.html#a36919fb402fa811f84c25e9e4f320226">MethodArea::load</a></div><div class="ttdeci">ClassRuntime * load(const std::string &amp;className)</div><div class="ttdoc">Carrega (ou recupera) uma classe pelo nome interno.</div><div class="ttdef"><b>Definição</b> <a href="MethodArea_8cpp_source.html#l00052">MethodArea.cpp:52</a></div></div>
+<div class="ttc" id="aclassMethodArea_html_a9b8743f8c6992a4eb29caefd4e126cf4"><div class="ttname"><a href="classMethodArea.html#a9b8743f8c6992a4eb29caefd4e126cf4">MethodArea::ensureInitialized</a></div><div class="ttdeci">void ensureInitialized(ClassRuntime *c, Interpreter &amp;vm)</div><div class="ttdoc">Executa &lt;clinit&gt; da superclasse e depois da classe, uma vez.</div><div class="ttdef"><b>Definição</b> <a href="MethodArea_8cpp_source.html#l00204">MethodArea.cpp:204</a></div></div>
+<div class="ttc" id="astructClassRuntime_html"><div class="ttname"><a href="structClassRuntime.html">ClassRuntime</a></div><div class="ttdoc">Classe carregada em tempo de execução (do disco ou sintética).</div><div class="ttdef"><b>Definição</b> <a href="MethodArea_8hpp_source.html#l00062">MethodArea.hpp:62</a></div></div>
+<div class="ttc" id="astructClassRuntime_html_a8add5959f74d6fe7b79423e5115aab1d"><div class="ttname"><a href="structClassRuntime.html#a8add5959f74d6fe7b79423e5115aab1d">ClassRuntime::statics</a></div><div class="ttdeci">std::vector&lt; Slot &gt; statics</div><div class="ttdoc">Valores dos campos static DESTA classe.</div><div class="ttdef"><b>Definição</b> <a href="MethodArea_8hpp_source.html#l00068">MethodArea.hpp:68</a></div></div>
+<div class="ttc" id="astructClassRuntime_html_a9a160ddb55986165f29c2e90e4ff78ca"><div class="ttname"><a href="structClassRuntime.html#a9a160ddb55986165f29c2e90e4ff78ca">ClassRuntime::instanceSlotCount</a></div><div class="ttdeci">int instanceSlotCount</div><div class="ttdoc">base + slots próprios (long/double = 2).</div><div class="ttdef"><b>Definição</b> <a href="MethodArea_8hpp_source.html#l00071">MethodArea.hpp:71</a></div></div>
+<div class="ttc" id="astructClassRuntime_html_af99450027d2f52e0d6f2834801411b2a"><div class="ttname"><a href="structClassRuntime.html#af99450027d2f52e0d6f2834801411b2a">ClassRuntime::name</a></div><div class="ttdeci">std::string name</div><div class="ttdoc">Nome interno (&quot;pkg/Nome&quot;).</div><div class="ttdef"><b>Definição</b> <a href="MethodArea_8hpp_source.html#l00063">MethodArea.hpp:63</a></div></div>
+<div class="ttc" id="astructCpInfo_html"><div class="ttname"><a href="structCpInfo.html">CpInfo</a></div><div class="ttdef"><b>Definição</b> <a href="ConstantPool_8hpp_source.html#l00021">ConstantPool.hpp:21</a></div></div>
+<div class="ttc" id="astructCpInfo_html_a7c66bfba720bc97a08e4d809688dbfbd"><div class="ttname"><a href="structCpInfo.html#a7c66bfba720bc97a08e4d809688dbfbd">CpInfo::index1</a></div><div class="ttdeci">u2 index1</div><div class="ttdef"><b>Definição</b> <a href="ConstantPool_8hpp_source.html#l00024">ConstantPool.hpp:24</a></div></div>
+<div class="ttc" id="astructCpInfo_html_a8c765218d8d57da8874c5cdbfa5d68ea"><div class="ttname"><a href="structCpInfo.html#a8c765218d8d57da8874c5cdbfa5d68ea">CpInfo::index2</a></div><div class="ttdeci">u2 index2</div><div class="ttdef"><b>Definição</b> <a href="ConstantPool_8hpp_source.html#l00025">ConstantPool.hpp:25</a></div></div>
+<div class="ttc" id="astructFieldSlotInfo_html"><div class="ttname"><a href="structFieldSlotInfo.html">FieldSlotInfo</a></div><div class="ttdoc">Descrição de um campo declarado por uma classe.</div><div class="ttdef"><b>Definição</b> <a href="MethodArea_8hpp_source.html#l00041">MethodArea.hpp:41</a></div></div>
+<div class="ttc" id="astructFieldSlotInfo_html_a12c2fea8580629c221b07f7b68dbf3ad"><div class="ttname"><a href="structFieldSlotInfo.html#a12c2fea8580629c221b07f7b68dbf3ad">FieldSlotInfo::name</a></div><div class="ttdeci">std::string name</div><div class="ttdoc">Nome simples do campo.</div><div class="ttdef"><b>Definição</b> <a href="MethodArea_8hpp_source.html#l00042">MethodArea.hpp:42</a></div></div>
+<div class="ttc" id="astructFieldSlotInfo_html_a5912dd1df73ab38b193abd793bdd8d85"><div class="ttname"><a href="structFieldSlotInfo.html#a5912dd1df73ab38b193abd793bdd8d85">FieldSlotInfo::isStatic</a></div><div class="ttdeci">bool isStatic</div><div class="ttdoc">true para campo static.</div><div class="ttdef"><b>Definição</b> <a href="MethodArea_8hpp_source.html#l00045">MethodArea.hpp:45</a></div></div>
+<div class="ttc" id="astructFieldSlotInfo_html_a599cea1594025533e9cc2e673d550249"><div class="ttname"><a href="structFieldSlotInfo.html#a599cea1594025533e9cc2e673d550249">FieldSlotInfo::descriptor</a></div><div class="ttdeci">std::string descriptor</div><div class="ttdoc">Descritor JVM do campo ('I', 'J', 'Ljava/lang/String;', ...).</div><div class="ttdef"><b>Definição</b> <a href="MethodArea_8hpp_source.html#l00043">MethodArea.hpp:43</a></div></div>
+<div class="ttc" id="astructFieldSlotInfo_html_a79be9cfe7586708cef9c5b8ac793b666"><div class="ttname"><a href="structFieldSlotInfo.html#a79be9cfe7586708cef9c5b8ac793b666">FieldSlotInfo::slotIndex</a></div><div class="ttdeci">int slotIndex</div><div class="ttdoc">Índice do primeiro slot (absoluto p/ instância).</div><div class="ttdef"><b>Definição</b> <a href="MethodArea_8hpp_source.html#l00044">MethodArea.hpp:44</a></div></div>
+<div class="ttc" id="astructFrame_html"><div class="ttname"><a href="structFrame.html">Frame</a></div><div class="ttdoc">Estado de execução de um método Java ativo.</div><div class="ttdef"><b>Definição</b> <a href="Frame_8hpp_source.html#l00034">Frame.hpp:34</a></div></div>
+<div class="ttc" id="astructFrame_html_a0b78961e7970ff7fcc7d44ace3782b9e"><div class="ttname"><a href="structFrame.html#a0b78961e7970ff7fcc7d44ace3782b9e">Frame::cp</a></div><div class="ttdeci">const ConstantPool * cp</div><div class="ttdoc">Constant pool da classe dona do método.</div><div class="ttdef"><b>Definição</b> <a href="Frame_8hpp_source.html#l00037">Frame.hpp:37</a></div></div>
+<div class="ttc" id="astructFrame_html_a2cd0ab6eaccdc1835d31a0bd5b5db6e5"><div class="ttname"><a href="structFrame.html#a2cd0ab6eaccdc1835d31a0bd5b5db6e5">Frame::stack</a></div><div class="ttdeci">std::vector&lt; Slot &gt; stack</div><div class="ttdoc">Pilha de operandos (reserve(max_stack)).</div><div class="ttdef"><b>Definição</b> <a href="Frame_8hpp_source.html#l00036">Frame.hpp:36</a></div></div>
+<div class="ttc" id="astructFrame_html_aaac9b6cfc285367d775a1877ef4d736f"><div class="ttname"><a href="structFrame.html#aaac9b6cfc285367d775a1877ef4d736f">Frame::popRef</a></div><div class="ttdeci">Ref popRef()</div><div class="ttdef"><b>Definição</b> <a href="Frame_8hpp_source.html#l00072">Frame.hpp:72</a></div></div>
+<div class="ttc" id="astructFrame_html_ab5a07d3ae27c716bd30f55034ca67d2f"><div class="ttname"><a href="structFrame.html#ab5a07d3ae27c716bd30f55034ca67d2f">Frame::pushInt</a></div><div class="ttdeci">void pushInt(int32_t v)</div><div class="ttdef"><b>Definição</b> <a href="Frame_8hpp_source.html#l00057">Frame.hpp:57</a></div></div>
+<div class="ttc" id="astructFrame_html_ac7edd0a3466edafa702fc1f3f086a525"><div class="ttname"><a href="structFrame.html#ac7edd0a3466edafa702fc1f3f086a525">Frame::pop</a></div><div class="ttdeci">Slot pop()</div><div class="ttdef"><b>Definição</b> <a href="Frame_8hpp_source.html#l00054">Frame.hpp:54</a></div></div>
+<div class="ttc" id="astructFrame_html_ad28f45fa016c69c1522fae8b9fae772e"><div class="ttname"><a href="structFrame.html#ad28f45fa016c69c1522fae8b9fae772e">Frame::push</a></div><div class="ttdeci">void push(Slot v)</div><div class="ttdef"><b>Definição</b> <a href="Frame_8hpp_source.html#l00051">Frame.hpp:51</a></div></div>
+<div class="ttc" id="astructHeapObj_html"><div class="ttname"><a href="structHeapObj.html">HeapObj</a></div><div class="ttdoc">Cabeçalho comum a todo objeto da heap sintética.</div><div class="ttdef"><b>Definição</b> <a href="Runtime_8hpp_source.html#l00038">Runtime.hpp:38</a></div></div>
+<div class="ttc" id="astructHeapObj_html_a95774553c01fdcd3935a0b81b79e1a6d"><div class="ttname"><a href="structHeapObj.html#a95774553c01fdcd3935a0b81b79e1a6d">HeapObj::cls</a></div><div class="ttdeci">ClassRuntime * cls</div><div class="ttdoc">Classe do objeto (da exceção, para exceções).</div><div class="ttdef"><b>Definição</b> <a href="Runtime_8hpp_source.html#l00040">Runtime.hpp:40</a></div></div>
+<div class="ttc" id="astructJavaException_html"><div class="ttname"><a href="structJavaException.html">JavaException</a></div><div class="ttdoc">Transporta a referência do objeto de exceção Java pelo código C++.</div><div class="ttdef"><b>Definição</b> <a href="JavaException_8hpp_source.html#l00023">JavaException.hpp:23</a></div></div>
+<div class="ttc" id="astructObject_html"><div class="ttname"><a href="structObject.html">Object</a></div><div class="ttdoc">Instância de classe Java com seus campos de instância.</div><div class="ttdef"><b>Definição</b> <a href="Runtime_8hpp_source.html#l00059">Runtime.hpp:59</a></div></div>
+<div class="ttc" id="astructObject_html_a7e05a822b0d0d1c59608b391e21b89f4"><div class="ttname"><a href="structObject.html#a7e05a822b0d0d1c59608b391e21b89f4">Object::fields</a></div><div class="ttdeci">std::vector&lt; Slot &gt; fields</div><div class="ttdoc">Slots de instância (mãe + filha), zerados no new.</div><div class="ttdef"><b>Definição</b> <a href="Runtime_8hpp_source.html#l00060">Runtime.hpp:60</a></div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a class="el" href="dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a class="el" href="dir_1189833f16a6ffde263c34d6d0834dfe.html">jvm</a></li><li class="navelem"><a class="el" href="Instructions__Object_8cpp.html">Instructions_Object.cpp</a></li>
+    <li class="footer">Gerado por <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.8 </li>
+  </ul>
+</div>
+</body>
+</html>
